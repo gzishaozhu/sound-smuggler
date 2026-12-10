@@ -1,0 +1,53 @@
+using System.Collections.Generic;
+using UnityEngine;
+namespace SoundSmuggler {
+public sealed partial class ArchiveFrontEnd {
+ // Conservative alpha bounds with padded silhouettes; source PNGs remain untouched.
+ static readonly Dictionary<string,Rect> GuardVisibleBounds=new Dictionary<string,Rect>{
+  {"E01_NPC01_back",new Rect(0.125000f,0.026042f,0.703125f,0.973958f)},
+  {"E01_NPC01_front",new Rect(0.140625f,0.020833f,0.765625f,0.973958f)},
+  {"E01_NPC01_left",new Rect(0.328125f,0.020833f,0.382813f,0.968750f)},
+  {"E01_NPC01_right",new Rect(0.296875f,0.026042f,0.359375f,0.968750f)},
+  {"E01_NPC02_back",new Rect(0.140625f,0.026042f,0.718750f,0.973958f)},
+  {"E01_NPC02_front",new Rect(0.140625f,0.026042f,0.718750f,0.968750f)},
+  {"E01_NPC02_left",new Rect(0.296875f,0.026042f,0.359375f,0.968750f)},
+  {"E01_NPC02_right",new Rect(0.343750f,0.031250f,0.312500f,0.953125f)},
+  {"E01_NPC03_back",new Rect(0.179688f,0.005208f,0.648438f,0.994792f)},
+  {"E01_NPC03_front",new Rect(0.171875f,0.031250f,0.640625f,0.968750f)},
+  {"E01_NPC03_left",new Rect(0.335938f,0.036458f,0.312500f,0.963542f)},
+  {"E01_NPC03_right",new Rect(0.335938f,0.026042f,0.359375f,0.963542f)},
+  {"E01_NPC04_back",new Rect(0.006987f,0.021834f,0.985153f,0.972344f)},
+  {"E01_NPC04_front",new Rect(0.006987f,0.021834f,0.985153f,0.972344f)},
+  {"E01_NPC04_left",new Rect(0.293450f,0.033479f,0.377293f,0.966521f)},
+  {"E01_NPC04_right",new Rect(0.286463f,0.033479f,0.405240f,0.960699f)},
+  {"E01_NPC07_back",new Rect(0.171875f,0.026042f,0.664063f,0.973958f)},
+  {"E01_NPC07_front",new Rect(0.164063f,0.020833f,0.671875f,0.979167f)},
+  {"E01_NPC07_left",new Rect(0.343750f,0.020833f,0.281250f,0.973958f)},
+  {"E01_NPC07_right",new Rect(0.367188f,0.026042f,0.296875f,0.973958f)},
+  {"E01_NPC08_back",new Rect(0.272489f,0.021834f,0.461135f,0.972344f)},
+  {"E01_NPC08_front",new Rect(0.272489f,0.021834f,0.461135f,0.972344f)},
+  {"E01_NPC08_left",new Rect(0.160699f,0.039301f,0.649782f,0.949054f)},
+  {"E01_NPC08_right",new Rect(0.160699f,0.033479f,0.628821f,0.954876f)},
+  {"E01_NPC09_back",new Rect(0.218750f,0.026042f,0.562500f,0.968750f)},
+  {"E01_NPC09_front",new Rect(0.218750f,0.020833f,0.562500f,0.973958f)},
+  {"E01_NPC09_left",new Rect(0.328125f,0.020833f,0.312500f,0.973958f)},
+  {"E01_NPC09_right",new Rect(0.328125f,0.031250f,0.320313f,0.963542f)},
+  {"E02_NPC01_back",new Rect(0.090830f,0.033479f,0.754585f,0.966521f)},
+  {"E02_NPC01_front",new Rect(0.146725f,0.027656f,0.803493f,0.972344f)},
+  {"E02_NPC01_left",new Rect(0.335371f,0.050946f,0.307424f,0.949054f)},
+  {"E02_NPC01_right",new Rect(0.314410f,0.039301f,0.370306f,0.960699f)},
+  {"E03_NPC04_back",new Rect(0.034934f,0.028821f,0.937409f,0.929258f)},
+  {"E03_NPC04_front",new Rect(0.005822f,0.014847f,0.994178f,0.943231f)},
+  {"E03_NPC04_left",new Rect(0.015625f,0.039063f,0.947917f,0.890625f)},
+  {"E03_NPC04_right",new Rect(0.004510f,0.000000f,0.995490f,1.000000f)},
+  {"E01_NPC05_back",new Rect(0.060976f,0.059216f,0.780488f,0.934112f)},
+  {"E01_NPC05_front",new Rect(0.115854f,0.065888f,0.841463f,0.920767f)},
+  {"E01_NPC05_left",new Rect(0.030488f,0.072560f,0.945122f,0.907423f)},
+  {"E01_NPC05_right",new Rect(0.079268f,0.065888f,0.859756f,0.907423f)},
+  {"E01_NPC06_back",new Rect(0.187500f,0.046875f,0.625000f,0.953125f)},
+  {"E01_NPC06_front",new Rect(0.187500f,0.041667f,0.625000f,0.958333f)},
+  {"E01_NPC06_left",new Rect(0.343750f,0.046875f,0.257813f,0.953125f)},
+  {"E01_NPC06_right",new Rect(0.382813f,0.046875f,0.257813f,0.947917f)},
+ };
+}
+}

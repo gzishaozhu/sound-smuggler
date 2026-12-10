@@ -1,0 +1,1 @@
+public static class ArchiveV50BuildEntry {public static void Build(){ArchiveStorageValidation.Run();ArchiveSettlementValidation.Run();ArchiveSnapshotValidation.Run();ArchiveV45BuildEntry.BuildVersion("ArchiveV50");}}
