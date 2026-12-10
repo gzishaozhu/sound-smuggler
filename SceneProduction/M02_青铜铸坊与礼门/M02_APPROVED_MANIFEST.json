@@ -1,0 +1,13 @@
+{
+  "module": "M02_青铜铸坊与礼门",
+  "era": "时代01_周代",
+  "chapters": ["第02大章《钟石铸声》", "第03大章《王城合鸣》"],
+  "policy": "严格只同步已通过验收的轻量化设计书、SVG图纸、Blender建模脚本、已批准渲染图与<50MB录屏；未通过验收的WIP区块绝不入库。",
+  "approved_overviews": [
+    "M02_Overview_01_DayFoundry_Aerial.jpg",
+    "M02_Overview_02_NightRitual_Aerial.jpg",
+    "M02_Overview_03_SouthGate_EyeLevel.jpg"
+  ],
+  "approved_zones": [],
+  "notes": "Z01_南郭水关与夯土双阙 v6 正在右侧对照图册等待最终验收，通过后将 \"Z01\" 加入 approved_zones 即可由每晚 22:45 定时任务自动同步成图与概念对照图。"
+}

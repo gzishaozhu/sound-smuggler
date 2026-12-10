@@ -1,0 +1,308 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1840 1320" width="1840" height="1320">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#0d1014"/>
+      <stop offset="100%" stop-color="#15181c"/>
+    </linearGradient>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#1e242b" stroke-width="1"/>
+    </pattern>
+    <marker id="arrowGreen" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#4ade80"/>
+    </marker>
+  </defs>
+
+  <rect width="1840" height="1320" fill="url(#bg)"/>
+  <rect x="24" y="92" width="1280" height="1204" fill="url(#grid)" stroke="#3c434d" stroke-width="2" rx="8"/>
+
+  <!-- Header -->
+  <text x="30" y="40" fill="#ece3d3" font-family="Microsoft YaHei, sans-serif" font-size="25" font-weight="bold">M02 青铜铸坊与礼门 · v03 超大尺度真实周代官营铸坊与王城礼门（28大区 × 20通道总平面图）</text>
+  <text x="30" y="70" fill="#94a3b8" font-family="Microsoft YaHei, sans-serif" font-size="14">超大探索体量：260m(东西) × 320m(南北) ≈ 8.32万㎡ · 60-90分钟深度探索 · 4层真实地势(-3.5m 地坑暗涵 → 0m 铸坊水岸 → +4.5m/+6m 夯土礼台 → +9.5m/+13.5m 城垣望楼)</text>
+
+  <!-- Natural Creek & Wharf Watercourse at South -->
+  <path d="M 26 1168 Q 260 1135, 510 1152 T 960 1156 T 1302 1130" fill="none" stroke="#18475c" stroke-width="34" stroke-linecap="round"/>
+  <path d="M 26 1168 Q 260 1135, 510 1152 T 960 1156 T 1302 1130" fill="none" stroke="#38bdf8" stroke-width="2" stroke-dasharray="10,6"/>
+  <text x="190" y="1174" fill="#7dd3fc" font-family="Microsoft YaHei, sans-serif" font-size="11.5">天然护坊漕溪 (通航运铜木船 · 引水入西淬火池与东浅水方庭)</text>
+
+  <!-- North Royal High Terrace Boundary (+4.5m ~ +6.0m) -->
+  <path d="M 48 532 L 1280 532 L 1280 112 L 48 112 Z" fill="#1c1915" fill-opacity="0.54" stroke="#8c7355" stroke-width="2.5" stroke-dasharray="12,5"/>
+  <text x="1264" y="132" text-anchor="end" fill="#c2a378" font-family="Microsoft YaHei, sans-serif" font-size="12" font-weight="bold">▲ 北区版筑夯土高台基 (+4.5m ~ +6.0m · 王城外郭城垣、三重礼门与明堂正殿)</text>
+
+  <!-- ==================== NORTH ROYAL HIGH TERRACE (Z28, Z27, Z26, Z24, Z25) ==================== -->
+  <!-- Z28 North Inner Gate & Royal Music Vault -->
+  <rect x="524" y="122" width="280" height="52" rx="5" fill="#232830" stroke="#94a3b8" stroke-width="2"/>
+  <text x="664" y="146" text-anchor="middle" fill="#e2e8f0" font-family="Microsoft YaHei, sans-serif" font-size="13" font-weight="bold">Z28 北王城内门阙庭与皇家乐库封门 (+5.0m)</text>
+  <text x="664" y="164" text-anchor="middle" fill="#94a3b8" font-family="Microsoft YaHei, sans-serif" font-size="10.5">对接王城深处内道 · 全图撤离总栓</text>
+
+  <!-- Z27 Grand Harmony Main Hall (Ming Tang) -->
+  <rect x="464" y="186" width="400" height="114" rx="6" fill="#262d28" stroke="#d97706" stroke-width="3.2"/>
+  <rect x="484" y="198" width="360" height="90" rx="4" fill="none" stroke="#5fb3a2" stroke-width="1.5" stroke-dasharray="6,4"/>
+  <text x="664" y="226" text-anchor="middle" fill="#fef3c7" font-family="Microsoft YaHei, sans-serif" font-size="15.5" font-weight="bold">Z27 王城合鸣正殿 · 明堂大殿 (+6.0m / 殿高20m)</text>
+  <text x="664" y="248" text-anchor="middle" fill="#5eead4" font-family="Microsoft YaHei, sans-serif" font-size="12" font-weight="bold">★ 主声源分段录音核心圣殿 (2s+2s) · 全套周王编钟石磬主祭台</text>
+  <text x="664" y="270" text-anchor="middle" fill="#cbd5e1" font-family="Microsoft YaHei, sans-serif" font-size="11">双层夯土高台 · 炭黑粗原木方柱 · 周代四坡大屋顶 · DryStone/Metal</text>
+
+  <!-- Z26 Inner Harmony Plaza (Tingliao) -->
+  <rect x="404" y="316" width="520" height="106" rx="6" fill="#202a2e" stroke="#5fb3a2" stroke-width="2.4"/>
+  <circle cx="446" cy="342" r="8" fill="#7c2d12" stroke="#f97316" stroke-width="1.6"/>
+  <circle cx="520" cy="342" r="8" fill="#7c2d12" stroke="#f97316" stroke-width="1.6"/>
+  <circle cx="808" cy="342" r="8" fill="#7c2d12" stroke="#f97316" stroke-width="1.6"/>
+  <circle cx="882" cy="342" r="8" fill="#7c2d12" stroke="#f97316" stroke-width="1.6"/>
+  <circle cx="446" cy="396" r="8" fill="#7c2d12" stroke="#f97316" stroke-width="1.6"/>
+  <circle cx="882" cy="396" r="8" fill="#7c2d12" stroke="#f97316" stroke-width="1.6"/>
+  <text x="664" y="356" text-anchor="middle" fill="#f8fafc" font-family="Microsoft YaHei, sans-serif" font-size="15" font-weight="bold">Z26 礼门内庭庭燎大广场 (+4.5m · 72m×48m)</text>
+  <text x="664" y="378" text-anchor="middle" fill="#99f6e4" font-family="Microsoft YaHei, sans-serif" font-size="11.5">八尊青铜庭燎火盆 · 浅水环沟导声 · 第03章夜间合鸣主舞台</text>
+  <text x="664" y="398" text-anchor="middle" fill="#fca5a5" font-family="Microsoft YaHei, sans-serif" font-size="11.5">E01_NPC08 合鸣引路禽 低空盘旋区 · DryStone / ShallowWater</text>
+
+  <!-- Z24 Triple Royal Ritual Gate & Z25 Flanking Rampart Towers -->
+  <rect x="394" y="438" width="540" height="82" rx="5" fill="#2f271f" stroke="#f59e0b" stroke-width="3"/>
+  <!-- Z25 West & East Rampart Towers + Barracks (+9.5m) -->
+  <rect x="278" y="428" width="108" height="96" rx="5" fill="#3a2c1e" stroke="#f97316" stroke-width="2.4"/>
+  <text x="332" y="464" text-anchor="middle" fill="#ffedd5" font-family="Microsoft YaHei, sans-serif" font-size="12" font-weight="bold">Z25 西城垣望楼</text>
+  <text x="332" y="484" text-anchor="middle" fill="#fbbf24" font-family="Microsoft YaHei, sans-serif" font-size="10.5">+9.5m · 守卫兵舍</text>
+  <text x="332" y="502" text-anchor="middle" fill="#cbd5e1" font-family="Microsoft YaHei, sans-serif" font-size="9.5">P18 单向撤离起端</text>
+
+  <rect x="942" y="428" width="108" height="96" rx="5" fill="#223337" stroke="#5fb3a2" stroke-width="2.4"/>
+  <text x="996" y="464" text-anchor="middle" fill="#ccfbf1" font-family="Microsoft YaHei, sans-serif" font-size="12" font-weight="bold">Z25 东城垣望楼</text>
+  <text x="996" y="484" text-anchor="middle" fill="#5eead4" font-family="Microsoft YaHei, sans-serif" font-size="10.5">+9.5m · 守卫兵舍</text>
+  <text x="996" y="502" text-anchor="middle" fill="#cbd5e1" font-family="Microsoft YaHei, sans-serif" font-size="9.5">P19 单向撤离起端</text>
+
+  <!-- Three Gate Channels P10 -->
+  <rect x="458" y="446" width="90" height="19" fill="#453322" stroke="#fbbf24" stroke-width="1.3"/>
+  <rect x="619" y="446" width="90" height="19" fill="#453322" stroke="#fbbf24" stroke-width="1.3"/>
+  <rect x="780" y="446" width="90" height="19" fill="#453322" stroke="#fbbf24" stroke-width="1.3"/>
+  <text x="503" y="460" text-anchor="middle" fill="#fde68a" font-family="Microsoft YaHei, sans-serif" font-size="10">P10 西礼门</text>
+  <text x="664" y="460" text-anchor="middle" fill="#fde68a" font-family="Microsoft YaHei, sans-serif" font-size="10">P10 中礼门</text>
+  <text x="825" y="460" text-anchor="middle" fill="#fde68a" font-family="Microsoft YaHei, sans-serif" font-size="10">P10 东礼门</text>
+  <text x="664" y="488" text-anchor="middle" fill="#fef3c7" font-family="Microsoft YaHei, sans-serif" font-size="14" font-weight="bold">Z24 王城三重礼门城阙 (+4.5m / 阙顶+13.5m)</text>
+  <text x="664" y="508" text-anchor="middle" fill="#fca5a5" font-family="Microsoft YaHei, sans-serif" font-size="11">三门两拍轮封石闸 · E01_NPC07 礼序司门 驻守 (门洞前后缓冲≥4.5m)</text>
+
+  <!-- Z23 Dividing Grand Drill Ground & P09 16m Grand Stairs -->
+  <rect x="524" y="538" width="280" height="114" rx="5" fill="#252a30" stroke="#d97706" stroke-width="2.2"/>
+  <line x1="628" y1="542" x2="628" y2="648" stroke="#f59e0b" stroke-width="2.6" stroke-dasharray="7,3"/>
+  <line x1="700" y1="542" x2="700" y2="648" stroke="#5fb3a2" stroke-width="2.6" stroke-dasharray="7,3"/>
+  <text x="664" y="578" text-anchor="middle" fill="#fef3c7" font-family="Microsoft YaHei, sans-serif" font-size="14" font-weight="bold">Z23 分界大校场与登台御道</text>
+  <text x="664" y="600" text-anchor="middle" fill="#fde68a" font-family="Microsoft YaHei, sans-serif" font-size="11">P09 16m宽大石阶 (0m → +4.5m)</text>
+  <text x="664" y="622" text-anchor="middle" fill="#cbd5e1" font-family="Microsoft YaHei, sans-serif" font-size="10.5">青铜导声主槽分岔汇流广场</text>
+
+  <!-- ==================== WEST WING: MASSIVE BRONZE FOUNDRY ECOSYSTEM (Z05-Z14) ==================== -->
+  <!-- Z12 Quenching Water Pool (Optional Sound 1) -->
+  <rect x="48" y="206" width="212" height="122" rx="8" fill="#172c34" stroke="#38bdf8" stroke-width="2.4"/>
+  <text x="154" y="244" text-anchor="middle" fill="#e0f2fe" font-family="Microsoft YaHei, sans-serif" font-size="13.5" font-weight="bold">Z12 淬火引水池与冷雾场</text>
+  <text x="154" y="266" text-anchor="middle" fill="#5eead4" font-family="Microsoft YaHei, sans-serif" font-size="11.5" font-weight="bold">★ 可选声源1: 红铜淬鸣</text>
+  <text x="154" y="288" text-anchor="middle" fill="#7dd3fc" font-family="Microsoft YaHei, sans-serif" font-size="10.5">-1m/0m · 白雾遮蔽 · ShallowWater</text>
+  <text x="154" y="308" text-anchor="middle" fill="#94a3b8" font-family="Microsoft YaHei, sans-serif" font-size="10">下通 P20 引溪总暗涵 (-3.5m)</text>
+
+  <!-- Z13 Semi-finished Bronze Warehouse -->
+  <rect x="274" y="236" width="114" height="156" rx="5" fill="#282622" stroke="#d97706" stroke-width="2"/>
+  <text x="331" y="294" text-anchor="middle" fill="#fef3c7" font-family="Microsoft YaHei, sans-serif" font-size="12.5" font-weight="bold">Z13 青铜</text>
+  <text x="331" y="314" text-anchor="middle" fill="#fef3c7" font-family="Microsoft YaHei, sans-serif" font-size="12.5" font-weight="bold">半成品库房</text>
+  <text x="331" y="338" text-anchor="middle" fill="#fbbf24" font-family="Microsoft YaHei, sans-serif" font-size="10">+1.5m 高墙严守</text>
+  <text x="331" y="358" text-anchor="middle" fill="#cbd5e1" font-family="Microsoft YaHei, sans-serif" font-size="9.5">未校音编钟/大鼎</text>
+
+  <!-- Z08 Cliffside Clay Mold Drying Caves -->
+  <rect x="48" y="366" width="150" height="202" rx="8" fill="#26282d" stroke="#a8a29e" stroke-width="2.2"/>
+  <text x="123" y="438" text-anchor="middle" fill="#f1f5f9" font-family="Microsoft YaHei, sans-serif" font-size="13.5" font-weight="bold">Z08 依崖陶范</text>
+  <text x="123" y="458" text-anchor="middle" fill="#f1f5f9" font-family="Microsoft YaHei, sans-serif" font-size="13.5" font-weight="bold">阴干土窖群</text>
+  <text x="123" y="482" text-anchor="middle" fill="#5eead4" font-family="Microsoft YaHei, sans-serif" font-size="11">双链线索(长稳链)</text>
+  <text x="123" y="504" text-anchor="middle" fill="#cbd5e1" font-family="Microsoft YaHei, sans-serif" font-size="10">+1.5m/-1.5m 崖窑</text>
+
+  <!-- Z11 Mold-Breaking & Rough Grinding Yard -->
+  <rect x="212" y="544" width="144" height="114" rx="6" fill="#272420" stroke="#a8a29e" stroke-width="2"/>
+  <text x="284" y="586" text-anchor="middle" fill="#f1f5f9" font-family="Microsoft YaHei, sans-serif" font-size="13" font-weight="bold">Z11 破范与锉磨场</text>
+  <text x="284" y="608" text-anchor="middle" fill="#fde68a" font-family="Microsoft YaHei, sans-serif" font-size="10.5">0.0m · 碎陶范堆</text>
+  <text x="284" y="628" text-anchor="middle" fill="#cbd5e1" font-family="Microsoft YaHei, sans-serif" font-size="10">金属锉磨底噪掩护</text>
+
+  <!-- Z14 Bronze Acoustic Channel Master Control Pavilion -->
+  <rect x="370" y="556" width="140" height="102" rx="5" fill="#2e261b" stroke="#f59e0b" stroke-width="2.6"/>
+  <text x="440" y="588" text-anchor="middle" fill="#fef3c7" font-family="Microsoft YaHei, sans-serif" font-size="12.5" font-weight="bold">Z14 导声槽水闸亭</text>
+  <text x="440" y="610" text-anchor="middle" fill="#fbbf24" font-family="Microsoft YaHei, sans-serif" font-size="10.5">+2.5m · A/B/C总闸</text>
+  <text x="440" y="630" text-anchor="middle" fill="#cbd5e1" font-family="Microsoft YaHei, sans-serif" font-size="9.5">物理扩音罩·待命预置</text>
+
+  <!-- Z09 Hundred-Pace 6-Furnace Smelting Shed -->
+  <rect x="48" y="592" width="188" height="218" rx="6" fill="#331e17" stroke="#f97316" stroke-width="2.6"/>
+  <circle cx="96" cy="634" r="14" fill="#7c2d12" stroke="#fb923c" stroke-width="1.8"/>
+  <circle cx="142" cy="634" r="14" fill="#7c2d12" stroke="#fb923c" stroke-width="1.8"/>
+  <circle cx="188" cy="634" r="14" fill="#7c2d12" stroke="#fb923c" stroke-width="1.8"/>
+  <circle cx="96" cy="676" r="14" fill="#9a3412" stroke="#fdba74" stroke-width="1.8"/>
+  <circle cx="142" cy="676" r="14" fill="#9a3412" stroke="#fdba74" stroke-width="1.8"/>
+  <circle cx="188" cy="676" r="14" fill="#9a3412" stroke="#fdba74" stroke-width="1.8"/>
+  <text x="142" y="726" text-anchor="middle" fill="#ffedd5" font-family="Microsoft YaHei, sans-serif" font-size="14" font-weight="bold">Z09 百步连炉大棚</text>
+  <text x="142" y="748" text-anchor="middle" fill="#fdba74" font-family="Microsoft YaHei, sans-serif" font-size="11">6座周代鼓风竖炉</text>
+  <text x="142" y="770" text-anchor="middle" fill="#cbd5e1" font-family="Microsoft YaHei, sans-serif" font-size="10.5">周期强噪潜行窗口</text>
+  <text x="142" y="790" text-anchor="middle" fill="#94a3b8" font-family="Microsoft YaHei, sans-serif" font-size="9.5">DryStone / Metal</text>
+
+  <!-- Z10 Sunken Giant Bell & Tripod Casting Pit -->
+  <rect x="258" y="676" width="260" height="196" rx="8" fill="#25201c" stroke="#d97706" stroke-width="2.6"/>
+  <rect x="294" y="704" width="188" height="82" rx="4" fill="#181412" stroke="#b45309" stroke-width="1.8" stroke-dasharray="5,3"/>
+  <text x="388" y="742" text-anchor="middle" fill="#fef3c7" font-family="Microsoft YaHei, sans-serif" font-size="14" font-weight="bold">Z10 巨鼎大钟浇铸范坑场</text>
+  <text x="388" y="764" text-anchor="middle" fill="#fbbf24" font-family="Microsoft YaHei, sans-serif" font-size="11">深挖 -3.5m 真实埋范地坑 + 铜液溜槽</text>
+  <text x="388" y="814" text-anchor="middle" fill="#fca5a5" font-family="Microsoft YaHei, sans-serif" font-size="11.5">E01_NPC04 铸声匠卫 核心巡防区</text>
+  <text x="388" y="838" text-anchor="middle" fill="#cbd5e1" font-family="Microsoft YaHei, sans-serif" font-size="10.5">强声诱敌偏离中轴 · DryStone / Metal</text>
+
+  <!-- Z07 Clay Selection & Molding Yard -->
+  <rect x="48" y="828" width="188" height="106" rx="6" fill="#1f282e" stroke="#64748b" stroke-width="2"/>
+  <text x="142" y="868" text-anchor="middle" fill="#e2e8f0" font-family="Microsoft YaHei, sans-serif" font-size="13" font-weight="bold">Z07 选泥淘沙制模大院</text>
+  <text x="142" y="890" text-anchor="middle" fill="#7dd3fc" font-family="Microsoft YaHei, sans-serif" font-size="10.5">0.0m · 淘泥水池/翻模案</text>
+  <text x="142" y="910" text-anchor="middle" fill="#94a3b8" font-family="Microsoft YaHei, sans-serif" font-size="9.5">ShallowWater / DryStone</text>
+
+  <!-- Z06 Copper Ore & Charcoal Kilns -->
+  <rect x="258" y="890" width="234" height="104" rx="8" fill="#232528" stroke="#78716c" stroke-width="2"/>
+  <text x="375" y="928" text-anchor="middle" fill="#e7e5e4" font-family="Microsoft YaHei, sans-serif" font-size="13.5" font-weight="bold">Z06 露天铜矿与烧炭黑窑群</text>
+  <text x="375" y="950" text-anchor="middle" fill="#a8a29e" font-family="Microsoft YaHei, sans-serif" font-size="11">0.0m · 矿垛/炭窑/石碾/独轮车</text>
+  <text x="375" y="972" text-anchor="middle" fill="#cbd5e1" font-family="Microsoft YaHei, sans-serif" font-size="10">天然掩体群 · P06运料大道</text>
+
+  <!-- Z05 Artisans' Rammed-Earth Quarters & Alleys -->
+  <rect x="48" y="954" width="194" height="128" rx="6" fill="#252422" stroke="#78716c" stroke-width="2"/>
+  <text x="145" y="1002" text-anchor="middle" fill="#e7e5e4" font-family="Microsoft YaHei, sans-serif" font-size="13.5" font-weight="bold">Z05 工匠宿棚与炊烟巷</text>
+  <text x="145" y="1024" text-anchor="middle" fill="#a8a29e" font-family="Microsoft YaHei, sans-serif" font-size="11">+0.5m · 错落夯土居所与柴垛</text>
+  <text x="145" y="1046" text-anchor="middle" fill="#cbd5e1" font-family="Microsoft YaHei, sans-serif" font-size="10">外围潜行多叉小巷 (P04)</text>
+
+  <!-- ==================== EAST WING: BELLS, CHIMES & STONE GARDEN (Z15-Z22) ==================== -->
+  <!-- Z22 Grand Scribe Bamboo-Slip Archive (2-court) -->
+  <rect x="1032" y="156" width="236" height="148" rx="6" fill="#26292e" stroke="#cbd5e1" stroke-width="2.2"/>
+  <text x="1150" y="206" text-anchor="middle" fill="#f8fafc" font-family="Microsoft YaHei, sans-serif" font-size="14" font-weight="bold">Z22 太史竹简藏谱署</text>
+  <text x="1150" y="228" text-anchor="middle" fill="#fde68a" font-family="Microsoft YaHei, sans-serif" font-size="11.5">+4.5m 两进院落 · 轮封两拍时序</text>
+  <text x="1150" y="250" text-anchor="middle" fill="#cbd5e1" font-family="Microsoft YaHei, sans-serif" font-size="10.5">校律偏院 · 鼎铭拓片 · P15通Z26</text>
+  <text x="1150" y="272" text-anchor="middle" fill="#94a3b8" font-family="Microsoft YaHei, sans-serif" font-size="10">Wood / DryStone</text>
+
+  <!-- Z20 Grand Master Bell Hall (+4.5m) & Z21 Underground Listening Crypt (-2.5m) -->
+  <rect x="1062" y="330" width="212" height="186" rx="6" fill="#1d2c2e" stroke="#5fb3a2" stroke-width="2.8"/>
+  <text x="1168" y="370" text-anchor="middle" fill="#ccfbf1" font-family="Microsoft YaHei, sans-serif" font-size="14.5" font-weight="bold">Z20 太师编钟试音大堂</text>
+  <text x="1168" y="392" text-anchor="middle" fill="#5eead4" font-family="Microsoft YaHei, sans-serif" font-size="11">+4.5m 夯土台 · 甬钟/镈钟阵</text>
+  <text x="1168" y="414" text-anchor="middle" fill="#fca5a5" font-family="Microsoft YaHei, sans-serif" font-size="11">E01_NPC05 钟石辨听兽 主防区</text>
+  <!-- Z21 under Z20 -->
+  <rect x="1080" y="434" width="176" height="62" rx="4" fill="#122129" stroke="#38bdf8" stroke-width="1.6" stroke-dasharray="5,3"/>
+  <text x="1168" y="460" text-anchor="middle" fill="#7dd3fc" font-family="Microsoft YaHei, sans-serif" font-size="11" font-weight="bold">Z21 钟堂地底听音土窖</text>
+  <text x="1168" y="480" text-anchor="middle" fill="#99f6e4" font-family="Microsoft YaHei, sans-serif" font-size="10">-2.5m · 大陶瓮直听真钟</text>
+
+  <!-- Z18 Folded-Wall Echo Stone Garden -->
+  <rect x="1044" y="556" width="224" height="176" rx="8" fill="#232830" stroke="#94a3b8" stroke-width="2.2"/>
+  <polyline points="1064,580 1090,602 1064,624 1090,646" fill="none" stroke="#64748b" stroke-width="3"/>
+  <polyline points="1248,580 1222,602 1248,624 1222,646" fill="none" stroke="#64748b" stroke-width="3"/>
+  <text x="1156" y="676" text-anchor="middle" fill="#f1f5f9" font-family="Microsoft YaHei, sans-serif" font-size="14" font-weight="bold">Z18 折壁回音石园</text>
+  <text x="1156" y="698" text-anchor="middle" fill="#7dd3fc" font-family="Microsoft YaHei, sans-serif" font-size="11">+1.5m · 夯土影壁折音迷阵</text>
+  <text x="1156" y="718" text-anchor="middle" fill="#cbd5e1" font-family="Microsoft YaHei, sans-serif" font-size="10">Q键缓步多角度测向排假源</text>
+
+  <!-- Z19 Lakeside Listening Timber Pavilion -->
+  <rect x="862" y="566" width="154" height="106" rx="5" fill="#23302b" stroke="#5fb3a2" stroke-width="2"/>
+  <text x="939" y="604" text-anchor="middle" fill="#ccfbf1" font-family="Microsoft YaHei, sans-serif" font-size="13" font-weight="bold">Z19 静水听音长亭</text>
+  <text x="939" y="626" text-anchor="middle" fill="#99f6e4" font-family="Microsoft YaHei, sans-serif" font-size="10.5">+0.5m · 隔水辨真假回声</text>
+  <text x="939" y="646" text-anchor="middle" fill="#94a3b8" font-family="Microsoft YaHei, sans-serif" font-size="9.5">Wood / ShallowWater</text>
+
+  <!-- Z17 Shallow-Water Acoustic Court & Stone Chime Pavilion (Optional Sound 2) -->
+  <rect x="762" y="690" width="256" height="186" rx="10" fill="#162d35" stroke="#38bdf8" stroke-width="2.5"/>
+  <rect x="842" y="742" width="96" height="62" rx="4" fill="#26363d" stroke="#5eead4" stroke-width="1.6"/>
+  <text x="890" y="724" text-anchor="middle" fill="#e0f2fe" font-family="Microsoft YaHei, sans-serif" font-size="14.5" font-weight="bold">Z17 试音浅水方庭与石亭</text>
+  <text x="890" y="776" text-anchor="middle" fill="#5eead4" font-family="Microsoft YaHei, sans-serif" font-size="11.5" font-weight="bold">★ 可选声源2: 石磬</text>
+  <text x="890" y="832" text-anchor="middle" fill="#7dd3fc" font-family="Microsoft YaHei, sans-serif" font-size="11">-0.5m/0m · 青苔石板活水大庭</text>
+  <text x="890" y="854" text-anchor="middle" fill="#94a3b8" font-family="Microsoft YaHei, sans-serif" font-size="10">ShallowWater / DryStone</text>
+
+  <!-- Z16 Stone Chime Water-Grinding Yard -->
+  <rect x="840" y="896" width="206" height="114" rx="6" fill="#25282e" stroke="#94a3b8" stroke-width="2"/>
+  <text x="943" y="938" text-anchor="middle" fill="#f1f5f9" font-family="Microsoft YaHei, sans-serif" font-size="13.5" font-weight="bold">Z16 磐石水磨琢磬大院</text>
+  <text x="943" y="960" text-anchor="middle" fill="#fbbf24" font-family="Microsoft YaHei, sans-serif" font-size="11">0.0m · 双链线索(短险链)</text>
+  <text x="943" y="982" text-anchor="middle" fill="#cbd5e1" font-family="Microsoft YaHei, sans-serif" font-size="10">水磨石槽 · 定音石砧</text>
+
+  <!-- Z15 East Creek Quarry & Stone Cliff Slope -->
+  <rect x="1064" y="766" width="210" height="260" rx="10" fill="#26292e" stroke="#78716c" stroke-width="2.2"/>
+  <text x="1169" y="868" text-anchor="middle" fill="#f1f5f9" font-family="Microsoft YaHei, sans-serif" font-size="14" font-weight="bold">Z15 东溪采石场与</text>
+  <text x="1169" y="888" text-anchor="middle" fill="#f1f5f9" font-family="Microsoft YaHei, sans-serif" font-size="14" font-weight="bold">粗凿石坯崖坡</text>
+  <text x="1169" y="914" text-anchor="middle" fill="#cbd5e1" font-family="Microsoft YaHei, sans-serif" font-size="11">0m ~ +3.0m 青石断崖</text>
+  <text x="1169" y="936" text-anchor="middle" fill="#94a3b8" font-family="Microsoft YaHei, sans-serif" font-size="10">巨石滑道 · 高坡俯瞰东苑</text>
+
+  <!-- ==================== SOUTH ENTRY, WHARF & SAFE SUPPORT (Z01-Z04) ==================== -->
+  <!-- Z01 South Water Gate & Twin Rammed-Earth Towers -->
+  <rect x="514" y="1146" width="300" height="122" rx="6" fill="#202e25" stroke="#4ade80" stroke-width="3"/>
+  <text x="664" y="1186" text-anchor="middle" fill="#bbf7d0" font-family="Microsoft YaHei, sans-serif" font-size="15" font-weight="bold">Z01 南郭水关与夯土双阙 (出生 &amp; Lv.0 撤离)</text>
+  <text x="664" y="1210" text-anchor="middle" fill="#86efac" font-family="Microsoft YaHei, sans-serif" font-size="11.5">跨溪双阙 · 远眺百步熔炉烟火与北高台三重礼门</text>
+  <text x="664" y="1232" text-anchor="middle" fill="#cbd5e1" font-family="Microsoft YaHei, sans-serif" font-size="10.5">三路单向撤离捷径 (P18/P19/P20) 汇归本区</text>
+
+  <!-- Z04 Wharf & Copper Boats -->
+  <rect x="534" y="1026" width="260" height="92" rx="8" fill="#172c34" stroke="#38bdf8" stroke-width="2.2"/>
+  <text x="664" y="1062" text-anchor="middle" fill="#e0f2fe" font-family="Microsoft YaHei, sans-serif" font-size="14" font-weight="bold">Z04 护坊运铜石埠码头</text>
+  <text x="664" y="1084" text-anchor="middle" fill="#7dd3fc" font-family="Microsoft YaHei, sans-serif" font-size="11">平底木船 · 木吊架 · 水路潜入东西翼</text>
+
+  <!-- Z02 Safe Support Courtyard (West Bank) -->
+  <rect x="268" y="1020" width="218" height="106" rx="6" fill="#1e2d2c" stroke="#2dd4bf" stroke-width="2.5"/>
+  <text x="377" y="1054" text-anchor="middle" fill="#ccfbf1" font-family="Microsoft YaHei, sans-serif" font-size="13.5" font-weight="bold">Z02 陶埙补器人破窑小院</text>
+  <text x="377" y="1076" text-anchor="middle" fill="#5eead4" font-family="Microsoft YaHei, sans-serif" font-size="11">+1.5m · 中立 NPC 安全支援位</text>
+  <text x="377" y="1098" text-anchor="middle" fill="#cbd5e1" font-family="Microsoft YaHei, sans-serif" font-size="10.5">NPC06 陶埙补器人 / NPC09 掌谱女史</text>
+
+  <!-- Z03 Material Checkpoint (East Bank) -->
+  <rect x="836" y="1028" width="184" height="96" rx="5" fill="#262a30" stroke="#94a3b8" stroke-width="2"/>
+  <text x="928" y="1064" text-anchor="middle" fill="#e2e8f0" font-family="Microsoft YaHei, sans-serif" font-size="13" font-weight="bold">Z03 验料卡口与简牍棚</text>
+  <text x="928" y="1086" text-anchor="middle" fill="#cbd5e1" font-family="Microsoft YaHei, sans-serif" font-size="10.5">+1.5m · 初始线索与石秤台</text>
+
+  <!-- ==================== HIGH WALKWAYS, SHORTCUTS & CULVERT ==================== -->
+  <!-- P16 & P17 Rampart Walkways (+9.5m, 0.95m railing) -->
+  <path d="M 220 710 L 332 620 L 332 524" fill="none" stroke="#f59e0b" stroke-width="4.5" stroke-dasharray="10,4"/>
+  <path d="M 386 476 L 942 476" fill="none" stroke="#f59e0b" stroke-width="3" stroke-dasharray="8,4"/>
+  <path d="M 996 524 L 996 630 L 1062 490" fill="none" stroke="#5fb3a2" stroke-width="4.5" stroke-dasharray="10,4"/>
+
+  <!-- P18 & P19 One-way Extraction Shortcuts -->
+  <path d="M 304 524 L 250 568 L 250 1004 L 514 1170" fill="none" stroke="#4ade80" stroke-width="2.6" stroke-dasharray="7,4" marker-end="url(#arrowGreen)"/>
+  <path d="M 1020 524 L 1036 568 L 1036 1018 L 814 1170" fill="none" stroke="#4ade80" stroke-width="2.6" stroke-dasharray="7,4" marker-end="url(#arrowGreen)"/>
+
+  <!-- P20 Underground Creek Culvert (-3.5m) -->
+  <path d="M 260 280 L 360 660 L 664 684 L 1080 468" fill="none" stroke="#38bdf8" stroke-width="2.5" stroke-dasharray="5,4"/>
+  <text x="664" y="676" text-anchor="middle" fill="#7dd3fc" font-family="Microsoft YaHei, sans-serif" font-size="11" font-weight="bold">P20 引溪淬火石砌总暗涵 (-3.5m · ShallowWater · 贯通西淬火池 Z12 与东听音窖 Z21)</text>
+
+  <!-- ==================== RIGHT LEGEND & OVERVIEW PANEL ==================== -->
+  <rect x="1322" y="92" width="494" height="1204" rx="8" fill="#171b21" stroke="#3c434d" stroke-width="2"/>
+  <text x="1346" y="132" fill="#ece3d3" font-family="Microsoft YaHei, sans-serif" font-size="18" font-weight="bold">v03 超大尺度周代格局 · 总控图例</text>
+  <line x1="1346" y1="146" x2="1792" y2="146" stroke="#334155" stroke-width="1.5"/>
+
+  <text x="1346" y="178" fill="#f59e0b" font-family="Microsoft YaHei, sans-serif" font-size="14" font-weight="bold">一、体量全面升级（约 8.32 万㎡）</text>
+  <text x="1346" y="204" fill="#e2e8f0" font-family="Microsoft YaHei, sans-serif" font-size="12">· 总占地：260m (东西) × 320m (南北)</text>
+  <text x="1346" y="226" fill="#e2e8f0" font-family="Microsoft YaHei, sans-serif" font-size="12">· 探索区块：28 座真实周代大型功能区/院落 (Z01-Z28)</text>
+  <text x="1346" y="248" fill="#e2e8f0" font-family="Microsoft YaHei, sans-serif" font-size="12">  + 20 条真实街巷/水滩/马道/暗涵 (P01-P20) = 48 区块</text>
+  <text x="1346" y="270" fill="#86efac" font-family="Microsoft YaHei, sans-serif" font-size="12">· 探索深度：60～90 分钟级超大箱庭，零机械格子套壳</text>
+
+  <line x1="1346" y1="296" x2="1792" y2="296" stroke="#334155" stroke-width="1"/>
+  <text x="1346" y="324" fill="#5eead4" font-family="Microsoft YaHei, sans-serif" font-size="14" font-weight="bold">二、四大风貌生态板块</text>
+  <text x="1346" y="352" fill="#86efac" font-family="Microsoft YaHei, sans-serif" font-size="12" font-weight="bold">1. 南区漕溪与工坊村落 (Z01-Z05)</text>
+  <text x="1358" y="372" fill="#cbd5e1" font-family="Microsoft YaHei, sans-serif" font-size="11">跨溪双阙水关、运铜木船石埠码头、陶埙破窑安全小院、</text>
+  <text x="1358" y="390" fill="#cbd5e1" font-family="Microsoft YaHei, sans-serif" font-size="11">验料棚、烟火工匠宿棚小巷</text>
+
+  <text x="1346" y="422" fill="#fb923c" font-family="Microsoft YaHei, sans-serif" font-size="12" font-weight="bold">2. 西翼十里烟火青铜重工坊 (Z06-Z14)</text>
+  <text x="1358" y="442" fill="#cbd5e1" font-family="Microsoft YaHei, sans-serif" font-size="11">矿炭黑窑 → 选泥翻模 → 依崖陶范土窖 → 6竖炉百步连棚</text>
+  <text x="1358" y="460" fill="#cbd5e1" font-family="Microsoft YaHei, sans-serif" font-size="11">→ 深挖3.5m埋范地坑 → 破范锉磨 → 淬火雾池 → 高墙库房</text>
+  <text x="1358" y="478" fill="#cbd5e1" font-family="Microsoft YaHei, sans-serif" font-size="11">→ 青铜导声槽总控水闸亭</text>
+
+  <text x="1346" y="510" fill="#7dd3fc" font-family="Microsoft YaHei, sans-serif" font-size="12" font-weight="bold">3. 东翼清幽钟石校音石苑 (Z15-Z22)</text>
+  <text x="1358" y="530" fill="#cbd5e1" font-family="Microsoft YaHei, sans-serif" font-size="11">青石采石崖坡 → 水磨琢磬 → 浅水试音方庭 → 临水听音亭</text>
+  <text x="1358" y="548" fill="#cbd5e1" font-family="Microsoft YaHei, sans-serif" font-size="11">→ 折壁回音石园 → 高台编钟大堂 &amp; 地底土窖 → 两进藏谱署</text>
+
+  <text x="1346" y="580" fill="#fde68a" font-family="Microsoft YaHei, sans-serif" font-size="12" font-weight="bold">4. 中北高台王城三重礼门 (Z23-Z28)</text>
+  <text x="1358" y="600" fill="#cbd5e1" font-family="Microsoft YaHei, sans-serif" font-size="11">分界大校场与16m登台御道 → 三重礼门城阙 &amp; 东西望楼兵舍</text>
+  <text x="1358" y="618" fill="#cbd5e1" font-family="Microsoft YaHei, sans-serif" font-size="11">→ 八尊庭燎合鸣大广场 → 明堂式合鸣正殿 → 北门乐库封门</text>
+
+  <line x1="1346" y1="644" x2="1792" y2="644" stroke="#334155" stroke-width="1"/>
+  <text x="1346" y="672" fill="#f59e0b" font-family="Microsoft YaHei, sans-serif" font-size="14" font-weight="bold">三、双章复用与 6 名专属 NPC 落位</text>
+  <text x="1346" y="698" fill="#fb923c" font-family="Microsoft YaHei, sans-serif" font-size="11.5" font-weight="bold">● 第 02 大章《钟石铸声》（昼间阴云 + 炉火强对比）</text>
+  <text x="1358" y="718" fill="#cbd5e1" font-family="Microsoft YaHei, sans-serif" font-size="11">NPC04 铸声匠卫 (Z10范坑) · NPC05 辨听兽 (Z20编钟堂)</text>
+  <text x="1358" y="736" fill="#86efac" font-family="Microsoft YaHei, sans-serif" font-size="11">NPC06 陶埙补器人 (Z02 破窑小院安全支援位)</text>
+
+  <text x="1346" y="766" fill="#93c5fd" font-family="Microsoft YaHei, sans-serif" font-size="11.5" font-weight="bold">● 第 03 大章《王城合鸣》（礼门冷月夜间 + 庭燎火光）</text>
+  <text x="1358" y="786" fill="#cbd5e1" font-family="Microsoft YaHei, sans-serif" font-size="11">NPC07 礼序司门 (Z24三门轮封) · NPC08 引路禽 (Z26大广场)</text>
+  <text x="1358" y="804" fill="#86efac" font-family="Microsoft YaHei, sans-serif" font-size="11">NPC09 掌谱女史 (Z02安全小院 / Z22藏谱署外廊)</text>
+
+  <line x1="1346" y1="830" x2="1792" y2="830" stroke="#334155" stroke-width="1"/>
+  <text x="1346" y="858" fill="#4ade80" font-family="Microsoft YaHei, sans-serif" font-size="14" font-weight="bold">四、多路立体渗透 + 3 条单向撤离捷径</text>
+  <text x="1346" y="884" fill="#e2e8f0" font-family="Microsoft YaHei, sans-serif" font-size="11.5">· 中轴大御道正攻 (Z01 → Z23 → Z24 → Z27)</text>
+  <text x="1346" y="904" fill="#e2e8f0" font-family="Microsoft YaHei, sans-serif" font-size="11.5">· 西坊炉火 + 运铜高架栈桥绕行 (Z09 → P16 +9.5m → Z25西)</text>
+  <text x="1346" y="924" fill="#e2e8f0" font-family="Microsoft YaHei, sans-serif" font-size="11.5">· 东崖采石 + 浅水方庭 + 藏谱署东廊 (Z15 → Z17 → Z22 → Z26)</text>
+  <text x="1346" y="944" fill="#e2e8f0" font-family="Microsoft YaHei, sans-serif" font-size="11.5">· 漕溪水路潜入 + 引溪总暗涵深潜 (Z04 → Z12 → P20 -3.5m)</text>
+  <text x="1346" y="970" fill="#86efac" font-family="Microsoft YaHei, sans-serif" font-size="11.5" font-weight="bold">单向捷径：P18 西垣反锁门 · P19 东垣反锁门 · P20 暗涵翻板</text>
+
+  <line x1="1346" y1="996" x2="1792" y2="996" stroke="#334155" stroke-width="1"/>
+  <text x="1346" y="1024" fill="#fbbf24" font-family="Microsoft YaHei, sans-serif" font-size="14" font-weight="bold">五、全硬指标与美学红线核验</text>
+  <text x="1346" y="1050" fill="#cbd5e1" font-family="Microsoft YaHei, sans-serif" font-size="11.5">✓ 主战通道净宽 ≥ 4.0m，净高 ≥ 3.5m，门洞缓冲 ≥ 3.0m</text>
+  <text x="1346" y="1072" fill="#cbd5e1" font-family="Microsoft YaHei, sans-serif" font-size="11.5">✓ 全城垣马道与木栈桥护栏统一 0.95m (半身掩体)</text>
+  <text x="1346" y="1094" fill="#cbd5e1" font-family="Microsoft YaHei, sans-serif" font-size="11.5">✓ 地面声学材质全覆盖：DryStone / ShallowWater / Metal / Wood</text>
+  <text x="1346" y="1116" fill="#fca5a5" font-family="Microsoft YaHei, sans-serif" font-size="11.5">✗ 严禁明清飞檐木楼、朱漆游廊、江南镜面水庭、仙侠光效</text>
+
+  <text x="1346" y="1252" fill="#94a3b8" font-family="Microsoft YaHei, sans-serif" font-size="12">方向：上北 (Y+) · 下南 (Y-) · 左西 (X-) · 右东 (X+)</text>
+  <line x1="1620" y1="1248" x2="1760" y2="1248" stroke="#e2e8f0" stroke-width="2"/>
+  <text x="1690" y="1238" text-anchor="middle" fill="#cbd5e1" font-family="Microsoft YaHei, sans-serif" font-size="11">比例尺：30m</text>
+</svg>
