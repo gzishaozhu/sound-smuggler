@@ -1,0 +1,47 @@
+# Unity cache, builds & local editor state
+UnityProject/Library/
+UnityProject/Temp/
+UnityProject/Obj/
+UnityProject/Build/
+UnityProject/Builds/
+UnityProject/Logs/
+UnityProject/UserSettings/
+UnityProject/MemoryCaptures/
+UnityProject/.vs/
+UnityProject/.idea/
+*.csproj
+*.unityproj
+*.sln
+*.suo
+*.tmp
+*.user
+*.userprefs
+*.pidb
+*.booproj
+*.svd
+*.pdb
+*.mdb
+*.opendb
+*.VC.db
+
+# Secrets, tokens & credentials (NEVER commit)
+.env
+.env.*
+*.key
+*.pem
+*.p12
+*.pfx
+*secret*
+*token*
+*credential*
+
+# Game saves, local caches & large temporary raw files
+*.sav
+*.blend1
+*.blend2
+*.bak
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db
+desktop.ini
