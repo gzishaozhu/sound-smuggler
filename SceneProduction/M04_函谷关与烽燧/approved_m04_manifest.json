@@ -1,0 +1,42 @@
+{
+  "module": "M04_函谷关与烽燧",
+  "policy": "Strategy A — lightweight reproducible scripts, design docs/SVG, approved renders/screenshots, and <50MB H.264 MP4 recordings only. Never commit .blend, 2K raw texture packs, unapproved drafts, or secrets.",
+  "max_video_mb": 50,
+  "approved_scripts": [
+    "E:\\game\\ZH01_Blender_Rebuild\\OtherScenes\\可用场景\\时代02\\章节02\\M04_函谷关与烽燧_v01\\m04_world_lib.py",
+    "E:\\game\\ZH01_Blender_Rebuild\\OtherScenes\\可用场景\\时代02\\章节02\\M04_函谷关与烽燧_v01\\build_m04_master_v03_sheer_canyon.py",
+    "E:\\game\\ZH01_Blender_Rebuild\\OtherScenes\\可用场景\\时代02\\章节02\\M04_函谷关与烽燧_v01\\Z17_rebuild_v3_film.py"
+  ],
+  "approved_design": [
+    "E:\\game\\ZH01_Blender_Rebuild\\OtherScenes\\设计图\\时代02\\章节02\\M04_函谷关与烽燧_宏大复杂版_设计包_v01\\M04_函谷关与烽燧_v03_史诗级雄关烽燧大箱庭设计书.md",
+    "E:\\game\\ZH01_Blender_Rebuild\\OtherScenes\\设计图\\时代02\\章节02\\M04_函谷关与烽燧_宏大复杂版_设计包_v01\\M04_函谷关与烽燧_v03_320x380m史诗地形总平面图.svg",
+    "E:\\game\\ZH01_Blender_Rebuild\\OtherScenes\\设计图\\时代02\\章节02\\M04_函谷关与烽燧_宏大复杂版_设计包_v01\\M04_函谷关与烽燧_v03_62m高差纵横山势剖面图.svg"
+  ],
+  "approved_renders": [
+    {
+      "src": "E:\\game\\ZH01_Blender_Rebuild\\OtherScenes\\可用场景\\时代02\\章节02\\M04_函谷关与烽燧_v01\\00_Master_Overview_v03_SheerCanyon\\01_v03_SheerCanyon_BirdEye.jpg",
+      "dst_name": "01_v03_绝壁深切峡谷全景鸟瞰.jpg"
+    },
+    {
+      "src": "E:\\game\\ZH01_Blender_Rebuild\\OtherScenes\\可用场景\\时代02\\章节02\\M04_函谷关与烽燧_v01\\00_Master_Overview_v03_SheerCanyon\\02_v03_HumanEye_SouthCamp.jpg",
+      "dst_name": "02_v03_1.8m玩家视角南口古道寒涧.jpg"
+    },
+    {
+      "src": "E:\\game\\ZH01_Blender_Rebuild\\OtherScenes\\可用场景\\时代02\\章节02\\M04_函谷关与烽燧_v01\\00_Master_Overview_v03_SheerCanyon\\03_v03_TwinQue_To_MainPass.jpg",
+      "dst_name": "03_v03_传声双阙过街石拱框景主雄关.jpg"
+    },
+    {
+      "src": "E:\\game\\ZH01_Blender_Rebuild\\OtherScenes\\可用场景\\时代02\\章节02\\M04_函谷关与烽燧_v01\\00_Master_Overview_v03_SheerCanyon\\04_v03_EastRidge_ArchBridge_Overlook.jpg",
+      "dst_name": "04_v03_东脊盘山秦垣与西脊烽火俯瞰.jpg"
+    },
+    {
+      "src": "E:\\game\\ZH01_Blender_Rebuild\\OtherScenes\\设计图\\时代02\\章节02\\M04_函谷关与烽燧_宏大复杂版_设计包_v01\\AI电影级概念参考图\\Z17_函谷巨石雄关与主更鼓重台.jpeg",
+      "dst_name": "Z17_01_AI电影级概念参考图.jpeg"
+    },
+    {
+      "src": "E:\\game\\ZH01_Blender_Rebuild\\OtherScenes\\可用场景\\时代02\\章节02\\M04_函谷关与烽燧_v01\\01_Hero_Landmarks_Batch1\\Z17_函谷巨石雄关与主更鼓重台_Cycles_v01.jpg",
+      "dst_name": "Z17_02_Blender_Cycles_OptiX_v3.1电影级实渲.jpg"
+    }
+  ],
+  "approved_recordings_inbox": "E:\\game\\ZH01_Blender_Rebuild\\OtherScenes\\可用场景\\时代02\\章节02\\M04_函谷关与烽燧_v01\\Approved_Recordings_For_Muse"
+}

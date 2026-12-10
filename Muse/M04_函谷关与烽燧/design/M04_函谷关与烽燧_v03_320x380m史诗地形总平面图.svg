@@ -1,0 +1,274 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1840 1320" width="1840" height="1320">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#0a0e13"/>
+      <stop offset="100%" stop-color="#121820"/>
+    </linearGradient>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#182029" stroke-width="1"/>
+    </pattern>
+    <marker id="arrowGreen" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#4ade80"/>
+    </marker>
+  </defs>
+
+  <rect width="1840" height="1320" fill="url(#bg)"/>
+  <rect x="28" y="94" width="1260" height="1195" fill="url(#grid)" stroke="#38414d" stroke-width="2" rx="8"/>
+
+  <!-- Header -->
+  <text x="36" y="42" fill="#e6dfd3" font-family="Microsoft YaHei, sans-serif" font-size="25" font-weight="bold">M04 函谷关与烽燧 · v03 史诗级秦代崤函雄关与连绵烽燧群：320m × 380m 地形总平面图</text>
+  <text x="36" y="72" fill="#8b99a8" font-family="Microsoft YaHei, sans-serif" font-size="14">面积 12.16 万㎡ (v02 的 2.5 倍) · 62m 自然山势高差 (-10m~+52m) · 7 大地貌分区 × 28 个大尺度连贯地标 (Z01~Z28) · 三道关隘递进</text>
+
+  <!-- ==================== EPIC CANYON & MOUNTAIN RIDGE CONTOURS ==================== -->
+  <!-- West Ridge Contours (+38m, +22m, +10m) -->
+  <path d="M 30,96 L 315,96 Q 285,260 270,440 Q 320,620 250,820 Q 285,1020 300,1180 L 240,1286 L 30,1286 Z" fill="#171f28" stroke="#2d3847" stroke-width="1.6"/>
+  <path d="M 30,96 L 420,96 Q 385,280 375,470 Q 410,660 365,860 Q 395,1040 410,1190 L 350,1286 L 30,1286 Z" fill="none" stroke="#25303f" stroke-width="1.4" stroke-dasharray="6,4"/>
+  <path d="M 30,96 L 505,96 Q 475,300 485,540 Q 470,760 490,980 Q 485,1140 470,1286" fill="none" stroke="#1e2835" stroke-width="1.2"/>
+
+  <!-- East Ridge Contours (+52m peak, +35m, +12m) -->
+  <path d="M 1286,96 L 995,96 Q 1025,270 1045,460 Q 995,650 1060,840 Q 1030,1040 1015,1190 L 1075,1286 L 1286,1286 Z" fill="#171f28" stroke="#2d3847" stroke-width="1.6"/>
+  <path d="M 1286,96 L 895,96 Q 925,280 935,480 Q 905,670 950,860 Q 920,1040 905,1190 L 965,1286 L 1286,1286 Z" fill="none" stroke="#25303f" stroke-width="1.4" stroke-dasharray="6,4"/>
+  <path d="M 1286,96 L 820,96 Q 845,300 835,540 Q 850,760 830,980 Q 840,1140 855,1286" fill="none" stroke="#1e2835" stroke-width="1.2"/>
+
+  <!-- Valley Floor Ancient Qin Road Ribbon (380m long) -->
+  <path d="M 595,1284 Q 605,1050 600,820 Q 585,580 600,360 Q 610,200 605,98 L 715,98 Q 720,200 715,360 Q 730,580 715,820 Q 710,1050 725,1284 Z" fill="#141a22" stroke="#334155" stroke-width="1.5"/>
+
+  <!-- Z04 Cold Stream Aqueduct (240m subterranean water vein -10m) -->
+  <path d="M 545,1150 Q 505,1020 515,870 Q 525,700 520,540 Q 535,420 580,340" fill="none" stroke="#0284c7" stroke-width="11" opacity="0.32"/>
+  <path d="M 545,1150 Q 505,1020 515,870 Q 525,700 520,540 Q 535,420 580,340" fill="none" stroke="#38bdf8" stroke-width="2.5" stroke-dasharray="7,5"/>
+
+  <!-- Z09 West Cliff 120m Hanging Plank Path (+12~+16m) -->
+  <path d="M 310,965 Q 170,880 155,700 Q 145,540 245,450 Q 260,360 220,275" fill="none" stroke="#f59e0b" stroke-width="5" stroke-dasharray="10,5"/>
+  <text x="136" y="725" fill="#fde68a" font-family="Microsoft YaHei, sans-serif" font-size="12" font-weight="bold" transform="rotate(-90 136,725)">Z09 西绝壁120m悬空插梁栈道 (0.95m护栏)</text>
+
+  <!-- Z20 East Mountain Qin Great Wall Rampart (140m) -->
+  <path d="M 940,860 Q 980,730 965,610 Q 945,490 1040,380 Q 1085,305 1120,255" fill="none" stroke="#d97706" stroke-width="6" stroke-dasharray="12,4" opacity="0.7"/>
+
+  <!-- Z26 & Z27 East Wall 130m One-Way Extraction Path (Lv.1 Shortcut) -->
+  <path d="M 770,350 Q 875,410 925,580 Q 1055,720 1135,840 Q 1150,1020 1015,1170 L 810,1205" fill="none" stroke="#4ade80" stroke-width="4" marker-end="url(#arrowGreen)"/>
+  <text x="1162" y="885" fill="#4ade80" font-family="Microsoft YaHei, sans-serif" font-size="11.5" font-weight="bold" transform="rotate(90 1162,885)">Z27 东绝壁130m高空快撤悬栈 (Lv.1 60s警戒)</text>
+
+  <!-- Z21 Cross-Valley 88m High Beacon Bridge -->
+  <path d="M 340,260 Q 660,215 1030,255" fill="none" stroke="#f87171" stroke-width="5" stroke-dasharray="10,5"/>
+  <rect x="495" y="218" width="330" height="24" rx="4" fill="#2c171a" stroke="#f87171" stroke-width="1.6"/>
+  <text x="660" y="234" text-anchor="middle" fill="#fecaca" font-family="Microsoft YaHei, sans-serif" font-size="11.5" font-weight="bold">Z21 跨谷88m高空烽燧双曲石桥 (+28~+36m)</text>
+
+  <!-- ==================== CENTRAL AXIS: 3-TIER PASS PROGRESSION (Z01-Z03, Z05, Z08, Z15-Z18, Z24-Z25) ==================== -->
+
+  <!-- Z25 Outer Qin Road & Far Beacon -->
+  <rect x="520" y="102" width="280" height="48" rx="5" fill="#1e242c" stroke="#64748b" stroke-width="1.8"/>
+  <text x="660" y="124" text-anchor="middle" fill="#cbd5e1" font-family="Microsoft YaHei, sans-serif" font-size="12.5" font-weight="bold">Z25 关外北段秦直道哨坪与远山烽台</text>
+  <text x="660" y="142" text-anchor="middle" fill="#94a3b8" font-family="Microsoft YaHei, sans-serif" font-size="10.5">+8~+24m · 开阔秦川远景与北向衔接</text>
+
+  <!-- Z24 North Gate & Iron Sluice -->
+  <rect x="545" y="160" width="230" height="50" rx="5" fill="#232932" stroke="#94a3b8" stroke-width="2"/>
+  <text x="660" y="182" text-anchor="middle" fill="#e2e8f0" font-family="Microsoft YaHei, sans-serif" font-size="12.5" font-weight="bold">Z24 关北望秦大阙与黑铁巨闸</text>
+  <text x="660" y="200" text-anchor="middle" fill="#94a3b8" font-family="Microsoft YaHei, sans-serif" font-size="10.5">+6~+16m · 封关千斤黑铁巨闸</text>
+
+  <!-- Z17 MAIN HANGU PASS & GRAND DRUM PLATFORM (MAIN SOUND!) -->
+  <rect x="530" y="268" width="260" height="122" rx="8" fill="#2e241b" stroke="#f59e0b" stroke-width="3.5"/>
+  <rect x="548" y="282" width="224" height="94" rx="4" fill="none" stroke="#fde68a" stroke-width="1.3" stroke-dasharray="5,3"/>
+  <text x="660" y="308" text-anchor="middle" fill="#fef3c7" font-family="Microsoft YaHei, sans-serif" font-size="15" font-weight="bold">Z17 函谷巨石雄关与主更鼓重台</text>
+  <text x="660" y="330" text-anchor="middle" fill="#4ade80" font-family="Microsoft YaHei, sans-serif" font-size="12" font-weight="bold">★ 主声源：两短一长更鼓 (+32m重台)</text>
+  <text x="660" y="350" text-anchor="middle" fill="#cbd5e1" font-family="Microsoft YaHei, sans-serif" font-size="10.5">16m券拱关门 · Z18 地下C路共鸣地宫(-8m)</text>
+  <text x="660" y="368" text-anchor="middle" fill="#fbbf24" font-family="Microsoft YaHei, sans-serif" font-size="10">录音触发 Lv.1 60s 警戒 · 接 Z26 落闸滑道</text>
+
+  <!-- Z15 GRAND BARBICAN & DRILL COURT (65x52m, NPC08) -->
+  <rect x="515" y="420" width="290" height="145" rx="8" fill="#2a1e22" stroke="#f87171" stroke-width="2.8"/>
+  <text x="660" y="452" text-anchor="middle" fill="#fee2e2" font-family="Microsoft YaHei, sans-serif" font-size="15" font-weight="bold">Z15 函谷大瓮城与咸阳阵拍校场 (65×52m)</text>
+  <text x="660" y="476" text-anchor="middle" fill="#f87171" font-family="Microsoft YaHei, sans-serif" font-size="12.5" font-weight="bold">NPC08 咸阳阵拍将 (精英定向盾卫主战区)</text>
+  <text x="660" y="498" text-anchor="middle" fill="#cbd5e1" font-family="Microsoft YaHei, sans-serif" font-size="11">三面绝壁城垣 · 青铜十字导声槽 · 秦盾架掩体</text>
+  <rect x="538" y="514" width="244" height="38" rx="4" fill="#10212b" stroke="#38bdf8" stroke-width="1.6" stroke-dasharray="4,2"/>
+  <text x="660" y="538" text-anchor="middle" fill="#7dd3fc" font-family="Microsoft YaHei, sans-serif" font-size="11" font-weight="bold">Z16 瓮城下窃听地窖与百人藏兵暗窟 (-8m)</text>
+
+  <!-- Z08 Mid-Valley Stone Arch Bridge & Drill Terrace -->
+  <rect x="550" y="592" width="220" height="54" rx="5" fill="#212832" stroke="#94a3b8" stroke-width="1.8"/>
+  <text x="660" y="616" text-anchor="middle" fill="#e2e8f0" font-family="Microsoft YaHei, sans-serif" font-size="12.5" font-weight="bold">Z08 中段多孔石桥与演兵坪</text>
+  <text x="660" y="635" text-anchor="middle" fill="#94a3b8" font-family="Microsoft YaHei, sans-serif" font-size="10.5">+2~+7m · 横跨寒涧连接东西崖署</text>
+
+  <!-- Z05 TWIN ACOUSTIC STONE TOWERS & ECHO PLAZA (60x50m) -->
+  <rect x="515" y="672" width="290" height="132" rx="8" fill="#1c2730" stroke="#5fb3a2" stroke-width="2.6"/>
+  <rect x="528" y="685" width="44" height="44" rx="4" fill="#2a3a45" stroke="#5eead4" stroke-width="1.8"/>
+  <text x="550" y="711" text-anchor="middle" fill="#ccfbf1" font-family="Microsoft YaHei, sans-serif" font-size="10">西石阙</text>
+  <rect x="748" y="685" width="44" height="44" rx="4" fill="#2a3a45" stroke="#5eead4" stroke-width="1.8"/>
+  <text x="770" y="711" text-anchor="middle" fill="#ccfbf1" font-family="Microsoft YaHei, sans-serif" font-size="10">东石阙</text>
+  <text x="660" y="716" text-anchor="middle" fill="#f1f5f9" font-family="Microsoft YaHei, sans-serif" font-size="14.5" font-weight="bold">Z05 驰道传声双阙与回声谷坪</text>
+  <text x="660" y="738" text-anchor="middle" fill="#5eead4" font-family="Microsoft YaHei, sans-serif" font-size="12">60m×50m · 0~+20m 平顶秦制重台双阙</text>
+  <text x="660" y="760" text-anchor="middle" fill="#cbd5e1" font-family="Microsoft YaHei, sans-serif" font-size="11">4座氧化青铜巨喇叭 · 物理扩音挡板 · 炭火鼎阵</text>
+  <text x="660" y="782" text-anchor="middle" fill="#94a3b8" font-family="Microsoft YaHei, sans-serif" font-size="10.5">湿石反光谷坪 (DryStone + ShallowWater)</text>
+
+  <!-- Z03 South Outer Pass Gate & Cheval-de-Frise -->
+  <rect x="555" y="838" width="210" height="68" rx="6" fill="#262528" stroke="#cbd5e1" stroke-width="2"/>
+  <text x="660" y="866" text-anchor="middle" fill="#f1f5f9" font-family="Microsoft YaHei, sans-serif" font-size="13" font-weight="bold">Z03 南外关阻马石壕与寨门</text>
+  <text x="660" y="888" text-anchor="middle" fill="#94a3b8" font-family="Microsoft YaHei, sans-serif" font-size="10.5">第一道秦军哨关 · 声学侦察热身区</text>
+
+  <!-- Z02 75m Deep Rut Ancient Road & Twin Bridges -->
+  <rect x="560" y="938" width="200" height="110" rx="6" fill="#1a252e" stroke="#38bdf8" stroke-width="2.2"/>
+  <text x="660" y="974" text-anchor="middle" fill="#e0f2fe" font-family="Microsoft YaHei, sans-serif" font-size="13.5" font-weight="bold">Z02 崤函车辙深谷古道</text>
+  <text x="660" y="996" text-anchor="middle" fill="#7dd3fc" font-family="Microsoft YaHei, sans-serif" font-size="11.5">长75m · “车不方轨” + 双涧石桥</text>
+  <text x="660" y="1018" text-anchor="middle" fill="#cbd5e1" font-family="Microsoft YaHei, sans-serif" font-size="10.5">桥下隐蔽入口通往 Z04 240m寒涧暗渠</text>
+
+  <!-- Z04 Aqueduct Label -->
+  <rect x="422" y="835" width="110" height="64" rx="5" fill="#0e222e" stroke="#38bdf8" stroke-width="2" stroke-dasharray="4,2"/>
+  <text x="477" y="862" text-anchor="middle" fill="#bae6fd" font-family="Microsoft YaHei, sans-serif" font-size="11.5" font-weight="bold">Z04 谷底寒涧</text>
+  <text x="477" y="882" text-anchor="middle" fill="#38bdf8" font-family="Microsoft YaHei, sans-serif" font-size="10">240m暗渠 (-10m)</text>
+
+  <!-- Z28 Escape Sluice Gate -->
+  <rect x="425" y="1068" width="122" height="58" rx="5" fill="#102921" stroke="#4ade80" stroke-width="2" stroke-dasharray="4,2"/>
+  <text x="486" y="1093" text-anchor="middle" fill="#bbf7d0" font-family="Microsoft YaHei, sans-serif" font-size="11" font-weight="bold">Z28 南关逃生水闸</text>
+  <text x="486" y="1112" text-anchor="middle" fill="#4ade80" font-family="Microsoft YaHei, sans-serif" font-size="10">B1 底层单向撤离</text>
+
+  <!-- Z01 SOUTH QIN POST CAMP & TALLY TERRACE (SPAWN & EXTRACT & NPC09) -->
+  <rect x="495" y="1145" width="330" height="118" rx="8" fill="#1b2d22" stroke="#4ade80" stroke-width="3"/>
+  <text x="660" y="1178" text-anchor="middle" fill="#bbf7d0" font-family="Microsoft YaHei, sans-serif" font-size="15.5" font-weight="bold">Z01 函谷南口秦驿大营与验符台</text>
+  <text x="660" y="1202" text-anchor="middle" fill="#86efac" font-family="Microsoft YaHei, sans-serif" font-size="12.5" font-weight="bold">出生/结算 (+6m) · NPC09 印声藏书人安全石亭</text>
+  <text x="660" y="1224" text-anchor="middle" fill="#cbd5e1" font-family="Microsoft YaHei, sans-serif" font-size="11">登台远眺 380m 深谷三道关隘与东巅 +52m 烽火</text>
+  <text x="660" y="1245" text-anchor="middle" fill="#4ade80" font-family="Microsoft YaHei, sans-serif" font-size="10.5">出口原子结算 · 点亮秦代大曲节奏主轨</text>
+
+  <!-- ==================== WEST RIDGE & CLIFF ZONES (Z06, Z09-Z14) ==================== -->
+  <!-- Z14 West Ridge Sub-Beacon (+34~+38m) -->
+  <rect x="195" y="192" width="165" height="94" rx="6" fill="#2c2023" stroke="#f87171" stroke-width="2.4"/>
+  <text x="277" y="222" text-anchor="middle" fill="#fecaca" font-family="Microsoft YaHei, sans-serif" font-size="13" font-weight="bold">Z14 西脊烽燧副台</text>
+  <text x="277" y="242" text-anchor="middle" fill="#fca5a5" font-family="Microsoft YaHei, sans-serif" font-size="11">+34~+38m · 振旗西哨</text>
+  <text x="277" y="264" text-anchor="middle" fill="#cbd5e1" font-family="Microsoft YaHei, sans-serif" font-size="10">传警铜钟桩 (可截断)</text>
+
+  <!-- Z13 West Ridge Bronze Mega-Horn Terrace (Optional Sound 1) -->
+  <rect x="52" y="280" width="155" height="106" rx="6" fill="#1b2b31" stroke="#2dd4bf" stroke-width="2.4"/>
+  <text x="129" y="314" text-anchor="middle" fill="#ccfbf1" font-family="Microsoft YaHei, sans-serif" font-size="13" font-weight="bold">Z13 西脊青铜</text>
+  <text x="129" y="334" text-anchor="middle" fill="#ccfbf1" font-family="Microsoft YaHei, sans-serif" font-size="13" font-weight="bold">传声巨号台 (+30m)</text>
+  <text x="129" y="356" text-anchor="middle" fill="#fde68a" font-family="Microsoft YaHei, sans-serif" font-size="11">★ 可选声源 1</text>
+  <text x="129" y="374" text-anchor="middle" fill="#5eead4" font-family="Microsoft YaHei, sans-serif" font-size="10">∅4.8m 巨型青铜号阵</text>
+
+  <!-- Z11 West 38m Spiral Stone Shaft -->
+  <circle cx="290" cy="440" r="62" fill="#1a2933" stroke="#38bdf8" stroke-width="2.8"/>
+  <circle cx="290" cy="440" r="34" fill="none" stroke="#5eead4" stroke-width="1.4" stroke-dasharray="4,3"/>
+  <text x="290" y="432" text-anchor="middle" fill="#e0f2fe" font-family="Microsoft YaHei, sans-serif" font-size="12" font-weight="bold">Z11 西螺旋井</text>
+  <text x="290" y="450" text-anchor="middle" fill="#7dd3fc" font-family="Microsoft YaHei, sans-serif" font-size="10">-10~+28m (38m)</text>
+
+  <!-- Z12 West Mountain Carved Garrison Caves -->
+  <rect x="290" y="545" width="175" height="96" rx="6" fill="#232830" stroke="#94a3b8" stroke-width="2"/>
+  <text x="377" y="578" text-anchor="middle" fill="#f1f5f9" font-family="Microsoft YaHei, sans-serif" font-size="13" font-weight="bold">Z12 西山腰屯兵石窟</text>
+  <text x="377" y="598" text-anchor="middle" fill="#cbd5e1" font-family="Microsoft YaHei, sans-serif" font-size="11">+10~+16m · 凿山兵洞</text>
+  <text x="377" y="618" text-anchor="middle" fill="#94a3b8" font-family="Microsoft YaHei, sans-serif" font-size="10">岩隙俯瞰 Z15 大瓮城</text>
+
+  <!-- Z10 West Wind-Masking Cave -->
+  <rect x="68" y="520" width="142" height="92" rx="5" fill="#26251f" stroke="#f59e0b" stroke-width="2.2"/>
+  <text x="139" y="552" text-anchor="middle" fill="#fef3c7" font-family="Microsoft YaHei, sans-serif" font-size="12.5" font-weight="bold">Z10 西崖风口窟</text>
+  <text x="139" y="572" text-anchor="middle" fill="#fbbf24" font-family="Microsoft YaHei, sans-serif" font-size="10.5">+16m · 穿堂风消声</text>
+  <text x="139" y="592" text-anchor="middle" fill="#cbd5e1" font-family="Microsoft YaHei, sans-serif" font-size="10">远程引爆 A 路制高点</text>
+
+  <!-- Z06 West Cliff Drum Law Office (A-Channel Control) -->
+  <rect x="215" y="910" width="205" height="114" rx="6" fill="#1c2a2e" stroke="#2dd4bf" stroke-width="2.5"/>
+  <text x="317" y="944" text-anchor="middle" fill="#ccfbf1" font-family="Microsoft YaHei, sans-serif" font-size="13.5" font-weight="bold">Z06 西崖律令署与碑崖</text>
+  <text x="317" y="966" text-anchor="middle" fill="#2dd4bf" font-family="Microsoft YaHei, sans-serif" font-size="12" font-weight="bold">+7m · A路青铜导声总控</text>
+  <text x="317" y="988" text-anchor="middle" fill="#cbd5e1" font-family="Microsoft YaHei, sans-serif" font-size="10.5">短险链线索 · 摩崖小篆律碑</text>
+  <text x="317" y="1008" text-anchor="middle" fill="#fbbf24" font-family="Microsoft YaHei, sans-serif" font-size="10">接 Z09 120m 悬空栈道</text>
+
+  <!-- ==================== EAST RIDGE, GREAT WALL & SUMMIT BEACON (Z07, Z19-Z23, Z26) ==================== -->
+  <!-- Z23 EAST SUMMIT HIGHEST MAIN BEACON TOWER (+42m ~ +52m! NPC07) -->
+  <rect x="1030" y="138" width="230" height="135" rx="8" fill="#381b17" stroke="#f97316" stroke-width="3.4"/>
+  <text x="1145" y="174" text-anchor="middle" fill="#ffedd5" font-family="Microsoft YaHei, sans-serif" font-size="15" font-weight="bold">Z23 东山巅最高主烽燧台</text>
+  <text x="1145" y="198" text-anchor="middle" fill="#fb923c" font-family="Microsoft YaHei, sans-serif" font-size="13" font-weight="bold">+42m ~ +52m (全图最高峰)</text>
+  <text x="1145" y="222" text-anchor="middle" fill="#f87171" font-family="Microsoft YaHei, sans-serif" font-size="12" font-weight="bold">NPC07 烽燧振旗者主位</text>
+  <text x="1145" y="244" text-anchor="middle" fill="#cbd5e1" font-family="Microsoft YaHei, sans-serif" font-size="10.5">夯土包石巨烽 · 黑铁狼烟巨炉</text>
+  <text x="1145" y="262" text-anchor="middle" fill="#fde68a" font-family="Microsoft YaHei, sans-serif" font-size="10">360° 俯瞰 380m 三关全景</text>
+
+  <!-- Z22 East Mid-Ridge Fuel & Flag Calibration Terrace -->
+  <rect x="975" y="305" width="180" height="86" rx="6" fill="#2e241d" stroke="#fb923c" stroke-width="2"/>
+  <text x="1065" y="336" text-anchor="middle" fill="#ffedd5" font-family="Microsoft YaHei, sans-serif" font-size="12.5" font-weight="bold">Z22 狼烟柴草囤台</text>
+  <text x="1065" y="356" text-anchor="middle" fill="#fdba74" font-family="Microsoft YaHei, sans-serif" font-size="11">+36m · 校旗坪与艾草垛</text>
+  <text x="1065" y="374" text-anchor="middle" fill="#cbd5e1" font-family="Microsoft YaHei, sans-serif" font-size="10">潜上主烽台前最后掩体</text>
+
+  <!-- Z19 East Cliff Rain Curtain & Bamboo-Slip Grotto (Optional Sound 2) -->
+  <rect x="1080" y="425" width="180" height="106" rx="6" fill="#242736" stroke="#a78bfa" stroke-width="2.4"/>
+  <text x="1170" y="458" text-anchor="middle" fill="#ede9fe" font-family="Microsoft YaHei, sans-serif" font-size="13" font-weight="bold">Z19 东悬崖雨幕</text>
+  <text x="1170" y="478" text-anchor="middle" fill="#ede9fe" font-family="Microsoft YaHei, sans-serif" font-size="13" font-weight="bold">印声石窟 (+8m)</text>
+  <text x="1170" y="500" text-anchor="middle" fill="#fde68a" font-family="Microsoft YaHei, sans-serif" font-size="11">★ 可选声源 2《印石余韵》</text>
+  <text x="1170" y="518" text-anchor="middle" fill="#c4b5fd" font-family="Microsoft YaHei, sans-serif" font-size="10">印声竹简拓片交予 NPC09</text>
+
+  <!-- Z20 East Mountain Qin Great Wall Fort & 36m Counterweight Shaft -->
+  <rect x="855" y="535" width="205" height="122" rx="6" fill="#2c261d" stroke="#f59e0b" stroke-width="2.5"/>
+  <text x="957" y="568" text-anchor="middle" fill="#fef3c7" font-family="Microsoft YaHei, sans-serif" font-size="13.5" font-weight="bold">Z20 东盘山秦垣障城</text>
+  <text x="957" y="590" text-anchor="middle" fill="#fbbf24" font-family="Microsoft YaHei, sans-serif" font-size="12" font-weight="bold">与 36m 巨石配重闸井</text>
+  <text x="957" y="612" text-anchor="middle" fill="#cbd5e1" font-family="Microsoft YaHei, sans-serif" font-size="10.5">140m 盘山城垣马道 (0.95m女墙)</text>
+  <text x="957" y="632" text-anchor="middle" fill="#94a3b8" font-family="Microsoft YaHei, sans-serif" font-size="10">侧翼高点包抄 Z15 大瓮城</text>
+
+  <!-- Z26 One-Way Slide & Bolt Secret Chamber -->
+  <rect x="1030" y="695" width="175" height="96" rx="6" fill="#172c21" stroke="#4ade80" stroke-width="2.4"/>
+  <text x="1117" y="726" text-anchor="middle" fill="#bbf7d0" font-family="Microsoft YaHei, sans-serif" font-size="12.5" font-weight="bold">Z26 落闸滑道与</text>
+  <text x="1117" y="746" text-anchor="middle" fill="#bbf7d0" font-family="Microsoft YaHei, sans-serif" font-size="12.5" font-weight="bold">单向反锁暗门 (+14m)</text>
+  <text x="1117" y="768" text-anchor="middle" fill="#4ade80" font-family="Microsoft YaHei, sans-serif" font-size="10.5">★ Lv.1 警戒极速撤离节点</text>
+
+  <!-- Z07 East Cliff Foundry & Drumhide Store (B-Channel Control) -->
+  <rect x="865" y="910" width="215" height="114" rx="6" fill="#29241d" stroke="#fbbf24" stroke-width="2.5"/>
+  <text x="972" y="944" text-anchor="middle" fill="#fef3c7" font-family="Microsoft YaHei, sans-serif" font-size="13.5" font-weight="bold">Z07 东崖铸铜坊与鼓皮库</text>
+  <text x="972" y="966" text-anchor="middle" fill="#fbbf24" font-family="Microsoft YaHei, sans-serif" font-size="12" font-weight="bold">+7m · B路石匣导声分流闸</text>
+  <text x="972" y="988" text-anchor="middle" fill="#cbd5e1" font-family="Microsoft YaHei, sans-serif" font-size="10.5">长稳链线索 · 铸铜声管工坊</text>
+  <text x="972" y="1008" text-anchor="middle" fill="#4ade80" font-family="Microsoft YaHei, sans-serif" font-size="10">承接 Z27 130m 东壁快撤悬栈</text>
+
+  <!-- ==================== RIGHT PANEL: V03 EPIC EXPANSION OVERVIEW ==================== -->
+  <rect x="1312" y="94" width="500" height="1195" rx="8" fill="#12171e" stroke="#38414d" stroke-width="2"/>
+  <text x="1338" y="136" fill="#e6dfd3" font-family="Microsoft YaHei, sans-serif" font-size="18.5" font-weight="bold">v03 史诗级扩张 · 320m × 380m 总览</text>
+
+  <g font-family="Microsoft YaHei, sans-serif" font-size="13" fill="#cbd5e1">
+    <text x="1338" y="172" fill="#fde68a" font-weight="bold">规模跃升：面积翻倍至 12.16 万㎡，高差 62m</text>
+    <text x="1338" y="196">• 南北纵深 380m：完整呈现三道关隘递进与关外秦川</text>
+    <text x="1338" y="220">• 东西跨度 320m：百米悬空绝壁栈道 vs 140m 盘山秦垣</text>
+    <text x="1338" y="244">• 自然高差 62m：-10m 深涧暗渠 → +52m 东巅主烽燧</text>
+    <text x="1338" y="268">• 探索时长：60～90 分钟史诗级立体声学潜行与撤离</text>
+  </g>
+
+  <line x1="1338" y1="294" x2="1786" y2="294" stroke="#2d3748" stroke-width="1.5"/>
+
+  <text x="1338" y="328" fill="#5eead4" font-family="Microsoft YaHei, sans-serif" font-size="16" font-weight="bold">一、7 大有机地貌分区 (Z01~Z28)</text>
+  <g font-family="Microsoft YaHei, sans-serif" font-size="12.5" fill="#cbd5e1">
+    <text x="1338" y="358" fill="#86efac" font-weight="bold">1. 关南秦驿与外关峡口 (Z01~Z04)</text>
+    <text x="1350" y="380">秦驿大营(NPC09) → 75m车辙古道 → 外关寨门 → 240m寒涧</text>
+
+    <text x="1338" y="412" fill="#5eead4" font-weight="bold">2. 狭谷传声双阙与夹壁署区 (Z05~Z08)</text>
+    <text x="1350" y="434">60×50m 双阙谷坪 + 西律令署(A路) + 东铸铜坊(B路) + 石桥</text>
+
+    <text x="1338" y="466" fill="#fbbf24" font-weight="bold">3. 西绝壁栈道与西脊烽燧链 (Z09~Z14)</text>
+    <text x="1350" y="488">120m悬栈 + 风口窟 + 38m螺旋井 + 屯兵窟 + 巨号 + 西副烽</text>
+
+    <text x="1338" y="520" fill="#fca5a5" font-weight="bold">4. 函谷大瓮城与主更鼓雄关 (Z15~Z18)</text>
+    <text x="1350" y="542">65×52m大瓮城(NPC08) + 百人藏兵洞 + 主更鼓雄关(主声源)</text>
+
+    <text x="1338" y="574" fill="#fb923c" font-weight="bold">5. 东脊盘山秦垣与最高主烽 (Z19~Z23)</text>
+    <text x="1350" y="596">雨幕印声窟 + 140m秦垣 + 88m跨谷桥 + 柴草台 + +52m主烽</text>
+
+    <text x="1338" y="628" fill="#cbd5e1" font-weight="bold">6. 关北望秦大阙与关外秦川 (Z24~Z25)</text>
+    <text x="1350" y="650">北口望秦双阙 + 千斤黑铁巨闸 + 关外秦直道哨坪远景</text>
+
+    <text x="1338" y="682" fill="#4ade80" font-weight="bold">7. Lv.1 60s 余波双撤离秘道 (Z26~Z28)</text>
+    <text x="1350" y="704">Z26落闸暗门 → Z27 130m东壁快撤悬栈 / Z28深涧逃生水闸</text>
+  </g>
+
+  <line x1="1338" y1="734" x2="1786" y2="734" stroke="#2d3748" stroke-width="1.5"/>
+
+  <text x="1338" y="768" fill="#fde68a" font-family="Microsoft YaHei, sans-serif" font-size="16" font-weight="bold">二、三大立体渗透路线与 NPC 博弈</text>
+  <g font-family="Microsoft YaHei, sans-serif" font-size="12.5" fill="#cbd5e1">
+    <text x="1338" y="798" fill="#f1f5f9" font-weight="bold">• 中轴三关正攻/诱敌线 (0m)</text>
+    <text x="1350" y="820">Z01 → Z02 → Z03 → Z05 → Z15(诱转阵拍将) → Z17</text>
+
+    <text x="1338" y="852" fill="#fbbf24" font-weight="bold">• 西绝壁悬栈 + 山腹兵洞高差线 (+12~+38m)</text>
+    <text x="1350" y="874">Z01 → Z06 → Z09(120m悬栈) → Z10/Z12 → Z11 → Z13/Z14</text>
+
+    <text x="1338" y="906" fill="#7dd3fc" font-weight="bold">• 240m 谷底寒涧暗渠纯潜行线 (-8~-10m)</text>
+    <text x="1350" y="928">Z02桥下 → Z04寒涧暗渠 → Z16百人藏兵洞 → Z18共鸣地宫</text>
+  </g>
+
+  <line x1="1338" y1="958" x2="1786" y2="958" stroke="#2d3748" stroke-width="1.5"/>
+
+  <text x="1338" y="992" fill="#4ade80" font-family="Microsoft YaHei, sans-serif" font-size="16" font-weight="bold">三、声学玩法与制作红线全校验</text>
+  <g font-family="Microsoft YaHei, sans-serif" font-size="12.5" fill="#cbd5e1">
+    <text x="1338" y="1024">✓ 主声源：Z17 顶层 +32m 主更鼓重台（两短一长 2s+2s）</text>
+    <text x="1338" y="1050">✓ 双可选声源：Z13《峡谷长鸣》 / Z19《印石余韵》</text>
+    <text x="1338" y="1076">✓ 三名专属 NPC：NPC09(Z01) / NPC08(Z15) / NPC07(Z23↔Z14)</text>
+    <text x="1338" y="1102">✓ 实体导声件：A路青铜槽 / B路石匣 / C路共鸣地宫 / 巨号</text>
+    <text x="1338" y="1128">✓ 尺度规范：主战净宽≥4.2m 净高≥4.0m 门洞缓冲≥3.0m</text>
+    <text x="1338" y="1154">✓ 护栏规范：Z09 / Z20 / Z27 全线统一 0.95m 半身掩体</text>
+    <text x="1338" y="1180">✓ 材质声学：DryStone / ShallowWater / Metal / Wood</text>
+    <text x="1338" y="1206">✓ 美学红线：纯正秦代巨石重台高阙与夯土烽燧，零明清飞檐</text>
+  </g>
+</svg>
