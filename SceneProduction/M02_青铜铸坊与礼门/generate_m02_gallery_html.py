@@ -28,7 +28,8 @@ def main():
         has_3d = os.path.isfile(r3d_path)
         if has_3d:
             done_cnt += 1
-            right_html = f'<img src="{to_file_uri(r3d_path)}" alt="{tag} 3D">'
+            mtime = int(os.path.getmtime(r3d_path))
+            right_html = f'<img src="{to_file_uri(r3d_path)}?t={mtime}" alt="{tag} 3D">'
             badge = '<span class="badge done">3D 已精雕实渲</span>'
         else:
             right_html = '<div class="pending-box">待逐区精雕中…</div>'
