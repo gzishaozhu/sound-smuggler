@@ -5,7 +5,8 @@
   "approved_scripts": [
     "E:\\game\\ZH01_Blender_Rebuild\\OtherScenes\\可用场景\\时代02\\章节02\\M04_函谷关与烽燧_v01\\m04_world_lib.py",
     "E:\\game\\ZH01_Blender_Rebuild\\OtherScenes\\可用场景\\时代02\\章节02\\M04_函谷关与烽燧_v01\\build_m04_master_v03_sheer_canyon.py",
-    "E:\\game\\ZH01_Blender_Rebuild\\OtherScenes\\可用场景\\时代02\\章节02\\M04_函谷关与烽燧_v01\\Z17_rebuild_v3_film.py"
+    "E:\\game\\ZH01_Blender_Rebuild\\OtherScenes\\可用场景\\时代02\\章节02\\M04_函谷关与烽燧_v01\\Z17_rebuild_v3_film.py",
+    "E:\\game\\ZH01_Blender_Rebuild\\OtherScenes\\可用场景\\时代02\\章节02\\M04_函谷关与烽燧_v01\\Z17_rebuild_v3_2_polish.py"
   ],
   "approved_design": [
     "E:\\game\\ZH01_Blender_Rebuild\\OtherScenes\\设计图\\时代02\\章节02\\M04_函谷关与烽燧_宏大复杂版_设计包_v01\\M04_函谷关与烽燧_v03_史诗级雄关烽燧大箱庭设计书.md",
@@ -35,7 +36,7 @@
     },
     {
       "src": "E:\\game\\ZH01_Blender_Rebuild\\OtherScenes\\可用场景\\时代02\\章节02\\M04_函谷关与烽燧_v01\\01_Hero_Landmarks_Batch1\\Z17_函谷巨石雄关与主更鼓重台_Cycles_v01.jpg",
-      "dst_name": "Z17_02_Blender_Cycles_OptiX_v3.1电影级实渲.jpg"
+      "dst_name": "Z17_02_Blender_Cycles_OptiX_v3.2电影级实渲.jpg"
     }
   ],
   "approved_recordings_inbox": "E:\\game\\ZH01_Blender_Rebuild\\OtherScenes\\可用场景\\时代02\\章节02\\M04_函谷关与烽燧_v01\\Approved_Recordings_For_Muse"
