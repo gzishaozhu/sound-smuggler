@@ -247,7 +247,141 @@ mats["ashlar"]      = make_cold_qin_masonry("H12_v30_ColdQinMasonry", "castle_br
 mats["rock_chimney"]= make_cold_qin_masonry("H12_v30_JaggedRockChimney", "defense_wall", uv_scale=0.45, val=0.26, bump_str=0.85, tint_col=(0.48, 0.64, 0.72, 1.0))
 mats["relief_cold"] = make_chiseled_qin_relief("H12_v30_CarvedQinRelief", uv_scale=0.58, val=0.17)
 mats["bell_bronze"] = make_imperial_giant_bell_bronze()
-mats["floor"]       = lib.make_v23_lush_moss_flagstone("H12_v30_MossyWetFloor")
+# Deep dark wet mossy slate flagstone floor + lush green moss mortar crevices (2K monastery_stone_floor)
+def make_h12_wet_moss_floor():
+    m = bpy.data.materials.new("H12_v308_WetMossFlagstone")
+    m.use_nodes = True
+    nt = m.node_tree
+    nt.nodes.clear()
+    out = nt.nodes.new("ShaderNodeOutputMaterial")
+    bsdf = nt.nodes.new("ShaderNodeBsdfPrincipled")
+    bsdf.inputs["Specular IOR Level"].default_value = 0.62
+
+    tc = nt.nodes.new("ShaderNodeTexCoord")
+    mp = nt.nodes.new("ShaderNodeMapping")
+    mp.inputs["Scale"].default_value = (0.48, 0.48, 0.48)
+    nt.links.new(tc.outputs["UV"], mp.inputs["Vector"])
+
+    pdir = os.path.join(PBR_ROOT, "monastery_stone_floor")
+    img_a = nt.nodes.new("ShaderNodeTexImage"); img_a.image = lib.load_img(os.path.join(pdir, "Diffuse.jpg"), 'sRGB')
+    img_r = nt.nodes.new("ShaderNodeTexImage"); img_r.image = lib.load_img(os.path.join(pdir, "Rough.jpg"), 'Non-Color')
+    img_n = nt.nodes.new("ShaderNodeTexImage"); img_n.image = lib.load_img(os.path.join(pdir, "nor_gl.jpg"), 'Non-Color')
+    img_d = nt.nodes.new("ShaderNodeTexImage"); img_d.image = lib.load_img(os.path.join(pdir, "Displacement.jpg"), 'Non-Color')
+    for im in (img_a, img_r, img_n, img_d):
+        nt.links.new(mp.outputs["Vector"], im.inputs["Vector"])
+
+    hsv = nt.nodes.new("ShaderNodeHueSaturation")
+    hsv.inputs["Saturation"].default_value = 0.14
+    hsv.inputs["Value"].default_value = 0.13
+    nt.links.new(img_a.outputs["Color"], hsv.inputs["Color"])
+
+    tint = nt.nodes.new("ShaderNodeMix")
+    tint.data_type = 'RGBA'
+    tint.blend_type = 'MULTIPLY'
+    tint.inputs["Factor"].default_value = 0.82
+    tint.inputs[7].default_value = (0.44, 0.60, 0.66, 1.0)
+    nt.links.new(hsv.outputs["Color"], tint.inputs[6])
+
+    # Organic dark-green moss patches in low crevices
+    mn = nt.nodes.new("ShaderNodeTexNoise")
+    mn.inputs["Scale"].default_value = 0.45
+    mn.inputs["Detail"].default_value = 8.0
+    nt.links.new(tc.outputs["Object"], mn.inputs["Vector"])
+
+    inv_d = nt.nodes.new("ShaderNodeMapRange")
+    inv_d.inputs["From Min"].default_value = 0.15
+    inv_d.inputs["From Max"].default_value = 0.55
+    inv_d.inputs["To Min"].default_value = 1.0
+    inv_d.inputs["To Max"].default_value = 0.0
+    nt.links.new(img_d.outputs["Color"], inv_d.inputs["Value"])
+
+    mm = nt.nodes.new("ShaderNodeMath"); mm.operation = 'MULTIPLY'
+    nt.links.new(inv_d.outputs["Result"], mm.inputs[0])
+    nt.links.new(mn.outputs["Fac"], mm.inputs[1])
+
+    mr = nt.nodes.new("ShaderNodeMapRange")
+    mr.inputs["From Min"].default_value = 0.16
+    mr.inputs["From Max"].default_value = 0.52
+    mr.inputs["To Min"].default_value = 0.0
+    mr.inputs["To Max"].default_value = 0.90
+    nt.links.new(mm.outputs["Value"], mr.inputs["Value"])
+
+    mix_m = nt.nodes.new("ShaderNodeMix")
+    mix_m.data_type = 'RGBA'
+    mix_m.inputs[7].default_value = (0.032, 0.088, 0.024, 1.0)
+    nt.links.new(mr.outputs["Result"], mix_m.inputs["Factor"])
+    nt.links.new(tint.outputs[2], mix_m.inputs[6])
+
+    # Wet puddle sheen mask
+    pn = nt.nodes.new("ShaderNodeTexNoise")
+    pn.inputs["Scale"].default_value = 0.25
+    pn.inputs["Detail"].default_value = 5.0
+    nt.links.new(tc.outputs["Object"], pn.inputs["Vector"])
+    pr = nt.nodes.new("ShaderNodeMapRange")
+    pr.inputs["From Min"].default_value = 0.44
+    pr.inputs["From Max"].default_value = 0.64
+    pr.inputs["To Min"].default_value = 0.0
+    pr.inputs["To Max"].default_value = 1.0
+    nt.links.new(pn.outputs["Fac"], pr.inputs["Value"])
+
+    wdk = nt.nodes.new("ShaderNodeMix")
+    wdk.data_type = 'RGBA'
+    wdk.blend_type = 'MULTIPLY'
+    wdk.inputs[7].default_value = (0.58, 0.62, 0.66, 1.0)
+    nt.links.new(pr.outputs["Result"], wdk.inputs["Factor"])
+    nt.links.new(mix_m.outputs[2], wdk.inputs[6])
+
+    ao = nt.nodes.new("ShaderNodeAmbientOcclusion")
+    ao.samples = 8
+    ao.inputs["Distance"].default_value = 1.4
+    mix_ao = nt.nodes.new("ShaderNodeMix")
+    mix_ao.data_type = 'RGBA'
+    mix_ao.blend_type = 'MULTIPLY'
+    mix_ao.inputs["Factor"].default_value = 0.85
+    nt.links.new(wdk.outputs[2], mix_ao.inputs[6])
+    nt.links.new(ao.outputs["Color"], mix_ao.inputs[7])
+    nt.links.new(mix_ao.outputs[2], bsdf.inputs["Base Color"])
+
+    dry_r = nt.nodes.new("ShaderNodeMapRange")
+    dry_r.inputs["To Min"].default_value = 0.32
+    dry_r.inputs["To Max"].default_value = 0.76
+    nt.links.new(img_r.outputs["Color"], dry_r.inputs["Value"])
+    mix_r = nt.nodes.new("ShaderNodeMix")
+    mix_r.data_type = 'FLOAT'
+    mix_r.inputs["B"].default_value = 0.06
+    nt.links.new(pr.outputs["Result"], mix_r.inputs["Factor"])
+    nt.links.new(dry_r.outputs["Result"], mix_r.inputs["A"])
+    nt.links.new(mix_r.outputs["Result"], bsdf.inputs["Roughness"])
+
+    nrm = nt.nodes.new("ShaderNodeNormalMap")
+    nrm.inputs["Strength"].default_value = 1.05
+    nt.links.new(img_n.outputs["Color"], nrm.inputs["Color"])
+    bp = nt.nodes.new("ShaderNodeBump")
+    bp.inputs["Strength"].default_value = 0.78
+    bp.inputs["Distance"].default_value = 0.045
+    nt.links.new(img_d.outputs["Color"], bp.inputs["Height"])
+    nt.links.new(nrm.outputs["Normal"], bp.inputs["Normal"])
+    nt.links.new(bp.outputs["Normal"], bsdf.inputs["Normal"])
+    nt.links.new(bsdf.outputs["BSDF"], out.inputs["Surface"])
+    return m
+
+mats["floor"]       = make_h12_wet_moss_floor()
+mats["moss_rubble"] = make_cold_qin_masonry("H12_v308_MossyRubble", "mossy_stone_wall", uv_scale=0.52, val=0.22, bump_str=0.92, tint_col=(0.48, 0.72, 0.48, 1.0))
+
+m_moss_bed = bpy.data.materials.new("H12_v308_MossCreviceBed")
+m_moss_bed.use_nodes = True
+mb_b = m_moss_bed.node_tree.nodes["Principled BSDF"]
+mb_b.inputs["Base Color"].default_value = (0.018, 0.052, 0.014, 1.0)
+mb_b.inputs["Roughness"].default_value = 0.92
+mats["moss_bed"] = m_moss_bed
+
+m_pit_w = bpy.data.materials.new("H12_v308_DarkPitWater")
+m_pit_w.use_nodes = True
+pw_b = m_pit_w.node_tree.nodes["Principled BSDF"]
+pw_b.inputs["Base Color"].default_value = (0.003, 0.006, 0.008, 1.0)
+pw_b.inputs["Roughness"].default_value = 0.03
+pw_b.inputs["Specular IOR Level"].default_value = 0.95
+mats["pit_water"] = m_pit_w
 
 m_chain = bpy.data.materials.new("H12_v30_ForgedIronChain")
 m_chain.use_nodes = True
@@ -327,37 +461,82 @@ def build_smooth_archivolt(name, r_in, r_out, z_spring, y_front, y_back, mat, co
     return obj
 
 # ==============================================================================
-# 1. CIRCULAR FLAGSTONE FLOOR + CENTRAL OCTAGONAL RESONANCE PIT + FOREGROUND PLAQUE!
+# 1. HIGH-DETAIL 3D BEVELED MOSSY FLAGSTONE FLOOR + STEPPED OCTAGONAL RESONANCE PIT + CARVED FOREGROUND PLAQUE!
 # ==============================================================================
 R_SHAFT = 16.8
 N_FACETS = 12
 FACET_W = 2.0 * R_SHAFT * math.tan(math.pi / N_FACETS)  # ~9.0m per facet!
 
-lib.add_bevel_box("H12_FloorSlab", -22.0, 22.0, -22.0, 22.0, -0.45, 0.0, mats["floor"], col_arch, 0.0, uv=0.58)
-# Central low octagonal carved resonance pit curb directly underneath the giant suspended bells!
+# Real individual 3D beveled staggered flagstones with moss-filled crevices & subtle height/tilt wear!
+bm_fl = bmesh.new()
+rng_fl = random.Random(1208)
+tw, th = 1.18, 1.06
+yf = -19.0
+row_f = 0
+while yf < 19.0:
+    xf = -19.0 - (tw * 0.5 if row_f % 2 else 0.0)
+    while xf < 19.0:
+        cx, cy = xf + tw * 0.5, yf + th * 0.5
+        rr = math.hypot(cx, cy)
+        if 2.65 < rr < 20.5:
+            jw = tw * rng_fl.uniform(0.91, 0.968)
+            jh = th * rng_fl.uniform(0.91, 0.968)
+            tz = rng_fl.uniform(-0.015, 0.020)
+            m = (Matrix.Translation((cx, cy, -0.055 + tz))
+                 @ Matrix.Rotation(rng_fl.uniform(-0.014, 0.014), 4, 'X')
+                 @ Matrix.Rotation(rng_fl.uniform(-0.014, 0.014), 4, 'Y')
+                 @ Matrix.Diagonal((jw, jh, 0.13, 1.0)))
+            bmesh.ops.create_cube(bm_fl, size=1.0, matrix=m)
+        xf += tw
+    yf += th
+    row_f += 1
+bmesh.ops.bevel(bm_fl, geom=bm_fl.edges[:], offset=0.018, segments=1, affect='EDGES', clamp_overlap=True)
+lib.finalize("H12_BeveledFlagstones", bm_fl, (0, 0, 0), mats["floor"], col_arch, uv=0.52)
+# Lush dark-green moss sub-bed peeking cleanly through every flagstone joint!
+lib.add_bevel_box("H12_MossCreviceSubBed", -21.0, 21.0, -21.0, 21.0, -0.45, -0.05, mats["moss_bed"], col_arch, 0.0)
+
+# Multi-tiered weathered carved octagonal resonance pit curb (lower, chiseled, stepped, matching concept art!)
 bm_pit = bmesh.new()
 for fi in range(8):
-    a0, a1 = fi * math.tau / 8, (fi + 1) * math.tau / 8
-    r_in, r_out = 2.95, 3.85
-    pts = [
-        (math.cos(a0) * r_in, math.sin(a0) * r_in),
-        (math.cos(a1) * r_in, math.sin(a1) * r_in),
-        (math.cos(a1) * r_out, math.sin(a1) * r_out),
-        (math.cos(a0) * r_out, math.sin(a0) * r_out),
-    ]
-    vb = [bm_pit.verts.new((x, y, 0.0)) for x, y in pts]
-    vt = [bm_pit.verts.new((x, y, 0.68)) for x, y in pts]
-    bm_pit.faces.new(vt)
-    for k in range(4):
-        kn = (k + 1) % 4
-        bm_pit.faces.new((vb[k], vb[kn], vt[kn], vt[k]))
-bmesh.ops.bevel(bm_pit, geom=bm_pit.edges[:], offset=0.05, segments=1, affect='EDGES', clamp_overlap=True)
+    a0, a1 = (fi + 0.5) * math.tau / 8, (fi + 1.5) * math.tau / 8
+    for r_in, r_out, z0, z1 in (
+        (2.45, 3.25, -0.45, 0.44),   # inner carved rim
+        (3.15, 3.85, -0.10, 0.22),   # stepped outer stone collar
+        (3.85, 4.30, -0.05, 0.08),   # flush carved apron ring
+    ):
+        pts = [
+            (math.cos(a0) * r_in, math.sin(a0) * r_in),
+            (math.cos(a1) * r_in, math.sin(a1) * r_in),
+            (math.cos(a1) * r_out, math.sin(a1) * r_out),
+            (math.cos(a0) * r_out, math.sin(a0) * r_out),
+        ]
+        vb = [bm_pit.verts.new((x, y, z0)) for x, y in pts]
+        vt = [bm_pit.verts.new((x, y, z1)) for x, y in pts]
+        bm_pit.faces.new(vt)
+        for k in range(4):
+            kn = (k + 1) % 4
+            bm_pit.faces.new((vb[k], vb[kn], vt[kn], vt[k]))
+bmesh.ops.bevel(bm_pit, geom=bm_pit.edges[:], offset=0.032, segments=2, affect='EDGES', clamp_overlap=True)
 lib.finalize("H12_CentralResonanceCurb", bm_pit, (0, 0, 0), mats["relief_cold"], col_arch, uv=0.60)
+# Dark reflective obsidian water inside the central pit
+bm_pw = bmesh.new()
+bmesh.ops.create_cone(bm_pw, cap_ends=True, segments=16, radius1=2.65, radius2=2.65, depth=0.12)
+lib.finalize("H12_CentralPitWater", bm_pw, (0, 0, -0.18), mats["pit_water"], col_arch)
 
-# 4 Low flanking acoustic stone plinth blocks + carved foreground relief threshold plaque
-for sx in (-5.6, 5.6):
-    lib.add_bevel_box(f"H12_PlinthBlock_{int(sx)}", sx - 1.45, sx + 1.45, -3.2, -1.6, 0.0, 0.82, mats["relief_cold"], col_prop, 0.03)
-lib.add_bevel_box("H12_ForeReliefPlaque", -4.8, 4.8, -10.2, -4.6, -0.02, 0.06, mats["relief_cold"], col_prop, 0.02, uv=0.45)
+# 2 Low weathered multi-stepped carved stone plinth altars left & right of pit (matches concept art!)
+for sx in (-5.2, 5.2):
+    lib.add_bevel_box(f"H12_PlinthBase_{int(sx)}", sx - 1.68, sx + 1.68, -3.25, -1.35, 0.0, 0.16, mats["relief_cold"], col_prop, 0.025, uv=0.58)
+    lib.add_bevel_box(f"H12_PlinthBody_{int(sx)}", sx - 1.48, sx + 1.48, -3.08, -1.52, 0.16, 0.56, mats["relief_cold"], col_prop, 0.030, uv=0.60)
+    lib.add_bevel_box(f"H12_PlinthCap_{int(sx)}",  sx - 1.56, sx + 1.56, -3.14, -1.46, 0.56, 0.68, mats["relief_cold"], col_prop, 0.022, uv=0.62)
+
+# Ornate 3D Recessed Framed Qin Relief Foreground Threshold Plaque (matching concept bottom-center!)
+lib.add_bevel_box("H12_ForePlaqueBase",   -4.6,  4.6, -10.8, -4.6, -0.02, 0.045, mats["relief_cold"], col_prop, 0.015, uv=0.45)
+lib.add_bevel_box("H12_ForePlaqueFrameN", -4.6,  4.6,  -5.05, -4.6, 0.035, 0.11, mats["relief_cold"], col_prop, 0.018, uv=0.55)
+lib.add_bevel_box("H12_ForePlaqueFrameS", -4.6,  4.6, -10.8, -10.35, 0.035, 0.11, mats["relief_cold"], col_prop, 0.018, uv=0.55)
+lib.add_bevel_box("H12_ForePlaqueFrameW", -4.6, -4.15, -10.8, -4.6, 0.035, 0.11, mats["relief_cold"], col_prop, 0.018, uv=0.55)
+lib.add_bevel_box("H12_ForePlaqueFrameE",  4.15,  4.6, -10.8, -4.6, 0.035, 0.11, mats["relief_cold"], col_prop, 0.018, uv=0.55)
+lib.add_bevel_box("H12_ForePlaqueInW",    -3.75, -3.50, -10.0, -5.4, 0.035, 0.085, mats["relief_cold"], col_prop, 0.012, uv=0.60)
+lib.add_bevel_box("H12_ForePlaqueInE",     3.50,  3.75, -10.0, -5.4, 0.035, 0.085, mats["relief_cold"], col_prop, 0.012, uv=0.60)
 
 # ==============================================================================
 # 2. 12-SIDED 3-TIER CIRCULAR VERTICAL BELL SHAFT (25.5m) + JAGGED ROCK CHIMNEY (38m)!
@@ -433,26 +612,59 @@ bm_sk.faces.new(list(reversed(v_sk)))
 lib.finalize("H12_ShaftSkyEmitter", bm_sk, (0, 0, 0), mats["skylight"], col_arch)
 
 # ==============================================================================
-# 3. HERO 2: SYMMETRICAL SWEEPING DOUBLE CURVED GRAND STONE STAIRCASES + 5 CRYPT ARCHES!
+# 3. HERO 2: ICONIC DOUBLE-ARCHED SMOOTH CURVED GRAND STAIRCASES + WIDE FOREGROUND STEPS + 5 CRYPT ARCHES!
 # ==============================================================================
-# Sweeping curved grand stone staircases hugging the rear inner arc (from +-110 deg up to +-14 deg, z = 0..8.8m!)
-R_ST_IN = 11.4
-R_ST_OUT = 15.6
-N_STEPS = 34
+# Exact concept art double-wing staircase architecture:
+#   A) Wide shallow front-left & front-right stone steps visibly descending into bottom-left & bottom-right foreground!
+#   B) Graceful SMOOTH DOUBLE-ARCHED curved stone bridge & carved molded parapet wall (ZERO jagged Minecraft blocks!)
+#      sweeping UP into a convex arch crest over outer crypt arches, dipping subtly into a saddle, then rising to 2F!
+R_ST_IN = 11.2
+R_ST_OUT = 15.8
+
+def stair_arch_z(t):
+    """Regal concept silhouette: smooth convex arch crest over outer crypts, subtle architectural saddle, then sweeps cleanly to 2F!"""
+    if t <= 0.44:
+        u = t / 0.44
+        return 4.65 * math.sin(u * math.pi * 0.5)
+    elif t <= 0.56:
+        u = (t - 0.44) / 0.12
+        return 4.65 - 0.25 * math.sin(u * math.pi * 0.5)
+    else:
+        u = (t - 0.56) / 0.44
+        return 4.40 + 4.35 * u
+
 for sgn in (-1, 1):
+    # A) Broad low outer side stairs nestled cleanly beside the curved parapet newel (climbing gracefully up toward the side gallery arch!)
+    bm_fg = bmesh.new()
+    for si in range(11):
+        t_s = si / 10.0
+        # Sweeps cleanly from bottom-front floor (y=-5.6, z=0) back up into the side arch (y=+0.8, z=2.55) flush behind the newel!
+        y0 = -5.8 + si * 0.58
+        y1 = y0 + 0.62
+        z_t = (si + 1) * 0.23
+        x_in = sgn * (11.2 + si * 0.08)
+        x_out = sgn * 16.6
+        xmin, xmax = min(x_in, x_out), max(x_in, x_out)
+        m = Matrix.Translation(((xmin + xmax) * 0.5, (y0 + y1) * 0.5, z_t * 0.5)) @ Matrix.Diagonal((xmax - xmin, y1 - y0, z_t, 1.0))
+        bmesh.ops.create_cube(bm_fg, size=1.0, matrix=m)
+    bmesh.ops.bevel(bm_fg, geom=bm_fg.edges[:], offset=0.018, segments=1, affect='EDGES', clamp_overlap=True)
+    lib.finalize(f"H12_ForegroundWideSteps_{sgn}", bm_fg, (0, 0, 0), mats["ashlar"], col_arch, uv=0.58)
+
+    # B) Main sweeping curved staircase treads following exact double-arch elevation curve
     bm_st = bmesh.new()
-    bm_bal = bmesh.new()
-    for si in range(N_STEPS):
-        t0, t1 = si / N_STEPS, (si + 1) / N_STEPS
-        # Sweeps from front-side (105 deg) gracefully around to back-center (14 deg)
-        a0 = sgn * math.radians(105.0 - t0 * 91.0)
-        a1 = sgn * math.radians(105.0 - t1 * 91.0)
-        z_top = (si + 1) * (8.8 / N_STEPS)
-        z_bot = max(0.0, z_top - 1.45)
-        # Step wedge
-        pts_in = [(math.sin(a0) * R_ST_IN, math.cos(a0) * R_ST_IN), (math.sin(a1) * R_ST_IN, math.cos(a1) * R_ST_IN)]
-        pts_out = [(math.sin(a1) * R_ST_OUT, math.cos(a1) * R_ST_OUT), (math.sin(a0) * R_ST_OUT, math.cos(a0) * R_ST_OUT)]
-        quad = pts_in + pts_out
+    n_st = 42
+    for si in range(n_st):
+        t0, t1 = si / n_st, (si + 1) / n_st
+        a0 = sgn * math.radians(96.0 - t0 * 84.0)
+        a1 = sgn * math.radians(96.0 - t1 * 84.0)
+        z_top = stair_arch_z(t1)
+        z_bot = max(0.0, stair_arch_z(t0) - 1.35)
+        quad = [
+            (math.sin(a0) * R_ST_IN,  math.cos(a0) * R_ST_IN),
+            (math.sin(a1) * R_ST_IN,  math.cos(a1) * R_ST_IN),
+            (math.sin(a1) * R_ST_OUT, math.cos(a1) * R_ST_OUT),
+            (math.sin(a0) * R_ST_OUT, math.cos(a0) * R_ST_OUT),
+        ]
         vb = [bm_st.verts.new((x, y, z_bot)) for x, y in quad]
         vt = [bm_st.verts.new((x, y, z_top)) for x, y in quad]
         bm_st.faces.new(vt)
@@ -460,17 +672,47 @@ for sgn in (-1, 1):
         for k in range(4):
             kn = (k + 1) % 4
             bm_st.faces.new((vb[k], vb[kn], vt[kn], vt[k]))
-        # Carved curved inner stair balustrade coping & wall!
-        am = (a0 + a1) * 0.5
-        seg_l = R_ST_IN * abs(a1 - a0) + 0.12
-        m_b = (Matrix.Translation((math.sin(am) * (R_ST_IN + 0.35), math.cos(am) * (R_ST_IN + 0.35), z_top + 0.65))
-               @ Matrix.Rotation(-am, 4, 'Z')
-               @ Matrix.Diagonal((seg_l, 0.58, 1.35, 1.0)))
-        bmesh.ops.create_cube(bm_bal, size=1.0, matrix=m_b)
-    bmesh.ops.bevel(bm_st, geom=bm_st.edges[:], offset=0.025, segments=1, affect='EDGES', clamp_overlap=True)
-    lib.finalize(f"H12_GrandCurvedStair_{sgn}", bm_st, (0, 0, 0), mats["ashlar"], col_arch, uv=0.60)
-    bmesh.ops.bevel(bm_bal, geom=bm_bal.edges[:], offset=0.03, segments=1, affect='EDGES', clamp_overlap=True)
-    lib.finalize(f"H12_CurvedStairBalustrade_{sgn}", bm_bal, (0, 0, 0), mats["relief_cold"], col_arch, uv=0.65)
+    bmesh.ops.recalc_face_normals(bm_st, faces=bm_st.faces)
+    lib.finalize(f"H12_GrandCurvedStair_{sgn}", bm_st, (0, 0, 0), mats["ashlar"], col_arch, uv=0.58)
+
+    # C) CONTINUOUS SMOOTH SWEPT CARVED STONE PARAPET & MOLDED HANDRAIL (64 smooth segments, ZERO stepped blocks!)
+    bm_par = bmesh.new()
+    n_seg = 64
+    # Architectural cross-section: recessed carved relief wall + projecting molded top handrail coping + lower arch rim!
+    prof = [
+        (-0.34, -1.05), (-0.42, -0.82), (-0.30, -0.72), (-0.30, 0.88),
+        (-0.46,  0.98), (-0.46,  1.28), ( 0.34,  1.28), ( 0.34, 0.98),
+        ( 0.24,  0.88), ( 0.24, -1.05),
+    ]
+    rings = []
+    for i in range(n_seg + 1):
+        t = i / n_seg
+        a = sgn * math.radians(96.0 - t * 84.0)
+        z_c = stair_arch_z(t)
+        sa, ca = math.sin(a), math.cos(a)
+        ring = []
+        for dr, dz in prof:
+            rr = R_ST_IN + dr
+            zz = max(0.0, z_c + dz)
+            ring.append(bm_par.verts.new((sa * rr, ca * rr, zz)))
+        rings.append(ring)
+    for i in range(n_seg):
+        for k in range(len(prof)):
+            kn = (k + 1) % len(prof)
+            if sgn > 0:
+                bm_par.faces.new((rings[i][k], rings[i][kn], rings[i + 1][kn], rings[i + 1][k]))
+            else:
+                bm_par.faces.new((rings[i][kn], rings[i][k], rings[i + 1][k], rings[i + 1][kn]))
+    bm_par.faces.new(rings[0][::-1])
+    bm_par.faces.new(rings[-1])
+    bmesh.ops.recalc_face_normals(bm_par, faces=bm_par.faces)
+    lib.finalize(f"H12_SmoothCurvedParapet_{sgn}", bm_par, (0, 0, 0), mats["relief_cold"], col_arch, smooth=True, uv=0.62)
+
+    # Carved scrolled stone newel pedestal anchoring the bottom of the curved parapet wall
+    a_n = sgn * math.radians(96.0)
+    nx, ny = math.sin(a_n) * (R_ST_IN - 0.05), math.cos(a_n) * (R_ST_IN - 0.05)
+    lib.add_bevel_box(f"H12_StairNewelBase_{sgn}", nx - 0.58, nx + 0.58, ny - 0.58, ny + 0.58, 0.0, 1.55, mats["relief_cold"], col_arch, 0.04, uv=0.60)
+    lib.add_bevel_box(f"H12_StairNewelCap_{sgn}",  nx - 0.68, nx + 0.68, ny - 0.68, ny + 0.68, 1.50, 1.82, mats["relief_cold"], col_arch, 0.03, uv=0.62)
 
 # Supporting lower arched stone arcade wall directly beneath the curved stairs (5 crisp arched niches + central portal!)
 for ang_deg, ar_n, z_spr_n, z_top_n in (
@@ -562,11 +804,11 @@ add_vertical_chain( 0.00, 0.0,  7.2,  9.6, "H12_InterBellChain")
 # ==============================================================================
 # 5. MULTI-TIER WARM BLAZING TRIPOD BRAZIERS + CYAN SKY GOD-RAY SPOTLIGHTS!
 # ==============================================================================
-# 1F foreground & rear portal braziers
-lib.add_hero_brazier(-12.8, -8.5, 0.0, mats, col_prop, col_lgt, scale=0.95, energy=2600.0)
-lib.add_hero_brazier( 12.8, -8.5, 0.0, mats, col_prop, col_lgt, scale=0.95, energy=2600.0)
-lib.add_hero_brazier( -3.6, 10.2, 0.0, mats, col_prop, col_lgt, scale=0.72, energy=1800.0)
-lib.add_hero_brazier(  3.6, 10.2, 0.0, mats, col_prop, col_lgt, scale=0.72, energy=1800.0)
+# 1F foreground (visibly blazing at bottom-left & bottom-right corners!) & rear portal braziers
+lib.add_hero_brazier(-9.8, -8.4, 0.0, mats, col_prop, col_lgt, scale=1.02, energy=3600.0)
+lib.add_hero_brazier( 9.8, -8.4, 0.0, mats, col_prop, col_lgt, scale=1.02, energy=3600.0)
+lib.add_hero_brazier( -3.6, 10.2, 0.0, mats, col_prop, col_lgt, scale=0.76, energy=2200.0)
+lib.add_hero_brazier(  3.6, 10.2, 0.0, mats, col_prop, col_lgt, scale=0.76, energy=2200.0)
 # 2F & 3F gallery alcove warm glowing braziers (creating exact iconic fire-vs-cyan contrast!)
 for z_b, r_b, angs, en in (
     (9.5,  16.2, (-68, 68, -22, 22), 2400.0),
@@ -617,22 +859,29 @@ lo_vf.visible_volume_scatter = False
 lo_vf.visible_glossy = False
 col_lgt.objects.link(lo_vf)
 
-# Mossy rubble tucked at base of curved stair walls
+# Rich mossy fractured stone rubble piles tucked naturally along BOTH curved staircase bases + broken carved Qin tablet!
 rng_rb = random.Random(1288)
 bm_rb = bmesh.new()
 for sgn in (-1, 1):
-    for _ in range(14):
-        rx = sgn * rng_rb.uniform(6.2, 10.5)
-        ry = rng_rb.uniform(1.5, 6.5)
-        sx, sy, sz = rng_rb.uniform(0.28, 0.95), rng_rb.uniform(0.22, 0.72), rng_rb.uniform(0.16, 0.45)
-        m = (Matrix.Translation((rx, ry, sz * 0.42))
-             @ Matrix.Rotation(rng_rb.uniform(-0.4, 0.4), 4, 'X')
-             @ Matrix.Rotation(rng_rb.uniform(-0.4, 0.4), 4, 'Y')
+    for _ in range(30):
+        rx = sgn * rng_rb.uniform(5.8, 10.8)
+        ry = rng_rb.uniform(-1.5, 6.8)
+        sx, sy, sz = rng_rb.uniform(0.28, 1.15), rng_rb.uniform(0.22, 0.85), rng_rb.uniform(0.16, 0.56)
+        m = (Matrix.Translation((rx, ry, sz * 0.40))
+             @ Matrix.Rotation(rng_rb.uniform(-0.45, 0.45), 4, 'X')
+             @ Matrix.Rotation(rng_rb.uniform(-0.45, 0.45), 4, 'Y')
              @ Matrix.Rotation(rng_rb.uniform(0, math.tau), 4, 'Z')
              @ Matrix.Diagonal((sx, sy, sz, 1.0)))
         bmesh.ops.create_cube(bm_rb, size=1.0, matrix=m)
-bmesh.ops.bevel(bm_rb, geom=bm_rb.edges[:], offset=0.03, segments=1, affect='EDGES', clamp_overlap=True)
-lib.finalize("H12_StairBaseRubble", bm_rb, (0, 0, 0), mats["ashlar"], col_prop, uv=0.60)
+bmesh.ops.bevel(bm_rb, geom=bm_rb.edges[:], offset=0.032, segments=1, affect='EDGES', clamp_overlap=True)
+lib.finalize("H12_StairBaseRubble", bm_rb, (0, 0, 0), mats["moss_rubble"], col_prop, uv=0.58)
+
+# Leaning broken carved square Qin stone stele tablet on right staircase base (exact concept detail!)
+bm_tb = bmesh.new()
+bmesh.ops.create_cube(bm_tb, size=1.0, matrix=Matrix.Diagonal((1.45, 0.28, 1.85, 1.0)))
+bmesh.ops.bevel(bm_tb, geom=bm_tb.edges[:], offset=0.028, segments=1, affect='EDGES', clamp_overlap=True)
+lib.finalize("H12_BrokenCarvedTabletR", bm_tb, (8.6, 2.2, 0.90), mats["relief_cold"], col_prop,
+             rot=(math.radians(14), math.radians(-16), math.radians(-24)), uv=0.55)
 
 # ==============================================================================
 # 6. ATMOSPHERIC MISTY WORLD VOLUME + CYCLES OPTIX + DRAMATIC LOW-ANGLE HERO CAMERA!
