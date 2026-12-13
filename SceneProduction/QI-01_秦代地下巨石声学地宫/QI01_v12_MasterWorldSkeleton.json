@@ -1,4 +1,4 @@
-{
+﻿{
   "project": "Sound Smuggler — QI-01 石室回响 (v12 Master World Skeleton)",
   "version": "v12.0",
   "total_spaces": 50,
@@ -723,7 +723,7 @@
       "name": "H15_E1_东翼B音道蜂窝消声巨石堂",
       "zone": "E",
       "level": "L1",
-      "built": false,
+      "built": true,
       "pos": [
         64.0,
         72.0,
@@ -765,7 +765,8 @@
           72.0,
           4.0
         ]
-      }
+      },
+      "version": "v38.2"
     },
     {
       "id": "H16",
@@ -773,7 +774,7 @@
       "name": "H16_E2_巨型铸铜炉窟与导声管汇",
       "zone": "E",
       "level": "L1",
-      "built": false,
+      "built": true,
       "pos": [
         124.0,
         72.0,
@@ -815,7 +816,8 @@
           72.0,
           4.0
         ]
-      }
+      },
+      "version": "v39.2"
     },
     {
       "id": "H17",
@@ -823,7 +825,7 @@
       "name": "H17_E3_铜壁暗窖与齿轮巨闸厅",
       "zone": "E",
       "level": "L1",
-      "built": false,
+      "built": true,
       "pos": [
         124.0,
         160.0,
@@ -865,7 +867,8 @@
           160.0,
           4.0
         ]
-      }
+      },
+      "version": "v40.1"
     },
     {
       "id": "H18",
@@ -873,7 +876,7 @@
       "name": "H18_E4_24米深东配重石闸升降井",
       "zone": "E",
       "level": "V",
-      "built": false,
+      "built": true,
       "pos": [
         68.0,
         160.0,
@@ -915,7 +918,8 @@
           160.0,
           4.0
         ]
-      }
+      },
+      "version": "v41.1"
     },
     {
       "id": "H19",
@@ -923,7 +927,7 @@
       "name": "H19_E5_东翼铜车车辙甬道",
       "zone": "E",
       "level": "L0",
-      "built": false,
+      "built": true,
       "pos": [
         64.0,
         4.0,
@@ -965,7 +969,8 @@
           4.0,
           0.0
         ]
-      }
+      },
+      "version": "v42.1"
     },
     {
       "id": "H20",
@@ -973,7 +978,7 @@
       "name": "H20_E6_东翼地下蓄水回音石库",
       "zone": "E",
       "level": "B1",
-      "built": false,
+      "built": true,
       "pos": [
         64.0,
         -4.0,
@@ -1023,7 +1028,7 @@
       "name": "H21_B1_兵道下窃听地窖",
       "zone": "B",
       "level": "B1",
-      "built": false,
+      "built": true,
       "pos": [
         0.0,
         68.0,
@@ -1073,7 +1078,7 @@
       "name": "H22_B2_地下泄洪暗渠枢纽厅",
       "zone": "B",
       "level": "B2",
-      "built": false,
+      "built": true,
       "pos": [
         0.0,
         160.0,
@@ -1123,7 +1128,7 @@
       "name": "H23_L2_上层环壁观声眺望台",
       "zone": "U",
       "level": "L2",
-      "built": false,
+      "built": true,
       "pos": [
         0.0,
         116.0,
@@ -1173,7 +1178,7 @@
       "name": "H24_L3_八角穹顶高空环廊",
       "zone": "U",
       "level": "L3",
-      "built": false,
+      "built": true,
       "pos": [
         0.0,
         199.0,
@@ -1238,7 +1243,7 @@
         4.0
       ],
       "length_m": 15.0,
-      "built": false
+      "built": true
     },
     {
       "id": "K02",
@@ -1259,7 +1264,7 @@
         4.0
       ],
       "length_m": 15.0,
-      "built": false
+      "built": true
     },
     {
       "id": "K03",
@@ -1280,7 +1285,7 @@
         0.0
       ],
       "length_m": 21.38,
-      "built": false
+      "built": true
     },
     {
       "id": "K04",
@@ -1301,7 +1306,7 @@
         0.0
       ],
       "length_m": 16.0,
-      "built": false
+      "built": true
     },
     {
       "id": "K05",
@@ -1322,7 +1327,7 @@
         4.0
       ],
       "length_m": 20.4,
-      "built": false
+      "built": true
     },
     {
       "id": "K06",
@@ -1343,7 +1348,7 @@
         0.0
       ],
       "length_m": 35.21,
-      "built": false
+      "built": true
     },
     {
       "id": "K07",
@@ -1364,7 +1369,7 @@
         4.0
       ],
       "length_m": 27.59,
-      "built": false
+      "built": true
     },
     {
       "id": "K08",
@@ -1385,7 +1390,7 @@
         4.0
       ],
       "length_m": 25.0,
-      "built": false
+      "built": true
     },
     {
       "id": "K09",
@@ -1406,7 +1411,7 @@
         4.0
       ],
       "length_m": 44.18,
-      "built": false
+      "built": true
     },
     {
       "id": "K10",
@@ -1427,7 +1432,7 @@
         4.0
       ],
       "length_m": 25.0,
-      "built": false
+      "built": true
     },
     {
       "id": "K11",
@@ -1448,7 +1453,7 @@
         0.0
       ],
       "length_m": 35.21,
-      "built": false
+      "built": true
     },
     {
       "id": "K12",
@@ -1469,7 +1474,7 @@
         4.0
       ],
       "length_m": 27.59,
-      "built": false
+      "built": true
     },
     {
       "id": "K13",
@@ -1490,7 +1495,7 @@
         4.0
       ],
       "length_m": 24.0,
-      "built": false
+      "built": true
     },
     {
       "id": "K14",
@@ -1511,7 +1516,7 @@
         4.0
       ],
       "length_m": 69.2,
-      "built": false
+      "built": true
     },
     {
       "id": "K15",
@@ -1532,7 +1537,7 @@
         4.0
       ],
       "length_m": 25.0,
-      "built": false
+      "built": true
     },
     {
       "id": "K16",
@@ -1553,7 +1558,7 @@
         4.0
       ],
       "length_m": 18.0,
-      "built": false
+      "built": true
     },
     {
       "id": "K17",
@@ -1574,7 +1579,7 @@
         4.0
       ],
       "length_m": 18.0,
-      "built": false
+      "built": true
     },
     {
       "id": "K18",
@@ -1595,7 +1600,7 @@
         4.0
       ],
       "length_m": 144.56,
-      "built": false
+      "built": true
     },
     {
       "id": "K19",
@@ -1616,7 +1621,7 @@
         4.0
       ],
       "length_m": 144.56,
-      "built": false
+      "built": true
     },
     {
       "id": "K20",
@@ -1637,7 +1642,7 @@
         -10.0
       ],
       "length_m": 27.86,
-      "built": false
+      "built": true
     },
     {
       "id": "K21",
@@ -1658,7 +1663,7 @@
         -10.0
       ],
       "length_m": 80.06,
-      "built": false
+      "built": true
     },
     {
       "id": "K22",
@@ -1679,7 +1684,7 @@
         -10.0
       ],
       "length_m": 80.06,
-      "built": false
+      "built": true
     },
     {
       "id": "K23",
@@ -1700,7 +1705,7 @@
         -18.0
       ],
       "length_m": 108.0,
-      "built": false
+      "built": true
     },
     {
       "id": "K24",
@@ -1721,7 +1726,7 @@
         12.0
       ],
       "length_m": 94.0,
-      "built": false
+      "built": true
     },
     {
       "id": "K25",
@@ -1742,7 +1747,7 @@
         12.0
       ],
       "length_m": 106.3,
-      "built": false
+      "built": true
     },
     {
       "id": "K26",
@@ -1763,7 +1768,8 @@
         20.0
       ],
       "length_m": 108.0,
-      "built": false
+      "built": true
     }
-  ]
+  ],
+  "built_count": 50
 }
