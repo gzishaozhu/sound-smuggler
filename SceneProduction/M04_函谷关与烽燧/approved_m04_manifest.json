@@ -5,9 +5,17 @@
   "approved_scripts": [
     "E:\\game\\ZH01_Blender_Rebuild\\OtherScenes\\可用场景\\时代02\\章节02\\M04_函谷关与烽燧_v01\\m04_world_lib.py",
     "E:\\game\\ZH01_Blender_Rebuild\\OtherScenes\\可用场景\\时代02\\章节02\\M04_函谷关与烽燧_v01\\build_m04_master_v03_sheer_canyon.py",
+    "E:\\game\\ZH01_Blender_Rebuild\\OtherScenes\\可用场景\\时代02\\章节02\\M04_函谷关与烽燧_v01\\generate_m04_hero_textures.py",
     "E:\\game\\ZH01_Blender_Rebuild\\OtherScenes\\可用场景\\时代02\\章节02\\M04_函谷关与烽燧_v01\\m04_film_aaa_lib.py",
     "E:\\game\\ZH01_Blender_Rebuild\\OtherScenes\\可用场景\\时代02\\章节02\\M04_函谷关与烽燧_v01\\Z17_rebuild_v3_2_polish.py",
     "E:\\game\\ZH01_Blender_Rebuild\\OtherScenes\\可用场景\\时代02\\章节02\\M04_函谷关与烽燧_v01\\Z05_rebuild_v2_film.py",
+    "E:\\game\\ZH01_Blender_Rebuild\\OtherScenes\\可用场景\\时代02\\章节02\\M04_函谷关与烽燧_v01\\P01_rebuild_film.py",
+    "E:\\game\\ZH01_Blender_Rebuild\\OtherScenes\\可用场景\\时代02\\章节02\\M04_函谷关与烽燧_v01\\P02_rebuild_film.py",
+    "E:\\game\\ZH01_Blender_Rebuild\\OtherScenes\\可用场景\\时代02\\章节02\\M04_函谷关与烽燧_v01\\P03_rebuild_film.py",
+    "E:\\game\\ZH01_Blender_Rebuild\\OtherScenes\\可用场景\\时代02\\章节02\\M04_函谷关与烽燧_v01\\P04_rebuild_film.py",
+    "E:\\game\\ZH01_Blender_Rebuild\\OtherScenes\\可用场景\\时代02\\章节02\\M04_函谷关与烽燧_v01\\P05_rebuild_film.py",
+    "E:\\game\\ZH01_Blender_Rebuild\\OtherScenes\\可用场景\\时代02\\章节02\\M04_函谷关与烽燧_v01\\P06_rebuild_film.py",
+    "E:\\game\\ZH01_Blender_Rebuild\\OtherScenes\\可用场景\\时代02\\章节02\\M04_函谷关与烽燧_v01\\P07_rebuild_film.py",
     "E:\\game\\ZH01_Blender_Rebuild\\OtherScenes\\可用场景\\时代02\\章节02\\M04_函谷关与烽燧_v01\\Z01_rebuild_film.py",
     "E:\\game\\ZH01_Blender_Rebuild\\OtherScenes\\可用场景\\时代02\\章节02\\M04_函谷关与烽燧_v01\\Z02_rebuild_film.py",
     "E:\\game\\ZH01_Blender_Rebuild\\OtherScenes\\可用场景\\时代02\\章节02\\M04_函谷关与烽燧_v01\\Z03_rebuild_film.py",
@@ -56,6 +64,62 @@
     {
       "src": "E:\\game\\ZH01_Blender_Rebuild\\OtherScenes\\可用场景\\时代02\\章节02\\M04_函谷关与烽燧_v01\\00_Master_Overview_v03_SheerCanyon\\04_v03_EastRidge_ArchBridge_Overlook.jpg",
       "dst_name": "04_v03_东脊盘山秦垣与西脊烽火俯瞰.jpg"
+    },
+    {
+      "src": "E:\\game\\ZH01_Blender_Rebuild\\OtherScenes\\设计图\\时代02\\章节02\\M04_函谷关与烽燧_宏大复杂版_设计包_v01\\AI电影级概念参考图\\P01_关南秦驿大营与外关峡口全景.jpeg",
+      "dst_name": "P01_01_AI概念参考图.jpeg"
+    },
+    {
+      "src": "E:\\game\\ZH01_Blender_Rebuild\\OtherScenes\\可用场景\\时代02\\章节02\\M04_函谷关与烽燧_v01\\04_FilmAAA_07_ZonePanoramas\\P01_关南秦驿大营与外关峡口全景_FilmAAA.jpg",
+      "dst_name": "P01_02_Blender_Cycles_FilmAAA片区全景.jpg"
+    },
+    {
+      "src": "E:\\game\\ZH01_Blender_Rebuild\\OtherScenes\\设计图\\时代02\\章节02\\M04_函谷关与烽燧_宏大复杂版_设计包_v01\\AI电影级概念参考图\\P02_狭谷中段传声双阙与夹壁署区全景.jpeg",
+      "dst_name": "P02_01_AI概念参考图.jpeg"
+    },
+    {
+      "src": "E:\\game\\ZH01_Blender_Rebuild\\OtherScenes\\可用场景\\时代02\\章节02\\M04_函谷关与烽燧_v01\\04_FilmAAA_07_ZonePanoramas\\P02_狭谷中段传声双阙与夹壁署区全景_FilmAAA.jpg",
+      "dst_name": "P02_02_Blender_Cycles_FilmAAA片区全景.jpg"
+    },
+    {
+      "src": "E:\\game\\ZH01_Blender_Rebuild\\OtherScenes\\设计图\\时代02\\章节02\\M04_函谷关与烽燧_宏大复杂版_设计包_v01\\AI电影级概念参考图\\P03_西绝壁栈道群与西脊烽燧链全景.jpeg",
+      "dst_name": "P03_01_AI概念参考图.jpeg"
+    },
+    {
+      "src": "E:\\game\\ZH01_Blender_Rebuild\\OtherScenes\\可用场景\\时代02\\章节02\\M04_函谷关与烽燧_v01\\04_FilmAAA_07_ZonePanoramas\\P03_西绝壁栈道群与西脊烽燧链全景_FilmAAA.jpg",
+      "dst_name": "P03_02_Blender_Cycles_FilmAAA片区全景.jpg"
+    },
+    {
+      "src": "E:\\game\\ZH01_Blender_Rebuild\\OtherScenes\\设计图\\时代02\\章节02\\M04_函谷关与烽燧_宏大复杂版_设计包_v01\\AI电影级概念参考图\\P04_函谷核心雄关大瓮城与主更鼓重台全景.jpeg",
+      "dst_name": "P04_01_AI概念参考图.jpeg"
+    },
+    {
+      "src": "E:\\game\\ZH01_Blender_Rebuild\\OtherScenes\\可用场景\\时代02\\章节02\\M04_函谷关与烽燧_v01\\04_FilmAAA_07_ZonePanoramas\\P04_函谷核心雄关大瓮城与主更鼓重台全景_FilmAAA.jpg",
+      "dst_name": "P04_02_Blender_Cycles_FilmAAA片区全景.jpg"
+    },
+    {
+      "src": "E:\\game\\ZH01_Blender_Rebuild\\OtherScenes\\设计图\\时代02\\章节02\\M04_函谷关与烽燧_宏大复杂版_设计包_v01\\AI电影级概念参考图\\P05_东山脊盘山秦垣与最高主烽燧全景.jpeg",
+      "dst_name": "P05_01_AI概念参考图.jpeg"
+    },
+    {
+      "src": "E:\\game\\ZH01_Blender_Rebuild\\OtherScenes\\可用场景\\时代02\\章节02\\M04_函谷关与烽燧_v01\\04_FilmAAA_07_ZonePanoramas\\P05_东山脊盘山秦垣与最高主烽燧全景_FilmAAA.jpg",
+      "dst_name": "P05_02_Blender_Cycles_FilmAAA片区全景.jpg"
+    },
+    {
+      "src": "E:\\game\\ZH01_Blender_Rebuild\\OtherScenes\\设计图\\时代02\\章节02\\M04_函谷关与烽燧_宏大复杂版_设计包_v01\\AI电影级概念参考图\\P06_关北望秦大阙与关外秦川全景.jpeg",
+      "dst_name": "P06_01_AI概念参考图.jpeg"
+    },
+    {
+      "src": "E:\\game\\ZH01_Blender_Rebuild\\OtherScenes\\可用场景\\时代02\\章节02\\M04_函谷关与烽燧_v01\\04_FilmAAA_07_ZonePanoramas\\P06_关北望秦大阙与关外秦川全景_FilmAAA.jpg",
+      "dst_name": "P06_02_Blender_Cycles_FilmAAA片区全景.jpg"
+    },
+    {
+      "src": "E:\\game\\ZH01_Blender_Rebuild\\OtherScenes\\设计图\\时代02\\章节02\\M04_函谷关与烽燧_宏大复杂版_设计包_v01\\AI电影级概念参考图\\P07_余波警戒双撤离秘道群全景.jpeg",
+      "dst_name": "P07_01_AI概念参考图.jpeg"
+    },
+    {
+      "src": "E:\\game\\ZH01_Blender_Rebuild\\OtherScenes\\可用场景\\时代02\\章节02\\M04_函谷关与烽燧_v01\\04_FilmAAA_07_ZonePanoramas\\P07_余波警戒双撤离秘道群全景_FilmAAA.jpg",
+      "dst_name": "P07_02_Blender_Cycles_FilmAAA片区全景.jpg"
     },
     {
       "src": "E:\\game\\ZH01_Blender_Rebuild\\OtherScenes\\设计图\\时代02\\章节02\\M04_函谷关与烽燧_宏大复杂版_设计包_v01\\AI电影级概念参考图\\Z01_函谷南口秦驿大营与验符台.jpeg",
