@@ -181,17 +181,13 @@ def build_p16_scene():
         fx, fy, fz = fl
         cp.add_cyl(f"{fn}_Base", (fx, fy, fz), (fx, fy, fz + 0.45 * fsc), 1.18 * fsc, 1.12 * fsc, mat_stone, c_fnd, 14)
         cp.add_cyl(f"{fn}_Body", (fx, fy, fz + 0.40 * fsc), (fx, fy, fz + 2.45 * fsc), 1.04 * fsc, 0.56 * fsc, mat_earth, c_fnd, 16)
-        # Recessed dark charcoal + glowing ember rim top & stone-framed hearth mouth with curled flames!
+        # Recessed dark charcoal + glowing ember rim top & stone-framed hearth mouth!
         cp.add_cyl(f"{fn}_TopChar", (fx, fy, fz + 2.38 * fsc), (fx, fy, fz + 2.46 * fsc), 0.44 * fsc, 0.44 * fsc, mat_char, c_fnd, 12)
+        cp.add_cyl(f"{fn}_TopSlag", (fx, fy, fz + 2.42 * fsc), (fx, fy, fz + 2.48 * fsc), 0.30 * fsc, 0.26 * fsc, mat_molt, c_fnd, 12)
         cp.add_box(f"{fn}_HearthFrame", (fx - 0.52 * fsc, fy - 0.68 * fsc, fz + 0.68 * fsc), (0.76 * fsc, 0.44 * fsc, 0.92 * fsc), (0, 0, -24), mat_stone, c_fnd, bevel=0.03)
         cp.add_box(f"{fn}_HearthCoal",  (fx - 0.58 * fsc, fy - 0.74 * fsc, fz + 0.62 * fsc), (0.48 * fsc, 0.28 * fsc, 0.62 * fsc), (0, 0, -24), mat_molt, c_fnd, bevel=0.02)
-        # Curled translucent flame tongues licking out of furnace crown & mouth!
-        for fl_i in range(3):
-            cp.add_cyl(f"{fn}_Flame_{fl_i}",
-                       (fx + rng.uniform(-0.18, 0.18), fy + rng.uniform(-0.18, 0.18), fz + 2.42 * fsc),
-                       (fx + rng.uniform(-0.24, 0.24), fy + rng.uniform(-0.24, 0.24), fz + 2.95 * fsc),
-                       0.22 * fsc, 0.03, mat_flame, c_fnd, 7)
         cp.add_safe_point_light(f"{fn}_FireLight", (fx - 0.85, fy - 1.15, fz + 1.25), 420.0, (1.0, 0.40, 0.05), 0.55, c_fnd)
+        cp.add_safe_point_light(f"{fn}_TopGlowPt", (fx, fy, fz + 2.75 * fsc), 260.0, (1.0, 0.38, 0.05), 0.42, c_fnd)
         # Rising smoke wisp up toward bridge underside
         bm_s = bmesh.new()
         bmesh.ops.create_icosphere(bm_s, subdivisions=2, radius=0.9)

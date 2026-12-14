@@ -30,9 +30,9 @@ def build_p19_scene():
     rng = random.Random(11901)
 
     # Crisp golden morning sunlight from front-left casting crisp gate shadow onto the right rammed-earth wall!
-    cp.setup_overcast_hdri_world(scene, strength=1.55, rot_deg=210.0, sun_elev=21.0, sun_azim=238.0, sun_energy=4.35)
-    cp.setup_cinema_render(scene, samples=128, mist_start=32.0, mist_depth=175.0,
-                           mist_color=(0.88, 0.87, 0.80), mist_strength=0.42, exposure=0.04)
+    cp.setup_overcast_hdri_world(scene, strength=0.98, rot_deg=210.0, sun_elev=20.0, sun_azim=245.0, sun_energy=5.10)
+    cp.setup_cinema_render(scene, samples=128, mist_start=34.0, mist_depth=180.0,
+                           mist_color=(0.88, 0.86, 0.78), mist_strength=0.40, exposure=0.02)
 
     c_can = cp.make_col("P19_Canyon_River")
     c_wal = cp.make_col("P19_Citadel_Rampart")
@@ -41,45 +41,57 @@ def build_p19_scene():
     c_cam = cp.make_col("P19_Camera")
 
     # World-Space BOX PBR Materials
-    mat_earth  = cp.make_box_pbr_mat("P19_CitadelEarth", "sandstone_cracks", scale=0.26, sat=0.82, val=0.76, rough_bias=0.14, bump_str=0.68, moss_tint=0.08)
-    mat_stone  = cp.make_box_pbr_mat("P19_CliffStone",   "mossy_stone_wall", scale=0.40, sat=0.48, val=0.76, rough_bias=0.06, bump_str=0.68, moss_tint=0.34)
-    mat_cliff  = cp.make_box_pbr_mat("P19_CanyonCliff",  "lichen_rock", scale=0.16, sat=0.58, val=0.66, rough_bias=0.10, bump_str=0.72, moss_tint=0.28)
-    mat_dirt   = cp.make_box_pbr_mat("P19_BankGravel",   "brown_mud_rocks_01", scale=0.34, sat=0.60, val=0.52, rough_bias=0.08, bump_str=0.56, moss_tint=0.36)
+    mat_earth  = cp.make_box_pbr_mat("P19_CitadelEarth", "sandstone_cracks", scale=0.26, sat=0.84, val=0.72, rough_bias=0.14, bump_str=0.68, moss_tint=0.08)
+    mat_stone  = cp.make_box_pbr_mat("P19_CliffStone",   "mossy_stone_wall", scale=0.40, sat=0.48, val=0.72, rough_bias=0.06, bump_str=0.68, moss_tint=0.34)
+    mat_cliff  = cp.make_box_pbr_mat("P19_CanyonCliff",  "lichen_rock", scale=0.18, sat=0.58, val=0.62, rough_bias=0.10, bump_str=0.72, moss_tint=0.32)
+    mat_dirt   = cp.make_box_pbr_mat("P19_BankGravel",   "brown_mud_rocks_01", scale=0.34, sat=0.60, val=0.48, rough_bias=0.08, bump_str=0.56, moss_tint=0.40)
     mat_wood   = cp.make_box_pbr_mat("P19_WeathTimber",  "rough_wood", scale=0.60, sat=0.42, val=0.28, rough_bias=0.08, bump_str=0.54)
     mat_bronze = cp.make_box_pbr_mat("P19_PatinaBronze", "green_metal_rust", scale=0.72, sat=0.76, val=0.44, metallic=0.78, rough_bias=-0.16, bump_str=0.36)
-    mat_water  = cp.make_clear_shallow_water_mat("P19_CanyonRiver", ripple_center=None, ripple_amp=0.14)
+    mat_water  = cp.make_clear_shallow_water_mat("P19_CanyonRiver", ripple_center=None, ripple_amp=0.16)
 
     cc0 = cp.CC0Library()
 
-    # 1. Deep Limestone River Canyon (Left Side) + Winding Glistening Canyon River Far Below (Z = -9.5m)!
-    # Riverbed & sparkling shallow canyon stream winding down X = -14..-22, Y = -10..120
-    cp.add_box("RiverBedBase", (-18.0, 48.0, -10.2), (34.0, 145.0, 1.2), (0, 0, 0), mat_dirt, c_can, bevel=0.0)
-    # Winding water ribbon segments
-    for i in range(18):
-        y0 = -8.0 + i * 7.2
-        xc = -14.8 - 2.6 * math.sin(i * 0.42)
-        cp.add_box(f"RiverSeg_{i}", (xc, y0, -9.45), (7.6 + 1.2 * math.cos(i * 0.5), 7.8, 0.14),
-                   (0, 0, math.degrees(math.atan2(-2.6 * 0.42 * math.cos(i * 0.42), 7.2))), mat_water, c_can, bevel=0.0)
-    # Left opposite striated canyon wall (X = -26..-38, rising Z = -9.5..+7.5m)
-    for i in range(14):
-        yc = -4.0 + i * 8.5
-        xl = -27.0 - 3.0 * math.sin(i * 0.35)
-        h_c = 13.5 + rng.uniform(-1.8, 2.5)
-        cp.add_box(f"OppCliff_{i}", (xl, yc, -9.5 + h_c * 0.5), (12.0, 9.2, h_c),
-                   (0, 0, rng.uniform(-8, 8)), mat_cliff, c_can, bevel=0.25)
-    # Right steep cliff face directly under the escape path & citadel rim (X = -3.8..+10.0, Z = -9.5..+2.0)
-    cp.add_box("RightCliffBody", (4.5, 22.0, -4.6), (14.5, 68.0, 10.5), (0, 0, 0), mat_cliff, c_can, bevel=0.20)
-    for i in range(12):
-        yc = -1.0 + i * 4.8
-        cp.add_box(f"CliffButtress_{i}", (-2.8 + rng.uniform(-0.7, 0.4), yc, -3.5 + rng.uniform(-0.5, 0.8)),
-                   (3.4, 4.6, 8.2 + rng.uniform(-1.0, 1.4)), (rng.uniform(-4, 4), rng.uniform(-6, 6), rng.uniform(-10, 10)),
-                   mat_cliff, c_can, bevel=0.18)
+    # 1. Deep Limestone River Canyon (Left Side) + Winding Glistening Canyon River VISIBLY Flowing Below (Z = -5.4m)!
+    cp.add_box("RiverBedBase", (-13.5, 48.0, -6.2), (28.0, 145.0, 1.4), (0, 0, 0), mat_dirt, c_can, bevel=0.0)
+    # Single continuous seamless winding canyon river ribbon mesh (ZERO box seams!)
+    bm_r = bmesh.new()
+    rows = []
+    for i in range(48):
+        y0 = -8.0 + i * 2.8
+        xc = -11.4 - 2.6 * math.sin(i * 0.16)
+        hw = 3.8 + 0.6 * math.cos(i * 0.22)
+        rows.append([bm_r.verts.new((xc - hw + (2 * hw) * (j / 4.0), y0, -5.32)) for j in range(5)])
+    for i in range(len(rows) - 1):
+        for j in range(4):
+            bm_r.faces.new((rows[i][j], rows[i][j + 1], rows[i + 1][j + 1], rows[i + 1][j]))
+    bmesh.ops.recalc_face_normals(bm_r, faces=bm_r.faces)
+    mr = bpy.data.meshes.new("P19_ContinuousRiver")
+    bm_r.to_mesh(mr)
+    bm_r.free()
+    or_ = bpy.data.objects.new("P19_ContinuousRiver", mr)
+    for p in or_.data.polygons:
+        p.use_smooth = True
+    or_.data.materials.append(mat_water)
+    c_can.objects.link(or_)
+    # Organic craggy opposite canyon hillside (NO boxy vertical rectangles!) using displaced terrain + CC0 boulders!
+    cp.build_layered_mist_mountains("P19_LeftCanyonBank", (-48.0, -16.5), (-6.0, 115.0), -5.8,
+                                    lambda x, y: max(0.0, (-16.5 - x) * 0.55) + 2.2 * math.sin(y * 0.12) + 1.5 * math.cos(x * 0.18),
+                                    mat_cliff, cc0, c_can, rng, n_trees=10)
+    # Steep right rocky cliff slope directly under the escape path & citadel rim (sloping naturally down into river!)
+    cp.add_box("RightCliffBody", (3.8, 22.0, -3.2), (11.5, 68.0, 8.2), (0, 0, 0), mat_cliff, c_can, bevel=0.25)
+    for i in range(16):
+        yc = -2.0 + i * 4.2
+        cc0.spawn(rng.choice(["moss_rk", "boulder"]), f"CliffCrag_{i}",
+                  (-3.6 + rng.uniform(-1.4, 0.8), yc, rng.uniform(-4.2, -0.6)),
+                  scale=rng.uniform(1.15, 2.25), rot_deg=(rng.uniform(-12, 12), rng.uniform(-12, 12), rng.uniform(0, 360)), col=c_can)
     # Tumbled boulders & pebble banks along the canyon river floor
-    for i in range(14):
+    for i in range(16):
         cc0.spawn(rng.choice(["moss_rk", "boulder"]), f"P19_RiverRk_{i}",
-                  (rng.uniform(-22.0, -7.5), rng.uniform(-2.0, 52.0), rng.uniform(-9.3, -7.8)),
-                  scale=rng.uniform(0.85, 1.95), rot_deg=(0, 0, rng.uniform(0, 360)), col=c_nat)
-    cp.build_layered_mist_mountains("P19_CanyonHills", (-18.0, 118.0, -6.0), c_can, rng, n_layers=3, span_x=170.0, base_h=24.0)
+                  (rng.uniform(-16.0, -6.5), rng.uniform(-2.0, 56.0), rng.uniform(-5.4, -4.6)),
+                  scale=rng.uniform(0.75, 1.55), rot_deg=(0, 0, rng.uniform(0, 360)), col=c_nat)
+    cp.build_layered_mist_mountains("P19_CanyonHills", (-85.0, 45.0), (68.0, 155.0), -5.0,
+                                    lambda x, y: 10.0 + 6.0 * math.sin(x * 0.05) + 5.0 * math.cos(y * 0.045) + (y - 68.0) * 0.12,
+                                    mat_cliff, cc0, c_can, rng, n_trees=12)
 
     # 2. HERO RIGHT & FAR-CLIFF BATTERED RAMMED-EARTH CITADEL WALL (with Mossy Stone Base!)
     # Right towering rammed-earth outer citadel wall (X = +3.2..+7.0, Y = -4..26, Z = 0.6..7.2m)
@@ -151,26 +163,28 @@ def build_p19_scene():
     for st in range(10):
         cp.add_box(f"BeyondStep_{st}", (0.15, 12.6 + st * 0.92, gz + 0.18 + st * 0.24), (2.7, 0.96, 0.42), (0, 0, 0), mat_stone, c_pth, bevel=0.03)
 
-    # 4. Cliffside Grass, Ferns, Shrubs & Riverside Trees!
+    # 4. Strictly Grounded Riverside Trees & Path-Edge Grass Tufts (ZERO floating ferns over canyon!)
     for i, (k, loc, sc) in enumerate([
-        ("tree1", (-23.0, 26.0, 2.5), 1.85), ("tree2", (-11.0, 34.0, -8.5), 1.65),
-        ("tree1", (-19.5, 48.0, -7.8), 1.95), ("tree2", (-27.0, 12.0, 3.2), 1.75),
+        ("tree1", (-18.5, 22.0, -4.5), 1.85), ("tree2", (-8.8, 30.0, -5.2), 1.55),
+        ("tree1", (-14.5, 48.0, -5.0), 1.95), ("tree2", (-21.0, 10.0, -2.5), 1.75),
     ]):
         cc0.spawn(k, f"P19_Tree_{i}", loc, scale=sc, rot_deg=(0, 0, rng.uniform(0, 360)), col=c_nat)
-    for i in range(28):
-        cc0.spawn(rng.choice(["grass", "fern"]), f"P19_Veg_{i}",
-                  (rng.uniform(-4.2, 3.2), rng.uniform(-2.5, 22.0), rng.uniform(0.6, 2.8)),
-                  scale=rng.uniform(0.75, 1.45), rot_deg=(0, 0, rng.uniform(0, 360)), col=c_nat)
+    for i in range(18):
+        vy = rng.uniform(0.8, 10.8)
+        vz = 0.96 + max(0.0, (vy - 1.2) / 0.84) * 0.15
+        cc0.spawn("grass", f"P19_EdgeGrass_{i}",
+                  (rng.uniform(2.05, 3.10), vy, vz - 0.08),
+                  scale=rng.uniform(0.65, 1.15), rot_deg=(0, 0, rng.uniform(0, 360)), col=c_nat)
 
-    # 22.5mm Dramatic Canyon-Cliff & Postern-Gate Camera
+    # 21.5mm Dramatic Canyon-River & Cliffside Postern-Gate Camera (clearly framing BOTH the canyon river on left & gate/wall on right!)
     cam_d = bpy.data.cameras.new("P19_HeroCam")
-    cam_d.lens = 22.5
+    cam_d.lens = 21.5
     cam_d.sensor_width = 36.0
     cam_d.clip_start = 0.1
     cam_d.clip_end = 420.0
     cam_o = bpy.data.objects.new("P19_HeroCam", cam_d)
-    cam_o.location = (-0.55, -4.65, 2.85)
-    direction = Vector((-1.95, 14.5, 3.65)) - cam_o.location
+    cam_o.location = (-2.45, -4.45, 3.85)
+    direction = Vector((-3.25, 16.5, 2.55)) - cam_o.location
     cam_o.rotation_euler = direction.to_track_quat('-Z', 'Y').to_euler()
     c_cam.objects.link(cam_o)
     scene.camera = cam_o

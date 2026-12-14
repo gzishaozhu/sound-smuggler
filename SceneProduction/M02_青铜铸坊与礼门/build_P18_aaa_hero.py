@@ -30,9 +30,9 @@ def build_p18_scene():
     rng = random.Random(11801)
 
     # Warm golden late-afternoon sunlight raking from right-front across the loess fortress wall!
-    cp.setup_overcast_hdri_world(scene, strength=1.55, rot_deg=55.0, sun_elev=22.0, sun_azim=78.0, sun_energy=4.60)
-    cp.setup_cinema_render(scene, samples=128, mist_start=34.0, mist_depth=160.0,
-                           mist_color=(0.86, 0.81, 0.72), mist_strength=0.36, exposure=0.02)
+    cp.setup_overcast_hdri_world(scene, strength=0.92, rot_deg=55.0, sun_elev=19.0, sun_azim=68.0, sun_energy=5.20)
+    cp.setup_cinema_render(scene, samples=128, mist_start=42.0, mist_depth=190.0,
+                           mist_color=(0.86, 0.82, 0.72), mist_strength=0.38, exposure=-0.04)
 
     c_wal = cp.make_col("P18_LoessFortressWall")
     c_cat = cp.make_col("P18_TimberCatwalk")
@@ -41,24 +41,23 @@ def build_p18_scene():
     c_cam = cp.make_col("P18_Camera")
 
     # World-Space BOX PBR Materials (warm sun-baked loess strata, mossy stone footing, weathered dark timber!)
-    mat_loess = cp.make_box_pbr_mat("P18_LoessStrata", "sandstone_cracks", scale=0.22, sat=0.82, val=0.78, rough_bias=0.14, bump_str=0.72, moss_tint=0.06)
-    mat_stone = cp.make_box_pbr_mat("P18_MossFooting", "mossy_stone_wall", scale=0.46, sat=0.48, val=0.72, rough_bias=0.06, bump_str=0.68, moss_tint=0.38)
-    mat_wood  = cp.make_box_pbr_mat("P18_WeathPlank",  "rough_wood", scale=0.62, sat=0.38, val=0.28, rough_bias=0.10, bump_str=0.58)
-    mat_cliff = cp.make_box_pbr_mat("P18_LoessSlope",  "brown_mud_rocks_01", scale=0.32, sat=0.76, val=0.66, rough_bias=0.14, bump_str=0.62, moss_tint=0.16)
-    mat_tile  = cp.make_box_pbr_mat("P18_DistTile",    "clay_roof_tiles_02", scale=0.44, sat=0.22, val=0.40, rough_bias=0.05, bump_str=0.42)
+    mat_loess = cp.make_box_pbr_mat("P18_LoessStrata", "sandstone_cracks", scale=0.22, sat=0.84, val=0.72, rough_bias=0.16, bump_str=0.74, moss_tint=0.06)
+    mat_stone = cp.make_box_pbr_mat("P18_MossFooting", "mossy_stone_wall", scale=0.46, sat=0.48, val=0.68, rough_bias=0.06, bump_str=0.68, moss_tint=0.38)
+    mat_wood  = cp.make_box_pbr_mat("P18_WeathPlank",  "rough_wood", scale=0.62, sat=0.38, val=0.26, rough_bias=0.10, bump_str=0.58)
+    mat_cliff = cp.make_box_pbr_mat("P18_LoessSlope",  "brown_mud_rocks_01", scale=0.32, sat=0.76, val=0.62, rough_bias=0.14, bump_str=0.62, moss_tint=0.18)
+    mat_tile  = cp.make_box_pbr_mat("P18_DistTile",    "clay_roof_tiles_02", scale=0.44, sat=0.22, val=0.38, rough_bias=0.05, bump_str=0.42)
     mat_blk = bpy.data.materials.new("P18_GateShadow")
     mat_blk.use_nodes = True
     mat_blk.node_tree.nodes["Principled BSDF"].inputs["Base Color"].default_value = (0.015, 0.014, 0.012, 1.0)
 
     cc0 = cp.CC0Library()
 
-    # 1. Steep Rocky Loess Slope Beneath the Catwalk & Distant Canyon Terrain
-    cp.add_box("SlopeBase", (5.5, 16.0, -3.5), (34.0, 56.0, 3.0), (0, 26, 0), mat_cliff, c_ter, bevel=0.0)
-    cp.add_box("ForeGroundRock", (3.2, 8.0, -1.8), (10.0, 28.0, 3.2), (6, 22, 0), mat_cliff, c_ter, bevel=0.08)
-    for i in range(12):
+    # 1. Steep Rocky Loess Slope Cleanly Below the Catwalk (Z_top = -2.8..-3.1m under catwalk, anchoring trestle legs!)
+    cp.add_box("SlopeBase", (10.5, 22.0, -7.2), (36.0, 78.0, 3.0), (0, 16, 0), mat_cliff, c_ter, bevel=0.0)
+    for i in range(16):
         cc0.spawn(rng.choice(["moss_rk", "boulder"]), f"P18_SlopeRk_{i}",
-                  (rng.uniform(2.2, 9.5), rng.uniform(-1.0, 22.0), rng.uniform(-3.2, -0.4)),
-                  scale=rng.uniform(0.65, 1.45), rot_deg=(rng.uniform(-15, 15), rng.uniform(-15, 15), rng.uniform(0, 360)), col=c_ter)
+                  (rng.uniform(2.2, 11.0), rng.uniform(-1.0, 20.0), rng.uniform(-4.6, -2.8)),
+                  scale=rng.uniform(0.85, 1.65), rot_deg=(rng.uniform(-12, 12), rng.uniform(-12, 12), rng.uniform(0, 360)), col=c_ter)
 
     # 2. Towering Left Battered Horizontal-Strata Loess Fortress Wall (Z = -1.5..15.5m!)
     # Stepped battered slabs + cyclopean mossy stone masonry base (Z = 0..2.5m) + protruding timber tie-beams!
@@ -125,12 +124,11 @@ def build_p18_scene():
                 cp.add_cyl(f"GuardRail_{i}_{rh:.1f}", (0.68, py0, wz0 + rh), (0.68, py, wz + rh), 0.055, 0.055, mat_wood, c_cat, 6)
             cp.add_cyl(f"LongBrace_{i}", (0.68, py0, wz0 - 1.85), (0.68, py, wz - 0.35), 0.06, 0.06, mat_wood, c_cat, 6)
 
-    # 4. Fortified Rammed-Earth Postern Exit Gatehouse (Y = 16.5..21.5)!
-    # Left & Right battered rammed-earth gate bastions on stone bases + timber lintel truss & half-open studded doors
+    # 4. Fortified Rammed-Earth Postern Exit Gatehouse (Y = 16.5..21.5) — Stone Foundations Deeply Rooted to Z=-5.5m!
     for side, gx in (("L", -2.85), ("R", 2.95)):
-        cp.add_box(f"GateBastStone_{side}", (gx, 18.8, 0.45), (3.4, 4.4, 2.4), (0, 0, 0), mat_stone, c_gat, bevel=0.05)
-        cp.add_box(f"GateBastEarth_{side}", (gx, 18.8, 3.65), (3.1, 4.1, 4.4), (0, 0, 0), mat_loess, c_gat, bevel=0.06)
-        cp.add_box(f"GateParapet_{side}",   (gx, 18.8, 6.20), (3.15, 0.85, 0.85), (0, 0, 0), mat_loess, c_gat, bevel=0.05)
+        cp.add_box(f"GateBastStone_{side}", (gx, 18.8, -1.75), (3.4, 4.4, 6.8), (0, 0, 0), mat_stone, c_gat, bevel=0.05)
+        cp.add_box(f"GateBastEarth_{side}", (gx, 18.8,  3.65), (3.1, 4.1, 4.4), (0, 0, 0), mat_loess, c_gat, bevel=0.06)
+        cp.add_box(f"GateParapet_{side}",   (gx, 18.8,  6.20), (3.15, 0.85, 0.85), (0, 0, 0), mat_loess, c_gat, bevel=0.05)
     # Overhead earthen bridge arch & protruding lintel beams
     cp.add_box("GateBridgeTop", (0.05, 18.8, 5.25), (3.6, 3.9, 1.55), (0, 0, 0), mat_loess, c_gat, bevel=0.05)
     cp.add_box("GateHeaderBeam", (0.05, 16.75, 4.48), (6.8, 0.34, 0.32), (0, 0, 0), mat_wood, c_gat, bevel=0.02)
@@ -142,24 +140,33 @@ def build_p18_scene():
     cp.add_box("GateCrossTruss", (0.05, 16.95, 3.65), (2.75, 0.32, 0.32), (0, 0, 0), mat_wood, c_gat, bevel=0.02)
     cp.add_box("GateDoorHalfL", (-0.82, 17.65, 1.80), (0.14, 1.25, 3.55), (0, 0,  18), mat_wood, c_gat, bevel=0.02)
     cp.add_box("GateDoorHalfR", ( 0.78, 17.55, 1.80), (0.14, 1.25, 3.55), (0, 0, -52), mat_wood, c_gat, bevel=0.02)
-    cp.add_box("GatePassageBack", (0.05, 22.8, 2.2), (3.4, 0.4, 4.4), (0, 0, 0), mat_blk, c_gat, bevel=0.0)
-    # Continuation outer bastion wall extending right from gatehouse
-    cp.add_box("RightOuterWall", (9.2, 19.6, 1.8), (11.5, 2.4, 5.2), (0, 0, -14), mat_loess, c_gat, bevel=0.06)
+    cp.add_box("GatePassageBack", (0.05, 22.8, 0.4), (3.8, 0.4, 8.2), (0, 0, 0), mat_blk, c_gat, bevel=0.0)
+    cp.add_box("GateFloorDeck",   (0.05, 19.8, -0.25), (3.4, 6.4, 0.7), (0, 0, 0), mat_stone, c_gat, bevel=0.02)
+    # Continuation outer bastion wall deeply rooted into slope extending right from gatehouse!
+    cp.add_box("RightOuterWallBase", (10.2, 19.6, -2.2), (16.5, 2.8, 7.6), (0, 0, -14), mat_stone, c_gat, bevel=0.05)
+    cp.add_box("RightOuterWall",     (10.2, 19.6,  2.6), (16.5, 2.5, 4.4), (0, 0, -14), mat_loess, c_gat, bevel=0.06)
 
-    # 5. Sunlit Loess Canyon Hills & Sweeping Distant Crenellated Rampart Curtain Wall with 2 Watchtowers!
-    cp.build_layered_mist_mountains("P18_LoessRidge", (12.0, 95.0, -2.0), c_ter, rng, n_layers=3, span_x=175.0, base_h=24.0)
-    # Distant winding rampart wall + 2 square towers silhouetted along the sunlit loess ridge (Y = 48..75)
-    for seg in range(12):
-        t = seg / 11.0
-        wx = -4.0 + t * 30.0
-        wy = 62.0 - 18.0 * math.sin(t * 2.2)
-        wz = 8.5 + 3.2 * math.cos(t * 2.5)
-        cp.add_box(f"DistRampart_{seg}", (wx, wy, wz), (3.6, 1.6, 4.2), (0, 0, -22 + t * 35), mat_loess, c_ter, bevel=0.04)
-    # Distant Watchtower 1 (center-left ridge, small tiled watch roof)
-    cp.add_box("DistTower1_Base", (3.5, 58.0, 11.8), (4.2, 4.2, 6.2), (0, 0, 8), mat_loess, c_ter, bevel=0.04)
-    cp.add_box("DistTower1_Roof", (3.5, 58.0, 15.8), (4.8, 4.8, 1.1), (0, 0, 8), mat_tile,  c_ter, bevel=0.04)
-    # Distant Watchtower 2 (right cliff headland)
-    cp.add_box("DistTower2_Base", (17.5, 46.5, 9.6), (4.6, 4.6, 6.8), (0, 0, -15), mat_loess, c_ter, bevel=0.04)
+    # 5. Rolling Sunlit Loess Canyon Hills + Continuous Winding Distant Rampart Wall & 2 Watchtowers!
+    def loess_h(x, y):
+        return 3.5 + 4.2 * math.sin(x * 0.035) + 3.0 * math.cos((y - 75.0) * 0.03) + max(0.0, (y - 70.0) * 0.10)
+
+    cp.build_layered_mist_mountains("P18_LoessRidge", (-45.0, 145.0), (55.0, 195.0), -5.0,
+                                    loess_h, mat_loess, cc0, c_ter, rng, n_trees=6)
+    # Clean continuous winding rampart curtain wall seated solidly along the sunlit loess ridge!
+    wpts = [(-8.0, 74.0), (6.0, 70.0), (18.0, 62.0), (28.0, 56.0), (42.0, 60.0)]
+    for i in range(len(wpts) - 1):
+        (x1, y1), (x2, y2) = wpts[i], wpts[i + 1]
+        z_wall = -5.0 + min(loess_h(x1, y1), loess_h(x2, y2)) - 2.0
+        cp.build_rammed_earth_wall(f"DistWallSeg_{i}", (x1, y1), (x2, y2), z_wall, 5.2, 1.55,
+                                   mat_loess, None, c_ter, rng, thatch_cap=False, erode_top=0.05)
+    # Distant Watchtower 1 & 2 seated solidly on the ridge wall!
+    tx1, ty1 = 6.0, 70.0
+    tz1 = -5.0 + loess_h(tx1, ty1)
+    cp.add_box("DistTower1_Base", (tx1, ty1, tz1 + 2.2), (4.4, 4.4, 7.6), (0, 0, 10), mat_loess, c_ter, bevel=0.05)
+    cp.add_box("DistTower1_Roof", (tx1, ty1, tz1 + 6.4), (5.2, 5.2, 1.0), (0, 0, 10), mat_tile,  c_ter, bevel=0.04)
+    tx2, ty2 = 28.0, 56.0
+    tz2 = -5.0 + loess_h(tx2, ty2)
+    cp.add_box("DistTower2_Base", (tx2, ty2, tz2 + 2.2), (4.8, 4.8, 7.8), (0, 0, -18), mat_loess, c_ter, bevel=0.05)
 
     # 22mm High-Vantage Cliffside Catwalk Camera (looking down along the towering wall toward the postern gate & loess hills!)
     cam_d = bpy.data.cameras.new("P18_HeroCam")

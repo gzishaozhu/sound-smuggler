@@ -31,9 +31,9 @@ def build_p20_scene():
     rng = random.Random(12001)
 
     # Bright cool overcast sky OUTSIDE the tunnel so crisp daylight shafts pour down ONLY through the 3 skylight grates!
-    cp.setup_overcast_hdri_world(scene, strength=2.65, rot_deg=115.0, sun_elev=68.0, sun_azim=150.0, sun_energy=4.80)
-    cp.setup_cinema_render(scene, samples=128, mist_start=14.0, mist_depth=54.0,
-                           mist_color=(0.36, 0.39, 0.37), mist_strength=0.44, exposure=0.22)
+    cp.setup_overcast_hdri_world(scene, strength=3.40, rot_deg=115.0, sun_elev=72.0, sun_azim=150.0, sun_energy=4.80)
+    cp.setup_cinema_render(scene, samples=128, mist_start=16.0, mist_depth=64.0,
+                           mist_color=(0.48, 0.50, 0.46), mist_strength=0.32, exposure=0.45)
 
     c_tun = cp.make_col("P20_VaultedStoneCulvert")
     c_tmb = cp.make_col("P20_TimberBraces_Grates")
@@ -41,26 +41,26 @@ def build_p20_scene():
     c_lgt = cp.make_col("P20_SkylightShafts")
     c_cam = cp.make_col("P20_Camera")
 
-    # World-Space BOX PBR Materials (damp mossy cyclopean stone, wet curb flagstones, dark rough timber, verdigris bronze!)
-    mat_vault  = cp.make_box_pbr_mat("P20_WetVaultStone", "mossy_stone_wall", scale=0.46, sat=0.46, val=0.68, rough_bias=-0.12, bump_str=0.72, wet_puddle=0.45, moss_tint=0.38)
-    mat_curb   = cp.make_box_pbr_mat("P20_WetCurbFlag",   "monastery_stone_floor", scale=0.48, sat=0.42, val=0.66, rough_bias=-0.16, bump_str=0.56, wet_puddle=0.62, moss_tint=0.34)
-    mat_bed    = cp.make_box_pbr_mat("P20_StreamBed",     "brown_mud_rocks_01", scale=0.52, sat=0.52, val=0.42, rough_bias=-0.18, bump_str=0.62, wet_puddle=0.72, moss_tint=0.28)
-    mat_wood   = cp.make_box_pbr_mat("P20_DampTimber",    "rough_wood", scale=0.58, sat=0.38, val=0.26, rough_bias=-0.04, bump_str=0.56)
-    mat_bronze = cp.make_box_pbr_mat("P20_PatinaBracket", "green_metal_rust", scale=0.78, sat=0.76, val=0.42, metallic=0.80, rough_bias=-0.18, bump_str=0.38)
-    mat_iron   = cp.make_box_pbr_mat("P20_GrateIron",     "rusty_metal_02", scale=0.85, sat=0.28, val=0.18, metallic=0.85, rough_bias=-0.06, bump_str=0.42)
-    mat_water  = cp.make_clear_shallow_water_mat("P20_CulvertStream", ripple_center=None, ripple_amp=0.16)
+    # World-Space BOX PBR Materials (warm damp earthy mossy stone, matte wet curb flagstones, dark rough timber, verdigris bronze!)
+    mat_vault  = cp.make_box_pbr_mat("P20_WetVaultStone", "mossy_stone_wall", scale=0.46, sat=0.62, val=0.88, rough_bias=0.06, bump_str=0.68, wet_puddle=0.14, moss_tint=0.42)
+    mat_curb   = cp.make_box_pbr_mat("P20_WetCurbFlag",   "monastery_stone_floor", scale=0.48, sat=0.58, val=0.84, rough_bias=0.02, bump_str=0.54, wet_puddle=0.22, moss_tint=0.38)
+    mat_bed    = cp.make_box_pbr_mat("P20_StreamBed",     "brown_mud_rocks_01", scale=0.48, sat=0.64, val=0.62, rough_bias=-0.04, bump_str=0.58, wet_puddle=0.35, moss_tint=0.30)
+    mat_wood   = cp.make_box_pbr_mat("P20_DampTimber",    "rough_wood", scale=0.58, sat=0.48, val=0.38, rough_bias=0.04, bump_str=0.54)
+    mat_bronze = cp.make_box_pbr_mat("P20_PatinaBracket", "green_metal_rust", scale=0.78, sat=0.78, val=0.48, metallic=0.76, rough_bias=-0.12, bump_str=0.38)
+    mat_iron   = cp.make_box_pbr_mat("P20_GrateIron",     "rusty_metal_02", scale=0.85, sat=0.28, val=0.22, metallic=0.82, rough_bias=-0.04, bump_str=0.42)
+    mat_water  = cp.make_clear_shallow_water_mat("P20_CulvertStream", ripple_center=None, ripple_amp=0.38)
 
-    # Translucent glossy water-cascade shader for thin sidewall waterfalls
+    # Delicate glassy water-cascade shader for thin sidewall water trickles
     mat_fall = bpy.data.materials.new("P20_WaterCascade")
     mat_fall.use_nodes = True
     nt = mat_fall.node_tree
     bsdf = nt.nodes["Principled BSDF"]
-    bsdf.inputs["Base Color"].default_value = (0.76, 0.84, 0.86, 1.0)
-    bsdf.inputs["Roughness"].default_value = 0.08
+    bsdf.inputs["Base Color"].default_value = (0.86, 0.90, 0.88, 1.0)
+    bsdf.inputs["Roughness"].default_value = 0.04
     bsdf.inputs["IOR"].default_value = 1.333
     if "Transmission Weight" in bsdf.inputs:
-        bsdf.inputs["Transmission Weight"].default_value = 0.78
-    bsdf.inputs["Alpha"].default_value = 0.42
+        bsdf.inputs["Transmission Weight"].default_value = 0.92
+    bsdf.inputs["Alpha"].default_value = 0.22
 
     cc0 = cp.CC0Library()
 
@@ -79,7 +79,7 @@ def build_p20_scene():
     cp.add_box("TunnelFrontCap", (0.0, -4.5, 2.4), (7.5, 1.2, 6.2), (0, 0, 0), mat_vault, c_tun, bevel=0.0)
 
     # 2. Cyclopean Mossy Sidewalls + True Radial Stone-Voussoir Barrel Vault Arch (Leaving 3 Skylight Wells Open!)
-    skylight_ys = [6.2, 16.4, 26.8]  # Each skylight opening is 2.6m long along Y, 1.85m wide along X!
+    skylight_ys = [5.2, 15.2, 25.6]  # Each skylight opening is 2.6m long along Y, 1.95m wide along X!
 
     # Vertical mossy stone lower sidewalls (Z = 0.0..2.25)
     for sx in (-2.75, 2.75):
@@ -93,7 +93,7 @@ def build_p20_scene():
     y_cur = -3.5
     ring_i = 0
     while y_cur < 43.5:
-        in_skylight = any(abs(y_cur - sy) < 1.32 for sy in skylight_ys)
+        in_skylight = any(abs(y_cur - sy) < 1.45 for sy in skylight_ys)
         for vi in range(n_vous):
             ang = math.pi * (vi + 0.5) / n_vous  # 0 (right) -> pi/2 (crown) -> pi (left)
             # Leave crown center open where a skylight shaft pierces the vault!
@@ -109,33 +109,36 @@ def build_p20_scene():
         y_cur += 1.22
         ring_i += 1
 
-    # 3. 3 Recessed Overhead Square Skylight Wells with Crisscrossed Iron Grates & Downward Daylight Shafts!
+    # 3. 3 Shallow Recessed Overhead Square Skylight Wells with Crisscrossed Iron Grates (Bright Sky Shines Through!)
     for si, sy in enumerate(skylight_ys):
-        # 4 deep stone shaft walls framing the skylight opening (Z = 4.1..5.8m)
-        cp.add_box(f"SkyWellN_{si}", ( 0.0,  sy + 1.38, 4.95), (2.45, 0.36, 1.85), (0, 0, 0), mat_vault, c_tun, bevel=0.03)
-        cp.add_box(f"SkyWellS_{si}", ( 0.0,  sy - 1.38, 4.95), (2.45, 0.36, 1.85), (0, 0, 0), mat_vault, c_tun, bevel=0.03)
-        cp.add_box(f"SkyWellL_{si}", (-1.18, sy,        4.95), (0.36, 2.85, 1.85), (0, 0, 0), mat_vault, c_tun, bevel=0.03)
-        cp.add_box(f"SkyWellR_{si}", ( 1.18, sy,        4.95), (0.36, 2.85, 1.85), (0, 0, 0), mat_vault, c_tun, bevel=0.03)
-        # Crisscrossed forged-iron drainage grate bars across top of well (Z = 4.95m)
+        # Shallow stone well collar framing the skylight opening (Z = 4.25..4.85m so sky is clearly visible!)
+        cp.add_box(f"SkyWellN_{si}", ( 0.0,  sy + 1.48, 4.55), (2.45, 0.34, 0.65), (0, 0, 0), mat_vault, c_tun, bevel=0.03)
+        cp.add_box(f"SkyWellS_{si}", ( 0.0,  sy - 1.48, 4.55), (2.45, 0.34, 0.65), (0, 0, 0), mat_vault, c_tun, bevel=0.03)
+        cp.add_box(f"SkyWellL_{si}", (-1.22, sy,        4.55), (0.34, 3.05, 0.65), (0, 0, 0), mat_vault, c_tun, bevel=0.03)
+        cp.add_box(f"SkyWellR_{si}", ( 1.22, sy,        4.55), (0.34, 3.05, 0.65), (0, 0, 0), mat_vault, c_tun, bevel=0.03)
+        # Crisscrossed forged-iron drainage grate bars across top of well (Z = 4.62m)
         for gx in (-0.85, -0.52, -0.18, 0.18, 0.52, 0.85):
-            cp.add_box(f"GrateBarX_{si}_{gx:+.2f}", (gx, sy, 4.95), (0.065, 2.55, 0.08), (0, 0, 0), mat_iron, c_tmb, bevel=0.008)
-        for gy_off in (-1.02, -0.68, -0.34, 0.0, 0.34, 0.68, 1.02):
-            cp.add_box(f"GrateBarY_{si}_{gy_off:+.2f}", (0.0, sy + gy_off, 4.95), (2.15, 0.065, 0.08), (0, 0, 0), mat_iron, c_tmb, bevel=0.008)
-        # Crisp downward area light right beneath the iron grate to carve dramatic pools of daylight onto stream & braces!
+            cp.add_box(f"GrateBarX_{si}_{gx:+.2f}", (gx, sy, 4.62), (0.06, 2.75, 0.07), (0, 0, 0), mat_iron, c_tmb, bevel=0.008)
+        for gy_off in (-1.05, -0.70, -0.35, 0.0, 0.35, 0.70, 1.05):
+            cp.add_box(f"GrateBarY_{si}_{gy_off:+.2f}", (0.0, sy + gy_off, 4.62), (2.25, 0.06, 0.07), (0, 0, 0), mat_iron, c_tmb, bevel=0.008)
+        # Soft diffused skylight bounce illuminating warm mossy stone walls & timber beams (NO harsh white water hotspot!)
         ld = bpy.data.lights.new(f"SkylightArea_{si}", type='AREA')
         ld.shape = 'RECTANGLE'
-        ld.size = 1.85
-        ld.size_y = 2.25
-        ld.energy = 1150.0 if si < 2 else 820.0
-        ld.color = (0.86, 0.92, 0.98)
-        ld.spread = math.radians(52.0)
+        ld.size = 2.0
+        ld.size_y = 2.6
+        ld.energy = 240.0 if si < 2 else 190.0
+        ld.color = (0.94, 0.96, 0.92)
+        ld.spread = math.radians(125.0)
         lo = bpy.data.objects.new(f"SkylightArea_{si}", ld)
-        lo.location = (0.0, sy, 4.65)
+        lo.location = (0.0, sy, 4.30)
         lo.rotation_euler = (0.0, 0.0, 0.0)
+        lo.visible_glossy = False
         c_lgt.objects.link(lo)
+    # Subtle foreground bounce fill behind camera so foreground collar beam, bronze rings & masonry shine richly!
+    cp.add_safe_point_light("ForeBounceFill", (0.0, 0.4, 2.45), 85.0, (0.92, 0.94, 0.88), 1.4, c_lgt)
 
     # 4. Receding Heavy Dark-Timber Collar-Beam & Knee-Strut Bracing Frames with Patinated Bronze Brackets & Hanging Rings!
-    brace_ys = [2.6, 10.6, 20.6, 30.8]
+    brace_ys = [2.2, 10.2, 20.2, 30.6]
     for bi, by in enumerate(brace_ys):
         # Heavy horizontal collar beam spanning the upper vault (Z = 3.55)
         cp.add_box(f"CollarBeam_{bi}", (0.0, by, 3.58), (3.85, 0.28, 0.30), (0, 0, 0), mat_wood, c_tmb, bevel=0.02)
@@ -156,17 +159,13 @@ def build_p20_scene():
                 col.objects.unlink(ring_o)
             c_tmb.objects.link(ring_o)
 
-    # 5. Thin Sparkling Sidewall Water Cascades Pouring from Wall Drain Slots & Wet Pebbles!
-    for wi, (sx, wy) in enumerate([(-2.22, 5.2), (2.22, 6.6), (-2.22, 15.6), (2.22, 17.2)]):
-        # Recessed dark drain slot in wall
-        cp.add_box(f"DrainSlot_{wi}", (sx * 1.06, wy, 2.02), (0.36, 0.48, 0.32), (0, 0, 0), mat_iron, c_wat, bevel=0.0)
-        # Multi-strand sparkling translucent water cascade pouring down onto curb
-        for st_i in range(4):
-            xo = sx * (0.94 + st_i * 0.015)
-            yo = wy + (st_i - 1.5) * 0.08
-            cp.add_cyl(f"WaterFall_{wi}_{st_i}", (xo, yo, 1.98), (xo * 0.90, yo, 0.28), 0.022, 0.055, mat_fall, c_wat, 8)
-        # Splash foam ring on curb below cascade
-        cp.add_cyl(f"Splash_{wi}", (sx * 0.88, wy, 0.32), (sx * 0.88, wy, 0.36), 0.24, 0.14, mat_fall, c_wat, 10)
+    # 5. Thin Translucent Sidewall Water Trickles Hugging the Damp Stone Wall & Wet Pebbles!
+    for wi, (sx, wy) in enumerate([(-2.22, 4.8), (2.22, 6.2), (-2.22, 15.0), (2.22, 16.8)]):
+        cp.add_box(f"DrainSlot_{wi}", (sx * 1.06, wy, 2.02), (0.32, 0.44, 0.28), (0, 0, 0), mat_iron, c_wat, bevel=0.0)
+        for st_i in range(5):
+            xo = sx * (0.985 + (st_i % 2) * 0.008)
+            yo = wy + (st_i - 2.0) * 0.065
+            cp.add_cyl(f"WaterFall_{wi}_{st_i}", (xo, yo, 1.98), (xo * 0.975, yo, 0.32), 0.012, 0.022, mat_fall, c_wat, 6)
 
     # Scattered damp pebbles & stones along the edges of the stream bed
     for i in range(18):
@@ -174,15 +173,15 @@ def build_p20_scene():
                   (rng.choice([-1.25, 1.25]) + rng.uniform(-0.25, 0.25), rng.uniform(1.0, 26.0), 0.06),
                   scale=rng.uniform(0.14, 0.28), rot_deg=(0, 0, rng.uniform(0, 360)), col=c_wat)
 
-    # 21mm Atmospheric Subterranean Culvert Camera (symmetrical receding perspective framed by foreground collar beam!)
+    # 21mm Atmospheric Subterranean Culvert Camera (symmetrical receding perspective framed by foreground collar beam & overhead grates!)
     cam_d = bpy.data.cameras.new("P20_HeroCam")
     cam_d.lens = 21.0
     cam_d.sensor_width = 36.0
     cam_d.clip_start = 0.1
     cam_d.clip_end = 180.0
     cam_o = bpy.data.objects.new("P20_HeroCam", cam_d)
-    cam_o.location = (0.08, -1.65, 1.82)
-    direction = Vector((0.0, 22.0, 1.72)) - cam_o.location
+    cam_o.location = (0.06, -1.65, 1.72)
+    direction = Vector((0.0, 22.0, 2.32)) - cam_o.location
     cam_o.rotation_euler = direction.to_track_quat('-Z', 'Y').to_euler()
     c_cam.objects.link(cam_o)
     scene.camera = cam_o

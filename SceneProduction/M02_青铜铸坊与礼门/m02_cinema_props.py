@@ -15,25 +15,77 @@ import os
 import random
 from mathutils import Vector, Matrix, Euler
 
-BASE_DIR = r"E:\game\ZH01_Blender_Rebuild\OtherScenes\可用场景\时代01\章节02\M02_青铜铸坊与礼门_v01"
-PBR_ROOT = r"E:\game\ZH01_Blender_Rebuild\assets\pbr_aaa"
-CC0_DIR  = os.path.join(BASE_DIR, "cc0_models")
+BASE_DIR  = r"E:\game\ZH01_Blender_Rebuild\OtherScenes\可用场景\时代01\章节02\M02_青铜铸坊与礼门_v01"
+PBR_ROOT  = r"E:\game\ZH01_Blender_Rebuild\assets\pbr_aaa"
+HDRI_ROOT = r"E:\game\ZH01_Blender_Rebuild\assets\hdri_4k"
+HDRI_OLD  = r"E:\game\ZH01_Blender_Rebuild\assets"
+CC0_DIR   = os.path.join(BASE_DIR, "cc0_models")
 HDRI_PATH = os.path.join(CC0_DIR, "overcast_soil_puresky_2k.exr")
 
+HDRI_PRESETS = {
+    "overcast_clouds": [
+        os.path.join(HDRI_ROOT, "kloofendal_48d_partly_cloudy_puresky_4k.exr"),
+        os.path.join(HDRI_ROOT, "overcast_soil_puresky_4k.exr"),
+        os.path.join(HDRI_OLD,  "kloppenheim_06_puresky_4k.hdr"),
+        HDRI_PATH,
+    ],
+    "misty_valley": [
+        os.path.join(HDRI_ROOT, "misty_pines_4k.exr"),
+        os.path.join(HDRI_ROOT, "overcast_soil_puresky_4k.exr"),
+        os.path.join(HDRI_OLD,  "kloppenheim_01_puresky_4k.hdr"),
+        HDRI_PATH,
+    ],
+    "golden_sun": [
+        os.path.join(HDRI_ROOT, "belfast_sunset_puresky_4k.exr"),
+        os.path.join(HDRI_OLD,  "sunset_warm_4k.hdr"),
+        os.path.join(HDRI_OLD,  "industrial_sunset_02_puresky_4k.hdr"),
+        HDRI_PATH,
+    ],
+    "dusk_twilight": [
+        os.path.join(HDRI_ROOT, "qwantani_dusk_2_puresky_4k.exr"),
+        os.path.join(HDRI_OLD,  "industrial_sunset_02_puresky_4k.hdr"),
+        os.path.join(HDRI_OLD,  "sunset_warm_4k.hdr"),
+        HDRI_PATH,
+    ],
+    "moonlit_night": [
+        os.path.join(HDRI_ROOT, "dikhololo_night_4k.exr"),
+        os.path.join(HDRI_ROOT, "qwantani_dusk_2_puresky_4k.exr"),
+        HDRI_PATH,
+    ],
+}
+
+
+def resolve_hdri(preset="overcast_clouds"):
+    for p in HDRI_PRESETS.get(preset, [HDRI_PATH]):
+        if os.path.isfile(p) and os.path.getsize(p) > 4096:
+            return p
+    return HDRI_PATH
+
 CC0_MAP = {
-    "cliff":   "coastal_cliff_01/coastal_cliff_01_1k.gltf",
-    "rocks":   "coast_rocks_01/coast_rocks_01_1k.gltf",
-    "moss_rk": "rock_moss_set_01/rock_moss_set_01_1k.gltf",
-    "boulder": "boulder_01/boulder_01_1k.gltf",
-    "pine":    "island_tree_01/island_tree_01_1k.gltf",
-    "tree1":   "island_tree_01/island_tree_01_1k.gltf",
-    "tree2":   "island_tree_02/island_tree_02_1k.gltf",
-    "tree_sm": "tree_small_02/tree_small_02_1k.gltf",
-    "shrub":   "shrub_01/shrub_01_1k.gltf",
-    "fern":    "fern_02/fern_02_1k.gltf",
-    "grass":   "grass_medium_01/grass_medium_01_1k.gltf",
-    "barrel":  "wooden_barrels_01/wooden_barrels_01_1k.gltf",
-    "vase":    "ceramic_vase_02/ceramic_vase_02_1k.gltf",
+    "cliff":      "coastal_cliff_01/coastal_cliff_01_1k.gltf",
+    "rocks":      "coast_rocks_01/coast_rocks_01_1k.gltf",
+    "moss_rk":    "rock_moss_set_01/rock_moss_set_01_1k.gltf",
+    "boulder":    "boulder_01/boulder_01_1k.gltf",
+    "boulder2":   "namaqualand_boulder_02/namaqualand_boulder_02_1k.gltf",
+    "boulder3":   "namaqualand_boulder_03/namaqualand_boulder_03_1k.gltf",
+    "cliff2":     "namaqualand_cliff_02/namaqualand_cliff_02_1k.gltf",
+    "pine":       "island_tree_01/island_tree_01_1k.gltf",
+    "tree1":      "island_tree_01/island_tree_01_1k.gltf",
+    "tree2":      "island_tree_02/island_tree_02_1k.gltf",
+    "tree_sm":    "tree_small_02/tree_small_02_1k.gltf",
+    "stump":      "tree_stump_01/tree_stump_01_1k.gltf",
+    "dead_trunk": "dead_tree_trunk_02/dead_tree_trunk_02_1k.gltf",
+    "shrub":      "shrub_01/shrub_01_1k.gltf",
+    "fern":       "fern_02/fern_02_1k.gltf",
+    "grass":      "grass_medium_01/grass_medium_01_1k.gltf",
+    "bermuda":    "grass_bermuda_01/grass_bermuda_01_1k.gltf",
+    "barrel":     "wooden_barrels_01/wooden_barrels_01_1k.gltf",
+    "bucket":     "wooden_bucket_01/wooden_bucket_01_1k.gltf",
+    "crate":      "wooden_crate_01/wooden_crate_01_1k.gltf",
+    "table":      "wooden_table_02/wooden_table_02_1k.gltf",
+    "stool":      "wooden_stool_02/wooden_stool_02_1k.gltf",
+    "vase":       "ceramic_vase_02/ceramic_vase_02_1k.gltf",
+    "jug":        "jug_01/jug_01_1k.gltf",
 }
 
 _TEX_CACHE = {}
@@ -107,9 +159,16 @@ def apply_weathering(obj, strength=0.04, subdiv=2, tex_name="M02_Disp", ttype='C
 
 
 def make_box_pbr_mat(name, folder, scale=0.45, sat=0.88, val=0.85, hue=0.5,
-                     rough_bias=0.0, metallic=0.0, bump_str=0.45,
-                     wet_puddle=0.0, moss_tint=0.0, blend=0.28):
-    """Seamless World-Space BOX 2K PBR shader with optional wet puddles & mossy weathering."""
+                     rough_bias=0.0, metallic=0.0, bump_str=0.55,
+                     wet_puddle=0.0, moss_tint=0.0, blend=0.28,
+                     ao_strength=0.68, ao_dist=1.15, rain_streaks=0.0,
+                     ground_dirt_z=None, disp_scale=0.0, normal_str=0.95):
+    """v2.0 True Photogrammetry World-Space BOX 2K PBR Shader:
+    - Real 2K Diffuse + Dual-Scale Macro Tonal Breakup (zero wallpaper tiling!)
+    - Real Photogrammetry ARM.Red micro-AO + Cycles Geometric Crevice AO!
+    - Real 2K Normal Map (nor_gl) + Height Bump micro-relief + optional True Cycles Displacement!
+    - Optional vertical rain-drip streaks, ground-contact mud/damp darkening & Z-normal moss!
+    """
     m = bpy.data.materials.new(name)
     m.use_nodes = True
     nt = m.node_tree
@@ -119,10 +178,10 @@ def make_box_pbr_mat(name, folder, scale=0.45, sat=0.88, val=0.85, hue=0.5,
     bsdf.inputs["Metallic"].default_value = metallic
     nt.links.new(bsdf.outputs["BSDF"], out.inputs["Surface"])
 
-    tc = nt.nodes.new("ShaderNodeTexCoord")
+    geo = nt.nodes.new("ShaderNodeNewGeometry")
     mp = nt.nodes.new("ShaderNodeMapping")
     mp.inputs["Scale"].default_value = (scale, scale, scale)
-    nt.links.new(tc.outputs["Object"], mp.inputs["Vector"])
+    nt.links.new(geo.outputs["Position"], mp.inputs["Vector"])
 
     maps = find_pbr_maps(folder)
     col_out = None
@@ -139,16 +198,90 @@ def make_box_pbr_mat(name, folder, scale=0.45, sat=0.88, val=0.85, hue=0.5,
         nt.links.new(t_d.outputs["Color"], hsv.inputs["Color"])
         col_out = hsv.outputs["Color"]
 
-    # Macro grime / natural tonal breakup
+    # Macro tonal variation & weathering breakup (kills CG uniformity & tiling!)
     n_mac = nt.nodes.new("ShaderNodeTexNoise")
-    n_mac.inputs["Scale"].default_value = 0.35
-    n_mac.inputs["Detail"].default_value = 6.0
-    n_mac.inputs["Roughness"].default_value = 0.65
-    nt.links.new(tc.outputs["Object"], n_mac.inputs["Vector"])
+    n_mac.inputs["Scale"].default_value = 0.22
+    n_mac.inputs["Detail"].default_value = 8.0
+    n_mac.inputs["Roughness"].default_value = 0.68
+    nt.links.new(geo.outputs["Position"], n_mac.inputs["Vector"])
 
     if col_out is not None:
+        cr_var = nt.nodes.new("ShaderNodeValToRGB")
+        cr_var.color_ramp.elements[0].position = 0.28
+        cr_var.color_ramp.elements[0].color = (0.76, 0.75, 0.72, 1.0)
+        cr_var.color_ramp.elements[1].position = 0.74
+        cr_var.color_ramp.elements[1].color = (1.06, 1.05, 1.03, 1.0)
+        nt.links.new(n_mac.outputs["Fac"], cr_var.inputs["Fac"])
+        mx_var = nt.nodes.new("ShaderNodeMix")
+        mx_var.data_type = 'RGBA'
+        mx_var.blend_type = 'MULTIPLY'
+        mx_var.inputs["Factor"].default_value = 0.62
+        nt.links.new(col_out, mx_var.inputs[6])
+        nt.links.new(cr_var.outputs["Color"], mx_var.inputs[7])
+        col_out = mx_var.outputs[2]
+
+        # Real Photogrammetry Micro-AO from ARM.Red channel!
+        if maps["arm"]:
+            t_ao_img = nt.nodes.new("ShaderNodeTexImage")
+            t_ao_img.image = load_img(maps["arm"], 'Non-Color')
+            t_ao_img.projection = 'BOX'
+            t_ao_img.projection_blend = blend
+            nt.links.new(mp.outputs["Vector"], t_ao_img.inputs["Vector"])
+            sep_ao = nt.nodes.new("ShaderNodeSeparateColor")
+            nt.links.new(t_ao_img.outputs["Color"], sep_ao.inputs["Color"])
+            mx_mao = nt.nodes.new("ShaderNodeMix")
+            mx_mao.data_type = 'RGBA'
+            mx_mao.blend_type = 'MULTIPLY'
+            mx_mao.inputs["Factor"].default_value = 0.72
+            nt.links.new(col_out, mx_mao.inputs[6])
+            nt.links.new(sep_ao.outputs["Red"], mx_mao.inputs[7])
+            col_out = mx_mao.outputs[2]
+
+        # Vertical rainwater drip streaks (weathers ancient walls & masonry realistically!)
+        if rain_streaks > 0.01:
+            mp_r = nt.nodes.new("ShaderNodeMapping")
+            mp_r.inputs["Scale"].default_value = (0.85, 0.85, 0.11)
+            nt.links.new(geo.outputs["Position"], mp_r.inputs["Vector"])
+            n_r = nt.nodes.new("ShaderNodeTexNoise")
+            n_r.inputs["Scale"].default_value = 1.65
+            n_r.inputs["Detail"].default_value = 8.0
+            n_r.inputs["Roughness"].default_value = 0.72
+            nt.links.new(mp_r.outputs["Vector"], n_r.inputs["Vector"])
+            cr_r = nt.nodes.new("ShaderNodeValToRGB")
+            cr_r.color_ramp.elements[0].position = 0.34
+            cr_r.color_ramp.elements[0].color = (0.42, 0.40, 0.36, 1.0)
+            cr_r.color_ramp.elements[1].position = 0.66
+            cr_r.color_ramp.elements[1].color = (1.0, 1.0, 1.0, 1.0)
+            nt.links.new(n_r.outputs["Fac"], cr_r.inputs["Fac"])
+            mx_r = nt.nodes.new("ShaderNodeMix")
+            mx_r.data_type = 'RGBA'
+            mx_r.blend_type = 'MULTIPLY'
+            mx_r.inputs["Factor"].default_value = min(1.0, rain_streaks)
+            nt.links.new(col_out, mx_r.inputs[6])
+            nt.links.new(cr_r.outputs["Color"], mx_r.inputs[7])
+            col_out = mx_r.outputs[2]
+
+        # Ground-contact mud/dampness darkening near wall foot!
+        if ground_dirt_z is not None:
+            sep_p = nt.nodes.new("ShaderNodeSeparateXYZ")
+            nt.links.new(geo.outputs["Position"], sep_p.inputs["Vector"])
+            mr_g = nt.nodes.new("ShaderNodeMapRange")
+            mr_g.inputs["From Min"].default_value = ground_dirt_z
+            mr_g.inputs["From Max"].default_value = ground_dirt_z + 1.15
+            mr_g.inputs["To Min"].default_value = 0.42
+            mr_g.inputs["To Max"].default_value = 1.0
+            mr_g.clamp = True
+            nt.links.new(sep_p.outputs["Z"], mr_g.inputs["Value"])
+            mx_gd = nt.nodes.new("ShaderNodeMix")
+            mx_gd.data_type = 'RGBA'
+            mx_gd.blend_type = 'MULTIPLY'
+            mx_gd.inputs["Factor"].default_value = 0.85
+            nt.links.new(col_out, mx_gd.inputs[6])
+            nt.links.new(mr_g.outputs["Result"], mx_gd.inputs[7])
+            col_out = mx_gd.outputs[2]
+
+        # Natural upward-facing mossy colonization
         if moss_tint > 0.01:
-            geo = nt.nodes.new("ShaderNodeNewGeometry")
             sep = nt.nodes.new("ShaderNodeSeparateXYZ")
             nt.links.new(geo.outputs["Normal"], sep.inputs["Vector"])
             mul = nt.nodes.new("ShaderNodeMath")
@@ -156,17 +289,37 @@ def make_box_pbr_mat(name, folder, scale=0.45, sat=0.88, val=0.85, hue=0.5,
             nt.links.new(sep.outputs["Z"], mul.inputs[0])
             nt.links.new(n_mac.outputs["Fac"], mul.inputs[1])
             cr = nt.nodes.new("ShaderNodeValToRGB")
-            cr.color_ramp.elements[0].position = 0.32
+            cr.color_ramp.elements[0].position = 0.30
             cr.color_ramp.elements[0].color = (0, 0, 0, 1)
-            cr.color_ramp.elements[1].position = 0.68
+            cr.color_ramp.elements[1].position = 0.66
             cr.color_ramp.elements[1].color = (moss_tint, moss_tint, moss_tint, 1)
             nt.links.new(mul.outputs["Value"], cr.inputs["Fac"])
             mx = nt.nodes.new("ShaderNodeMix")
             mx.data_type = 'RGBA'
-            mx.inputs[7].default_value = (0.11, 0.16, 0.08, 1.0)
+            mx.inputs[7].default_value = (0.09, 0.14, 0.06, 1.0)
             nt.links.new(cr.outputs["Color"], mx.inputs["Factor"])
             nt.links.new(col_out, mx.inputs[6])
             col_out = mx.outputs[2]
+
+        # Real Cycles Geometric Crevice & Contact Ambient Occlusion (kills floating CG intersections!)
+        if ao_strength > 0.01:
+            ao_n = nt.nodes.new("ShaderNodeAmbientOcclusion")
+            ao_n.samples = 12
+            ao_n.inputs["Distance"].default_value = ao_dist
+            cr_ao = nt.nodes.new("ShaderNodeValToRGB")
+            cr_ao.color_ramp.elements[0].position = 0.12
+            cr_ao.color_ramp.elements[0].color = (0.28, 0.26, 0.23, 1.0)
+            cr_ao.color_ramp.elements[1].position = 0.88
+            cr_ao.color_ramp.elements[1].color = (1.0, 1.0, 1.0, 1.0)
+            nt.links.new(ao_n.outputs["AO"], cr_ao.inputs["Fac"])
+            mx_ao = nt.nodes.new("ShaderNodeMix")
+            mx_ao.data_type = 'RGBA'
+            mx_ao.blend_type = 'MULTIPLY'
+            mx_ao.inputs["Factor"].default_value = min(1.0, ao_strength)
+            nt.links.new(col_out, mx_ao.inputs[6])
+            nt.links.new(cr_ao.outputs["Color"], mx_ao.inputs[7])
+            col_out = mx_ao.outputs[2]
+
         nt.links.new(col_out, bsdf.inputs["Base Color"])
 
     # Roughness
@@ -203,7 +356,7 @@ def make_box_pbr_mat(name, folder, scale=0.45, sat=0.88, val=0.85, hue=0.5,
         n_wet = nt.nodes.new("ShaderNodeTexNoise")
         n_wet.inputs["Scale"].default_value = 0.42
         n_wet.inputs["Detail"].default_value = 7.0
-        nt.links.new(tc.outputs["Object"], n_wet.inputs["Vector"])
+        nt.links.new(geo.outputs["Position"], n_wet.inputs["Vector"])
         crw = nt.nodes.new("ShaderNodeValToRGB")
         crw.color_ramp.elements[0].position = 0.48 - wet_puddle * 0.16
         crw.color_ramp.elements[0].color = (0.04, 0.04, 0.04, 1.0)
@@ -223,7 +376,8 @@ def make_box_pbr_mat(name, folder, scale=0.45, sat=0.88, val=0.85, hue=0.5,
     elif r_fin is not None:
         nt.links.new(r_fin, bsdf.inputs["Roughness"])
 
-    # Bump / Normal
+    # Crisp World-Space 2K Heightmap Bump + Optional True Geometric Displacement
+    # (NOTE: Never feed Tangent-Space NormalMap into BOX-projected procedural meshes without UVs!)
     if maps["disp"] or maps["diff"]:
         t_b = nt.nodes.new("ShaderNodeTexImage")
         t_b.image = load_img(maps["disp"] or maps["diff"], 'Non-Color')
@@ -231,10 +385,94 @@ def make_box_pbr_mat(name, folder, scale=0.45, sat=0.88, val=0.85, hue=0.5,
         t_b.projection_blend = blend
         nt.links.new(mp.outputs["Vector"], t_b.inputs["Vector"])
         bmp = nt.nodes.new("ShaderNodeBump")
-        bmp.inputs["Strength"].default_value = bump_str
-        bmp.inputs["Distance"].default_value = 0.04
+        bmp.inputs["Strength"].default_value = min(1.0, bump_str * 1.25)
+        bmp.inputs["Distance"].default_value = 0.055
         nt.links.new(t_b.outputs["Color"], bmp.inputs["Height"])
         nt.links.new(bmp.outputs["Normal"], bsdf.inputs["Normal"])
+        if disp_scale > 0.001 and maps["disp"]:
+            dn = nt.nodes.new("ShaderNodeDisplacement")
+            dn.inputs["Midlevel"].default_value = 0.5
+            dn.inputs["Scale"].default_value = disp_scale
+            nt.links.new(t_b.outputs["Color"], dn.inputs["Height"])
+            nt.links.new(dn.outputs["Displacement"], out.inputs["Displacement"])
+            m.displacement_method = 'BOTH'
+    return m
+
+
+def make_sculpted_bronze_mat(name="M02_HeroZhouBronze"):
+    """Photorealistic Western Zhou patinated relief bronze: verdigris in crevices, dark burnished bronze on rims!"""
+    m = bpy.data.materials.new(name)
+    m.use_nodes = True
+    nt = m.node_tree
+    nt.nodes.clear()
+    out = nt.nodes.new("ShaderNodeOutputMaterial")
+    bsdf = nt.nodes.new("ShaderNodeBsdfPrincipled")
+    nt.links.new(bsdf.outputs["BSDF"], out.inputs["Surface"])
+
+    geo = nt.nodes.new("ShaderNodeNewGeometry")
+    ao = nt.nodes.new("ShaderNodeAmbientOcclusion")
+    ao.samples = 12
+    ao.inputs["Distance"].default_value = 0.35
+
+    # Procedural hammered bronze + recessed Zhou Taotie/cloud-band relief height
+    n_fine = nt.nodes.new("ShaderNodeTexNoise")
+    n_fine.inputs["Scale"].default_value = 26.0
+    n_fine.inputs["Detail"].default_value = 8.0
+    nt.links.new(geo.outputs["Position"], n_fine.inputs["Vector"])
+
+    wv = nt.nodes.new("ShaderNodeTexWave")
+    wv.wave_type = 'BANDS'
+    wv.bands_direction = 'Z'
+    wv.inputs["Scale"].default_value = 8.5
+    wv.inputs["Distortion"].default_value = 4.2
+    wv.inputs["Detail"].default_value = 5.0
+    nt.links.new(geo.outputs["Position"], wv.inputs["Vector"])
+
+    # Patina mask driven by AO crevices + fine mottled corrosion
+    mul_p = nt.nodes.new("ShaderNodeMath")
+    mul_p.operation = 'MULTIPLY'
+    nt.links.new(ao.outputs["AO"], mul_p.inputs[0])
+    nt.links.new(n_fine.outputs["Fac"], mul_p.inputs[1])
+
+    cr_col = nt.nodes.new("ShaderNodeValToRGB")
+    cr_col.color_ramp.elements[0].position = 0.16
+    cr_col.color_ramp.elements[0].color = (0.09, 0.19, 0.15, 1.0)   # Deep chalky verdigris in recesses
+    e_mid = cr_col.color_ramp.elements.new(0.42)
+    e_mid.color = (0.14, 0.18, 0.14, 1.0)                          # Aged olive-patina bronze
+    cr_col.color_ramp.elements[2].position = 0.72
+    cr_col.color_ramp.elements[2].color = (0.28, 0.22, 0.13, 1.0)  # Burnished warm antique bronze rim
+    nt.links.new(mul_p.outputs["Value"], cr_col.inputs["Fac"])
+    nt.links.new(cr_col.outputs["Color"], bsdf.inputs["Base Color"])
+
+    # Metallic & roughness contrast (chalky matte verdigris vs gleaming worn metallic edges!)
+    mr_met = nt.nodes.new("ShaderNodeMapRange")
+    mr_met.inputs["From Min"].default_value = 0.18
+    mr_met.inputs["From Max"].default_value = 0.65
+    mr_met.inputs["To Min"].default_value = 0.35
+    mr_met.inputs["To Max"].default_value = 0.92
+    mr_met.clamp = True
+    nt.links.new(mul_p.outputs["Value"], mr_met.inputs["Value"])
+    nt.links.new(mr_met.outputs["Result"], bsdf.inputs["Metallic"])
+
+    mr_rgh = nt.nodes.new("ShaderNodeMapRange")
+    mr_rgh.inputs["From Min"].default_value = 0.18
+    mr_rgh.inputs["From Max"].default_value = 0.68
+    mr_rgh.inputs["To Min"].default_value = 0.68
+    mr_rgh.inputs["To Max"].default_value = 0.28
+    mr_rgh.clamp = True
+    nt.links.new(mul_p.outputs["Value"], mr_rgh.inputs["Value"])
+    nt.links.new(mr_rgh.outputs["Result"], bsdf.inputs["Roughness"])
+
+    # Relief bump combining carved Zhou decorative bands + hammered pits
+    mx_h = nt.nodes.new("ShaderNodeMath")
+    mx_h.operation = 'ADD'
+    nt.links.new(wv.outputs["Fac"], mx_h.inputs[0])
+    nt.links.new(n_fine.outputs["Fac"], mx_h.inputs[1])
+    bmp = nt.nodes.new("ShaderNodeBump")
+    bmp.inputs["Strength"].default_value = 0.45
+    bmp.inputs["Distance"].default_value = 0.012
+    nt.links.new(mx_h.outputs["Value"], bmp.inputs["Height"])
+    nt.links.new(bmp.outputs["Normal"], bsdf.inputs["Normal"])
     return m
 
 
@@ -529,7 +767,10 @@ def setup_cinema_render(scene, samples=128, mist_start=12.0, mist_depth=55.0,
     ng.links.new(gl.outputs["Image"], out_n.inputs["Image"])
 
 
-def setup_overcast_hdri_world(scene, strength=1.42, rot_deg=130.0, sun_elev=34.0, sun_azim=132.0, sun_energy=1.65):
+def setup_overcast_hdri_world(scene, strength=1.25, rot_deg=130.0, sun_elev=34.0, sun_azim=132.0,
+                              sun_energy=1.65, preset="overcast_clouds", sky_sat=0.68, sky_contrast=0.18,
+                              sun_color=(0.96, 0.96, 0.94)):
+    """v2.0 Real 4K Cloudy/Golden/Dusk/Night HDRI Sky Dome (preserves real volumetric cloud structure!)."""
     world = scene.world or bpy.data.worlds.new("M02_World")
     scene.world = world
     world.use_nodes = True
@@ -538,33 +779,33 @@ def setup_overcast_hdri_world(scene, strength=1.42, rot_deg=130.0, sun_elev=34.0
     out = nt.nodes.new("ShaderNodeOutputWorld")
     bg = nt.nodes.new("ShaderNodeBackground")
     bg.inputs["Strength"].default_value = strength
-    if os.path.isfile(HDRI_PATH):
+    hdri_fp = resolve_hdri(preset)
+    if os.path.isfile(hdri_fp):
         tc = nt.nodes.new("ShaderNodeTexCoord")
         mp = nt.nodes.new("ShaderNodeMapping")
         mp.inputs["Rotation"].default_value = (0.0, 0.0, math.radians(rot_deg))
         nt.links.new(tc.outputs["Generated"], mp.inputs["Vector"])
         env = nt.nodes.new("ShaderNodeTexEnvironment")
-        env.image = load_img(HDRI_PATH, 'Linear Rec.709')
+        env.image = load_img(hdri_fp, 'Linear Rec.709')
         nt.links.new(mp.outputs["Vector"], env.inputs["Vector"])
+        bc = nt.nodes.new("ShaderNodeBrightContrast")
+        bc.inputs["Bright"].default_value = -0.02
+        bc.inputs["Contrast"].default_value = sky_contrast
+        nt.links.new(env.outputs["Color"], bc.inputs["Color"])
         hsv = nt.nodes.new("ShaderNodeHueSaturation")
-        hsv.inputs["Saturation"].default_value = 0.14
-        hsv.inputs["Value"].default_value = 0.94
-        nt.links.new(env.outputs["Color"], hsv.inputs["Color"])
-        tint = nt.nodes.new("ShaderNodeMix")
-        tint.data_type = 'RGBA'
-        tint.inputs["Factor"].default_value = 0.32
-        tint.inputs[7].default_value = (0.74, 0.78, 0.79, 1.0)
-        nt.links.new(hsv.outputs["Color"], tint.inputs[6])
-        nt.links.new(tint.outputs[2], bg.inputs["Color"])
+        hsv.inputs["Saturation"].default_value = sky_sat
+        hsv.inputs["Value"].default_value = 0.92
+        nt.links.new(bc.outputs["Color"], hsv.inputs["Color"])
+        nt.links.new(hsv.outputs["Color"], bg.inputs["Color"])
     else:
-        bg.inputs["Color"].default_value = (0.72, 0.76, 0.77, 1.0)
+        bg.inputs["Color"].default_value = (0.62, 0.66, 0.68, 1.0)
     nt.links.new(bg.outputs["Background"], out.inputs["Surface"])
 
-    # Soft overcast directional sun key
+    # Directional cinema key sun
     sd = bpy.data.lights.new("M02_SoftSun", type='SUN')
     sd.energy = sun_energy
-    sd.color = (0.94, 0.96, 1.0)
-    sd.angle = math.radians(18.0)
+    sd.color = sun_color
+    sd.angle = math.radians(14.0 if preset in ("golden_sun", "dusk_twilight") else 24.0)
     so = bpy.data.objects.new("M02_SoftSun", sd)
     so.rotation_euler = (math.radians(90.0 - sun_elev), 0.0, math.radians(sun_azim))
     bpy.context.scene.collection.objects.link(so)
@@ -1438,3 +1679,306 @@ def build_zhou_bell_rack_span(name, p_start, p_end, z_base, tiers, mat_wood, mat
             sc = b_scale_min + (b_scale_max - b_scale_min) * frac
             build_yongzhong_bell(f"{name}_Bell_{t_idx}_{i}", (bx, by, z_base + tz - 0.10),
                                  sc, ang_deg, mat_bronze, mat_wood, col, hang_h=0.16 * sc)
+
+
+def make_hero_rammed_earth_mat(name="M02_HeroRammedEarth",
+                               base_folder="mud_cracked_dry_03",
+                               strata_folder="red_mud_stones",
+                               scale=0.34, sat=0.72, val=0.68,
+                               ground_z=0.0, disp_scale=0.05):
+    """v2.0 True Photogrammetry Multi-Layer Eroded Zhou Rammed-Earth Shader:
+    Blends 2 real 2K mud/loess/rock PBR packs with organic horizontal compaction strata,
+    vertical rainwater runnels, ground-contact mud/moss splash, deep Cycles AO & True Displacement!
+    """
+    m = bpy.data.materials.new(name)
+    m.use_nodes = True
+    nt = m.node_tree
+    nt.nodes.clear()
+    out = nt.nodes.new("ShaderNodeOutputMaterial")
+    bsdf = nt.nodes.new("ShaderNodeBsdfPrincipled")
+    bsdf.inputs["Specular IOR Level"].default_value = 0.22
+    nt.links.new(bsdf.outputs["BSDF"], out.inputs["Surface"])
+
+    geo = nt.nodes.new("ShaderNodeNewGeometry")
+    mp1 = nt.nodes.new("ShaderNodeMapping")
+    mp1.inputs["Scale"].default_value = (scale, scale, scale)
+    nt.links.new(geo.outputs["Position"], mp1.inputs["Vector"])
+    mp2 = nt.nodes.new("ShaderNodeMapping")
+    mp2.inputs["Scale"].default_value = (scale * 1.45, scale * 1.45, scale * 1.45)
+    nt.links.new(geo.outputs["Position"], mp2.inputs["Vector"])
+
+    m1 = find_pbr_maps(base_folder)
+    if not m1["diff"]:
+        m1 = find_pbr_maps("clay_plaster")
+    m2 = find_pbr_maps(strata_folder)
+    if not m2["diff"]:
+        m2 = find_pbr_maps("sandstone_cracks")
+
+    t_d1 = nt.nodes.new("ShaderNodeTexImage"); t_d1.image = load_img(m1["diff"], 'sRGB'); t_d1.projection = 'BOX'; t_d1.projection_blend = 0.30
+    nt.links.new(mp1.outputs["Vector"], t_d1.inputs["Vector"])
+    t_d2 = nt.nodes.new("ShaderNodeTexImage"); t_d2.image = load_img(m2["diff"], 'sRGB'); t_d2.projection = 'BOX'; t_d2.projection_blend = 0.30
+    nt.links.new(mp2.outputs["Vector"], t_d2.inputs["Vector"])
+
+    # Organic subtle horizontal rammed-earth compaction strata (fine dusty loess, ZERO zebra stripes!)
+    wv = nt.nodes.new("ShaderNodeTexWave")
+    wv.wave_type = 'BANDS'
+    wv.bands_direction = 'Z'
+    wv.wave_profile = 'SIN'
+    wv.inputs["Scale"].default_value = 0.19
+    wv.inputs["Distortion"].default_value = 2.6
+    wv.inputs["Detail"].default_value = 7.0
+    nt.links.new(geo.outputs["Position"], wv.inputs["Vector"])
+
+    mx12 = nt.nodes.new("ShaderNodeMix"); mx12.data_type = 'RGBA'
+    nt.links.new(wv.outputs["Fac"], mx12.inputs["Factor"])
+    nt.links.new(t_d1.outputs["Color"], mx12.inputs[6])
+    nt.links.new(t_d2.outputs["Color"], mx12.inputs[7])
+
+    # Warm earthy ochre-loess color grading (rich moody ochre, never pale chalky beige!)
+    hsv = nt.nodes.new("ShaderNodeHueSaturation")
+    hsv.inputs["Saturation"].default_value = sat
+    hsv.inputs["Value"].default_value = val
+    nt.links.new(mx12.outputs[2], hsv.inputs["Color"])
+    tint_e = nt.nodes.new("ShaderNodeMix"); tint_e.data_type = 'RGBA'; tint_e.blend_type = 'MULTIPLY'
+    tint_e.inputs["Factor"].default_value = 0.55
+    tint_e.inputs[7].default_value = (0.86, 0.72, 0.52, 1.0)
+    nt.links.new(hsv.outputs["Color"], tint_e.inputs[6])
+    col = tint_e.outputs[2]
+
+    # Very subtle compaction-layer tone shift
+    cr_st = nt.nodes.new("ShaderNodeValToRGB")
+    cr_st.color_ramp.elements[0].position = 0.0
+    cr_st.color_ramp.elements[0].color = (0.82, 0.77, 0.68, 1.0)
+    cr_st.color_ramp.elements[1].position = 0.30
+    cr_st.color_ramp.elements[1].color = (1.0, 1.0, 1.0, 1.0)
+    nt.links.new(wv.outputs["Fac"], cr_st.inputs["Fac"])
+    mx_st = nt.nodes.new("ShaderNodeMix"); mx_st.data_type = 'RGBA'; mx_st.blend_type = 'MULTIPLY'
+    mx_st.inputs["Factor"].default_value = 0.24
+    nt.links.new(col, mx_st.inputs[6]); nt.links.new(cr_st.outputs["Color"], mx_st.inputs[7])
+    col = mx_st.outputs[2]
+
+    # Vertical rainwater erosion streaks
+    mp_r = nt.nodes.new("ShaderNodeMapping"); mp_r.inputs["Scale"].default_value = (0.65, 0.65, 0.08)
+    nt.links.new(geo.outputs["Position"], mp_r.inputs["Vector"])
+    n_r = nt.nodes.new("ShaderNodeTexNoise"); n_r.inputs["Scale"].default_value = 2.2; n_r.inputs["Detail"].default_value = 8.0; n_r.inputs["Roughness"].default_value = 0.72
+    nt.links.new(mp_r.outputs["Vector"], n_r.inputs["Vector"])
+    cr_r = nt.nodes.new("ShaderNodeValToRGB")
+    cr_r.color_ramp.elements[0].position = 0.32; cr_r.color_ramp.elements[0].color = (0.45, 0.42, 0.36, 1.0)
+    cr_r.color_ramp.elements[1].position = 0.68; cr_r.color_ramp.elements[1].color = (1.0, 1.0, 1.0, 1.0)
+    nt.links.new(n_r.outputs["Fac"], cr_r.inputs["Fac"])
+    mx_r = nt.nodes.new("ShaderNodeMix"); mx_r.data_type = 'RGBA'; mx_r.blend_type = 'MULTIPLY'
+    mx_r.inputs["Factor"].default_value = 0.72
+    nt.links.new(col, mx_r.inputs[6]); nt.links.new(cr_r.outputs["Color"], mx_r.inputs[7])
+    col = mx_r.outputs[2]
+
+    # Ground-contact dampness & subtle bottom moss
+    sep_p = nt.nodes.new("ShaderNodeSeparateXYZ")
+    nt.links.new(geo.outputs["Position"], sep_p.inputs["Vector"])
+    mr_g = nt.nodes.new("ShaderNodeMapRange")
+    mr_g.inputs["From Min"].default_value = ground_z
+    mr_g.inputs["From Max"].default_value = ground_z + 1.8
+    mr_g.inputs["To Min"].default_value = 0.52
+    mr_g.inputs["To Max"].default_value = 1.0
+    mr_g.clamp = True
+    nt.links.new(sep_p.outputs["Z"], mr_g.inputs["Value"])
+    mx_g = nt.nodes.new("ShaderNodeMix"); mx_g.data_type = 'RGBA'; mx_g.blend_type = 'MULTIPLY'
+    mx_g.inputs["Factor"].default_value = 0.78
+    nt.links.new(col, mx_g.inputs[6]); nt.links.new(mr_g.outputs["Result"], mx_g.inputs[7])
+    col = mx_g.outputs[2]
+
+    # Deep Cycles Geometric Crevice AO
+    ao = nt.nodes.new("ShaderNodeAmbientOcclusion"); ao.samples = 12; ao.inputs["Distance"].default_value = 1.85
+    cr_ao = nt.nodes.new("ShaderNodeValToRGB")
+    cr_ao.color_ramp.elements[0].position = 0.14; cr_ao.color_ramp.elements[0].color = (0.28, 0.25, 0.21, 1.0)
+    cr_ao.color_ramp.elements[1].position = 0.88; cr_ao.color_ramp.elements[1].color = (1.0, 1.0, 1.0, 1.0)
+    nt.links.new(ao.outputs["AO"], cr_ao.inputs["Fac"])
+    mx_ao = nt.nodes.new("ShaderNodeMix"); mx_ao.data_type = 'RGBA'; mx_ao.blend_type = 'MULTIPLY'
+    mx_ao.inputs["Factor"].default_value = 0.82
+    nt.links.new(col, mx_ao.inputs[6]); nt.links.new(cr_ao.outputs["Color"], mx_ao.inputs[7])
+    nt.links.new(mx_ao.outputs[2], bsdf.inputs["Base Color"])
+
+    # Roughness
+    bsdf.inputs["Roughness"].default_value = 0.88
+    if m1["rough"] or m1["arm"]:
+        t_r = nt.nodes.new("ShaderNodeTexImage")
+        t_r.image = load_img(m1["rough"] or m1["arm"], 'Non-Color')
+        t_r.projection = 'BOX'; t_r.projection_blend = 0.30
+        nt.links.new(mp1.outputs["Vector"], t_r.inputs["Vector"])
+        m_add = nt.nodes.new("ShaderNodeMath"); m_add.operation = 'ADD'; m_add.use_clamp = True; m_add.inputs[1].default_value = 0.16
+        if m1["rough"]:
+            nt.links.new(t_r.outputs["Color"], m_add.inputs[0])
+        else:
+            sa = nt.nodes.new("ShaderNodeSeparateColor"); nt.links.new(t_r.outputs["Color"], sa.inputs["Color"])
+            nt.links.new(sa.outputs["Green"], m_add.inputs[0])
+        nt.links.new(m_add.outputs["Value"], bsdf.inputs["Roughness"])
+
+    # World-Space 2K Heightmap Bump + True Displacement (clean BOX projection without UV-tangent artifacts!)
+    if m1["disp"] or m2["disp"] or m1["diff"]:
+        td = nt.nodes.new("ShaderNodeTexImage"); td.image = load_img(m1["disp"] or m2["disp"] or m1["diff"], 'Non-Color'); td.projection = 'BOX'; td.projection_blend = 0.30
+        nt.links.new(mp1.outputs["Vector"], td.inputs["Vector"])
+        bmp = nt.nodes.new("ShaderNodeBump"); bmp.inputs["Strength"].default_value = 0.85; bmp.inputs["Distance"].default_value = 0.045
+        nt.links.new(td.outputs["Color"], bmp.inputs["Height"])
+        nt.links.new(bmp.outputs["Normal"], bsdf.inputs["Normal"])
+        if disp_scale > 0.001 and (m1["disp"] or m2["disp"]):
+            dn = nt.nodes.new("ShaderNodeDisplacement"); dn.inputs["Midlevel"].default_value = 0.5; dn.inputs["Scale"].default_value = disp_scale
+            nt.links.new(td.outputs["Color"], dn.inputs["Height"])
+            nt.links.new(dn.outputs["Displacement"], out.inputs["Displacement"])
+            m.displacement_method = 'BOTH'
+    return m
+
+
+def make_hero_river_mat(name="M02_HeroRiverWater", foam_box=(-9.0, 9.0, -5.5, 2.5)):
+    """Photorealistic deep murky-jade Zhou river water with directional current ripples & organic frothy sluice rapids!"""
+    m = bpy.data.materials.new(name)
+    m.use_nodes = True
+    nt = m.node_tree
+    nt.nodes.clear()
+    out = nt.nodes.new("ShaderNodeOutputMaterial")
+    bsdf = nt.nodes.new("ShaderNodeBsdfPrincipled")
+    bsdf.inputs["IOR"].default_value = 1.333
+    bsdf.inputs["Specular IOR Level"].default_value = 0.65
+    nt.links.new(bsdf.outputs["BSDF"], out.inputs["Surface"])
+
+    geo = nt.nodes.new("ShaderNodeNewGeometry")
+    sep = nt.nodes.new("ShaderNodeSeparateXYZ")
+    nt.links.new(geo.outputs["Position"], sep.inputs["Vector"])
+
+    # Flowing current ripples stretched slightly along Y flow direction
+    mp_f = nt.nodes.new("ShaderNodeMapping"); mp_f.inputs["Scale"].default_value = (1.6, 0.72, 1.0)
+    nt.links.new(geo.outputs["Position"], mp_f.inputs["Vector"])
+    n_rip1 = nt.nodes.new("ShaderNodeTexNoise"); n_rip1.inputs["Scale"].default_value = 1.9; n_rip1.inputs["Detail"].default_value = 9.0; n_rip1.inputs["Roughness"].default_value = 0.58; n_rip1.inputs["Distortion"].default_value = 0.55
+    nt.links.new(mp_f.outputs["Vector"], n_rip1.inputs["Vector"])
+    n_rip2 = nt.nodes.new("ShaderNodeTexNoise"); n_rip2.inputs["Scale"].default_value = 6.5; n_rip2.inputs["Detail"].default_value = 6.0; n_rip2.inputs["Roughness"].default_value = 0.55
+    nt.links.new(mp_f.outputs["Vector"], n_rip2.inputs["Vector"])
+    m_rip = nt.nodes.new("ShaderNodeMath"); m_rip.operation = 'ADD'
+    nt.links.new(n_rip1.outputs["Fac"], m_rip.inputs[0]); nt.links.new(n_rip2.outputs["Fac"], m_rip.inputs[1])
+    bmp = nt.nodes.new("ShaderNodeBump"); bmp.inputs["Strength"].default_value = 0.24; bmp.inputs["Distance"].default_value = 0.025
+    nt.links.new(m_rip.outputs["Value"], bmp.inputs["Height"])
+    nt.links.new(bmp.outputs["Normal"], bsdf.inputs["Normal"])
+
+    # Organic churning whitewater foam mask around the sluice arches (NO flat white paper wedges!)
+    x0, x1, y0, y1 = foam_box
+    xc, yc = (x0 + x1) * 0.5, (y0 + y1) * 0.5
+    rx, ry = max(1.0, (x1 - x0) * 0.5), max(1.0, (y1 - y0) * 0.5)
+
+    # Elliptical distance mask in XY centered on sluice discharge
+    dx = nt.nodes.new("ShaderNodeMath"); dx.operation = 'SUBTRACT'; dx.inputs[1].default_value = xc
+    nt.links.new(sep.outputs["X"], dx.inputs[0])
+    dxn = nt.nodes.new("ShaderNodeMath"); dxn.operation = 'DIVIDE'; dxn.inputs[1].default_value = rx
+    nt.links.new(dx.outputs["Value"], dxn.inputs[0])
+    dx2 = nt.nodes.new("ShaderNodeMath"); dx2.operation = 'MULTIPLY'
+    nt.links.new(dxn.outputs["Value"], dx2.inputs[0]); nt.links.new(dxn.outputs["Value"], dx2.inputs[1])
+
+    dy = nt.nodes.new("ShaderNodeMath"); dy.operation = 'SUBTRACT'; dy.inputs[1].default_value = yc
+    nt.links.new(sep.outputs["Y"], dy.inputs[0])
+    dyn = nt.nodes.new("ShaderNodeMath"); dyn.operation = 'DIVIDE'; dyn.inputs[1].default_value = ry
+    nt.links.new(dy.outputs["Value"], dyn.inputs[0])
+    dy2 = nt.nodes.new("ShaderNodeMath"); dy2.operation = 'MULTIPLY'
+    nt.links.new(dyn.outputs["Value"], dy2.inputs[0]); nt.links.new(dyn.outputs["Value"], dy2.inputs[1])
+
+    dsum = nt.nodes.new("ShaderNodeMath"); dsum.operation = 'ADD'
+    nt.links.new(dx2.outputs["Value"], dsum.inputs[0]); nt.links.new(dy2.outputs["Value"], dsum.inputs[1])
+    mr_f = nt.nodes.new("ShaderNodeMapRange")
+    mr_f.inputs["From Min"].default_value = 0.0; mr_f.inputs["From Max"].default_value = 1.05
+    mr_f.inputs["To Min"].default_value = 1.0; mr_f.inputs["To Max"].default_value = 0.0; mr_f.clamp = True
+    nt.links.new(dsum.outputs["Value"], mr_f.inputs["Value"])
+
+    # Swirling frothy noise modulating foam streaks
+    n_foam = nt.nodes.new("ShaderNodeTexNoise"); n_foam.inputs["Scale"].default_value = 1.65; n_foam.inputs["Detail"].default_value = 10.0; n_foam.inputs["Roughness"].default_value = 0.68; n_foam.inputs["Distortion"].default_value = 2.6
+    nt.links.new(mp_f.outputs["Vector"], n_foam.inputs["Vector"])
+    mf = nt.nodes.new("ShaderNodeMath"); mf.operation = 'MULTIPLY'
+    nt.links.new(mr_f.outputs["Result"], mf.inputs[0]); nt.links.new(n_foam.outputs["Fac"], mf.inputs[1])
+    cr_f = nt.nodes.new("ShaderNodeValToRGB")
+    cr_f.color_ramp.elements[0].position = 0.24; cr_f.color_ramp.elements[0].color = (0.0, 0.0, 0.0, 1.0)
+    cr_f.color_ramp.elements[1].position = 0.58; cr_f.color_ramp.elements[1].color = (0.85, 0.85, 0.85, 1.0)
+    nt.links.new(mf.outputs["Value"], cr_f.inputs["Fac"])
+
+    # Blend murky olive-jade river water with frothy cream-white rapids foam!
+    mx_c = nt.nodes.new("ShaderNodeMix"); mx_c.data_type = 'RGBA'
+    mx_c.inputs[6].default_value = (0.032, 0.056, 0.044, 1.0)  # Deep olive-jade muddy river
+    mx_c.inputs[7].default_value = (0.74, 0.78, 0.76, 1.0)     # Frothy turbulent whitewater foam
+    nt.links.new(cr_f.outputs["Color"], mx_c.inputs["Factor"])
+    nt.links.new(mx_c.outputs[2], bsdf.inputs["Base Color"])
+
+    mr_r = nt.nodes.new("ShaderNodeMapRange")
+    mr_r.inputs["From Min"].default_value = 0.0; mr_r.inputs["From Max"].default_value = 0.85
+    mr_r.inputs["To Min"].default_value = 0.045; mr_r.inputs["To Max"].default_value = 0.58; mr_r.clamp = True
+    nt.links.new(cr_f.outputs["Color"], mr_r.inputs["Value"])
+    nt.links.new(mr_r.outputs["Result"], bsdf.inputs["Roughness"])
+
+    if "Transmission Weight" in bsdf.inputs:
+        mr_t = nt.nodes.new("ShaderNodeMapRange")
+        mr_t.inputs["From Min"].default_value = 0.0; mr_t.inputs["From Max"].default_value = 0.5
+        mr_t.inputs["To Min"].default_value = 0.28; mr_t.inputs["To Max"].default_value = 0.0; mr_t.clamp = True
+        nt.links.new(cr_f.outputs["Color"], mr_t.inputs["Value"])
+        nt.links.new(mr_t.outputs["Result"], bsdf.inputs["Transmission Weight"])
+    return m
+
+
+def build_hero_smoke_plume(name, p_start, p_end, r_start, r_end, col, dark=0.18, density=0.55):
+    """Organic wind-swept curved volumetric foundry smoke plume (NO fuzzy spherical puffballs!)."""
+    v1, v2 = Vector(p_start), Vector(p_end)
+    dv = v2 - v1
+    L = dv.length
+    bm = bmesh.new()
+    segs_l, segs_r = 14, 10
+    rings = []
+    # Build curved rising plume axis
+    up_dir = dv.normalized()
+    ref = Vector((1, 0, 0)) if abs(up_dir.x) < 0.8 else Vector((0, 1, 0))
+    ax1 = up_dir.cross(ref).normalized()
+    ax2 = up_dir.cross(ax1).normalized()
+    for i in range(segs_l + 1):
+        t = i / segs_l
+        # Gentle organic wind curl
+        center = v1.lerp(v2, t) + ax1 * (math.sin(t * 4.2) * 0.45 * t) + ax2 * (math.cos(t * 3.1) * 0.35 * t)
+        rad = r_start + (r_end - r_start) * (t ** 0.78)
+        ring = []
+        for j in range(segs_r):
+            a = 2.0 * math.pi * j / segs_r
+            pt = center + (ax1 * math.cos(a) + ax2 * math.sin(a)) * rad
+            ring.append(bm.verts.new(pt))
+        rings.append(ring)
+    for i in range(segs_l):
+        for j in range(segs_r):
+            nj = (j + 1) % segs_r
+            bm.faces.new((rings[i][j], rings[i][nj], rings[i + 1][nj], rings[i + 1][j]))
+    bm.faces.new(rings[0][::-1])
+    bm.faces.new(rings[-1])
+    bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+    m = bpy.data.meshes.new(name)
+    bm.to_mesh(m)
+    bm.free()
+    o = bpy.data.objects.new(name, m)
+
+    mat = bpy.data.materials.new(f"{name}_Mat")
+    mat.use_nodes = True
+    nt = mat.node_tree; nt.nodes.clear()
+    out = nt.nodes.new("ShaderNodeOutputMaterial")
+    vp = nt.nodes.new("ShaderNodeVolumePrincipled")
+    vp.inputs["Color"].default_value = (dark, dark * 1.01, dark * 1.04, 1.0)
+    vp.inputs["Anisotropy"].default_value = 0.35
+    tc = nt.nodes.new("ShaderNodeTexCoord")
+    mp = nt.nodes.new("ShaderNodeMapping")
+    mp.inputs["Location"].default_value = (-1.0, -1.0, -1.0)
+    mp.inputs["Scale"].default_value = (2.0, 2.0, 2.0)
+    nt.links.new(tc.outputs["Generated"], mp.inputs["Vector"])
+    gr = nt.nodes.new("ShaderNodeTexGradient"); gr.gradient_type = 'QUADRATIC_SPHERE'
+    nt.links.new(mp.outputs["Vector"], gr.inputs["Vector"])
+    ns = nt.nodes.new("ShaderNodeTexNoise"); ns.inputs["Scale"].default_value = 1.65; ns.inputs["Detail"].default_value = 8.0; ns.inputs["Distortion"].default_value = 1.65
+    nt.links.new(tc.outputs["Object"], ns.inputs["Vector"])
+    cr = nt.nodes.new("ShaderNodeValToRGB")
+    cr.color_ramp.elements[0].position = 0.34; cr.color_ramp.elements[0].color = (0.0, 0.0, 0.0, 1.0)
+    cr.color_ramp.elements[1].position = 0.78; cr.color_ramp.elements[1].color = (1.0, 1.0, 1.0, 1.0)
+    nt.links.new(ns.outputs["Fac"], cr.inputs["Fac"])
+    m1 = nt.nodes.new("ShaderNodeMath"); m1.operation = 'MULTIPLY'
+    nt.links.new(gr.outputs["Fac"], m1.inputs[0]); nt.links.new(cr.outputs["Color"], m1.inputs[1])
+    m2 = nt.nodes.new("ShaderNodeMath"); m2.operation = 'MULTIPLY'; m2.inputs[1].default_value = density
+    nt.links.new(m1.outputs["Value"], m2.inputs[0])
+    nt.links.new(m2.outputs["Value"], vp.inputs["Density"])
+    nt.links.new(vp.outputs["Volume"], out.inputs["Volume"])
+    o.data.materials.append(mat)
+    o.visible_shadow = False
+    o.visible_glossy = False
+    col.objects.link(o)
+    return o

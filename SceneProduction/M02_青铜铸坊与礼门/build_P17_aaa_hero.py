@@ -54,16 +54,16 @@ def build_double_eave_tower(name, center_xy, base_z, tower_w, tower_h, yaw_deg,
                    (tw + 1.2, 0.14, 0.16), (0, 0, yaw_deg), mat_wood, col, bevel=0.01)
         cp.add_box(f"{name}_BalY_{side}", (cx + ca * off * side, cy + sa * off * side, top_z + 0.92),
                    (0.14, tw + 1.2, 0.16), (0, 0, yaw_deg), mat_wood, col, bevel=0.01)
-    # Lower timber story + sweeping grey-tile hip roof
-    cp.add_box(f"{name}_Core1", (cx, cy, top_z + 1.55), (tw * 0.78, tw * 0.78, 2.8), (0, 0, yaw_deg), mat_wood, col, bevel=0.03)
-    cp.build_zhou_timber_shed(f"{name}_Tier1", (cx, cy, top_z + 0.28), tw + 0.6, tw + 0.6, 2.75, 2.75, yaw_deg,
-                              mat_wood, mat_tile, mat_stone, col, n_cols_x=4, gable=False, ridge_h=1.45)
-    # Upper narrower watchtower story + crowning hip roof
-    u_z = top_z + 3.95
-    uw = tw * 0.68
-    cp.add_box(f"{name}_Core2", (cx, cy, u_z + 1.15), (uw * 0.85, uw * 0.85, 2.1), (0, 0, yaw_deg), mat_wood, col, bevel=0.02)
-    cp.build_zhou_timber_shed(f"{name}_Tier2", (cx, cy, u_z), uw + 0.3, uw + 0.3, 2.05, 2.05, yaw_deg,
-                              mat_wood, mat_tile, mat_stone, col, n_cols_x=3, gable=False, ridge_h=1.55)
+    # Lower timber story + sweeping pitched grey-tile gable/hip roof (SEATED SOLIDLY!)
+    cp.add_box(f"{name}_Core1", (cx, cy, top_z + 1.45), (tw * 0.78, tw * 0.78, 2.75), (0, 0, yaw_deg), mat_wood, col, bevel=0.03)
+    cp.build_zhou_timber_shed(f"{name}_Tier1", (cx, cy, top_z + 0.24), tw + 0.7, tw + 0.7, 2.65, 2.65, yaw_deg,
+                              mat_wood, mat_tile, mat_stone, col, n_cols_x=4, gable=True, ridge_h=1.25)
+    # Upper narrower watchtower story seated DIRECTLY INTO Tier1 roof (zero floating gap!) + crowning pitched roof
+    u_z = top_z + 2.85
+    uw = tw * 0.66
+    cp.add_box(f"{name}_Core2", (cx, cy, u_z + 1.25), (uw * 0.86, uw * 0.86, 2.50), (0, 0, yaw_deg), mat_wood, col, bevel=0.02)
+    cp.build_zhou_timber_shed(f"{name}_Tier2", (cx, cy, u_z + 0.15), uw + 0.4, uw + 0.4, 2.05, 2.05, yaw_deg,
+                              mat_wood, mat_tile, mat_stone, col, n_cols_x=3, gable=True, ridge_h=1.35)
 
 
 def build_p17_scene():
@@ -71,10 +71,10 @@ def build_p17_scene():
     scene = bpy.context.scene
     rng = random.Random(11701)
 
-    # Golden-blue dusk sky matching concept art (cool slate dusk zenith, warm sunset right horizon)
-    cp.setup_overcast_hdri_world(scene, strength=0.68, rot_deg=245.0, sun_elev=8.5, sun_azim=72.0, sun_energy=1.35)
+    # Rich blue-gold dusk twilight so glowing bronze braziers & stone battlements pop!
+    cp.setup_overcast_hdri_world(scene, strength=0.42, rot_deg=245.0, sun_elev=7.5, sun_azim=72.0, sun_energy=1.65)
     cp.setup_cinema_render(scene, samples=128, mist_start=26.0, mist_depth=125.0,
-                           mist_color=(0.38, 0.39, 0.44), mist_strength=0.40, exposure=0.18)
+                           mist_color=(0.22, 0.25, 0.32), mist_strength=0.42, exposure=0.10)
 
     c_via = cp.make_col("P17_Viaduct_Parapet")
     c_twr = cp.make_col("P17_Watchtowers_BellBastion")
@@ -187,7 +187,9 @@ def build_p17_scene():
         ("tree1", ( 22.0, 48.0, 0.0), 2.6), ("tree2", (-16.0, 48.0, 0.0), 2.9),
     ]):
         cc0.spawn(k, f"P17_Tree_{i}", loc, scale=sc, rot_deg=(0, 0, rng.uniform(0, 360)), col=c_nat)
-    cp.build_layered_mist_mountains("P17_DuskHills", (0.0, 75.0, -1.5), c_nat, rng, n_layers=3, span_x=180.0, base_h=14.0)
+    cp.build_layered_mist_mountains("P17_DuskHills", (-85.0, 95.0), (58.0, 125.0), -1.0,
+                                    lambda x, y: 8.5 + 5.5 * math.sin(x * 0.05) + 4.2 * math.cos(y * 0.06),
+                                    mat_dirt, cc0, c_nat, rng, n_trees=16)
 
     # 24mm Cinematic Elevated Diagonal Rampart Viaduct Camera (matching concept art framing!)
     cam_d = bpy.data.cameras.new("P17_HeroCam")
