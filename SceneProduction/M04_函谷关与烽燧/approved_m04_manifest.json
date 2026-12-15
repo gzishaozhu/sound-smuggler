@@ -5,6 +5,9 @@
   "approved_scripts": [
     "E:\\game\\ZH01_Blender_Rebuild\\OtherScenes\\可用场景\\时代02\\章节02\\M04_函谷关与烽燧_v01\\m04_world_lib.py",
     "E:\\game\\ZH01_Blender_Rebuild\\OtherScenes\\可用场景\\时代02\\章节02\\M04_函谷关与烽燧_v01\\build_m04_master_v03_sheer_canyon.py",
+    "E:\\game\\ZH01_Blender_Rebuild\\OtherScenes\\可用场景\\时代02\\章节02\\M04_函谷关与烽燧_v01\\build_m04_master_v04_film_aaa.py",
+    "E:\\game\\ZH01_Blender_Rebuild\\OtherScenes\\可用场景\\时代02\\章节02\\M04_函谷关与烽燧_v01\\build_m04_muse_showcase_reel.py",
+    "E:\\game\\ZH01_Blender_Rebuild\\OtherScenes\\可用场景\\时代02\\章节02\\M04_函谷关与烽燧_v01\\render_m04_muse_flythrough.py",
     "E:\\game\\ZH01_Blender_Rebuild\\OtherScenes\\可用场景\\时代02\\章节02\\M04_函谷关与烽燧_v01\\generate_m04_hero_textures.py",
     "E:\\game\\ZH01_Blender_Rebuild\\OtherScenes\\可用场景\\时代02\\章节02\\M04_函谷关与烽燧_v01\\m04_film_aaa_lib.py",
     "E:\\game\\ZH01_Blender_Rebuild\\OtherScenes\\可用场景\\时代02\\章节02\\M04_函谷关与烽燧_v01\\Z17_rebuild_v3_2_polish.py",
@@ -49,6 +52,30 @@
     "E:\\game\\ZH01_Blender_Rebuild\\OtherScenes\\设计图\\时代02\\章节02\\M04_函谷关与烽燧_宏大复杂版_设计包_v01\\M04_函谷关与烽燧_v03_62m高差纵横山势剖面图.svg"
   ],
   "approved_renders": [
+    {
+      "src": "E:\\game\\ZH01_Blender_Rebuild\\OtherScenes\\可用场景\\时代02\\章节02\\M04_函谷关与烽燧_v01\\05_Master_World_FilmAAA_v04\\01_v04_Epic_BirdEye_FullPass.jpg",
+      "dst_name": "01_v04_Epic_BirdEye_FullPass.jpg"
+    },
+    {
+      "src": "E:\\game\\ZH01_Blender_Rebuild\\OtherScenes\\可用场景\\时代02\\章节02\\M04_函谷关与烽燧_v01\\05_Master_World_FilmAAA_v04\\02_v04_SouthCamp_To_OuterGate.jpg",
+      "dst_name": "02_v04_SouthCamp_To_OuterGate.jpg"
+    },
+    {
+      "src": "E:\\game\\ZH01_Blender_Rebuild\\OtherScenes\\可用场景\\时代02\\章节02\\M04_函谷关与烽燧_v01\\05_Master_World_FilmAAA_v04\\03_v04_TwinQue_To_MainDrumGate.jpg",
+      "dst_name": "03_v04_TwinQue_To_MainDrumGate.jpg"
+    },
+    {
+      "src": "E:\\game\\ZH01_Blender_Rebuild\\OtherScenes\\可用场景\\时代02\\章节02\\M04_函谷关与烽燧_v01\\05_Master_World_FilmAAA_v04\\04_v04_WestCliff_Plankway_BeaconChain.jpg",
+      "dst_name": "04_v04_WestCliff_Plankway_BeaconChain.jpg"
+    },
+    {
+      "src": "E:\\game\\ZH01_Blender_Rebuild\\OtherScenes\\可用场景\\时代02\\章节02\\M04_函谷关与烽燧_v01\\05_Master_World_FilmAAA_v04\\05_v04_EastRidge_GreatWall_To_SummitBeacon.jpg",
+      "dst_name": "05_v04_EastRidge_GreatWall_To_SummitBeacon.jpg"
+    },
+    {
+      "src": "E:\\game\\ZH01_Blender_Rebuild\\OtherScenes\\可用场景\\时代02\\章节02\\M04_函谷关与烽燧_v01\\05_Master_World_FilmAAA_v04\\06_v04_NorthGate_To_QinPlains.jpg",
+      "dst_name": "06_v04_NorthGate_To_QinPlains.jpg"
+    },
     {
       "src": "E:\\game\\ZH01_Blender_Rebuild\\OtherScenes\\可用场景\\时代02\\章节02\\M04_函谷关与烽燧_v01\\00_Master_Overview_v03_SheerCanyon\\01_v03_SheerCanyon_BirdEye.jpg",
       "dst_name": "01_v03_绝壁深切峡谷全景鸟瞰.jpg"

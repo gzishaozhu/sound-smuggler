@@ -21,9 +21,11 @@
 - `Z17_01_AI电影级概念参考图.jpeg` vs `Z17_02_Blender_Cycles_OptiX_v3.1电影级实渲.jpg` / `Z17_02_Blender_Cycles_OptiX_v3.2电影级实渲.jpg`：核心主声源地标《函谷巨石雄关与主更鼓重台》1:1 电影级精雕对照（v3.2 升级 3D 体积黑体火焰、150×110 平滑层理绝壁与 24 级出挑大石阶）
 - `Z01`–`Z28` 全 28 地标 `FilmAAA` 成对对照（2026-12-13 全量入库）：`Z01_01_AI概念参考图.jpeg` + `Z01_02_Blender_Cycles_FilmAAA实渲.jpg` 至 `Z28_01_AI概念参考图.jpeg` + `Z28_02_Blender_Cycles_FilmAAA实渲.jpg`（共 56 张），配套轻量化复现源码已同步至 `SceneProduction/M04_函谷关与烽燧/`
 - `P01`–`P07` 全 7 大地貌片区全景 `FilmAAA` 成对对照（2026-12-14 全量入库）：`P01_01_AI概念参考图.jpeg` + `P01_02_Blender_Cycles_FilmAAA片区全景.jpg` 至 `P07_01_AI概念参考图.jpeg` + `P07_02_Blender_Cycles_FilmAAA片区全景.jpg`（共 14 张），配套 `generate_m04_hero_textures.py` 与 `P01_rebuild_film.py`–`P07_rebuild_film.py` 已同步至 `SceneProduction/M04_函谷关与烽燧/`
+- `v04` 460m×560m 连续大世界一体化实景核验图（2026-12-15 入库，共 6 张）：`01_v04_Epic_BirdEye_FullPass.jpg`、`02_v04_SouthCamp_To_OuterGate.jpg`、`03_v04_TwinQue_To_MainDrumGate.jpg`、`04_v04_WestCliff_Plankway_BeaconChain.jpg`、`05_v04_EastRidge_GreatWall_To_SummitBeacon.jpg`、`06_v04_NorthGate_To_QinPlains.jpg`，配套总装脚本 `build_m04_master_v04_film_aaa.py` 已同步至 `SceneProduction/M04_函谷关与烽燧/`
 
 ### 3. 游戏录屏与建模演示（`videos/`）
-- 后续将已验收且压缩至 `<50MB`（H.264 MP4）的漫游录屏与 Blender 搭建延时视频归档于此。
+- `01_M04_函谷关与烽燧_v04大世界与AI对照3D精雕巡礼.mp4`（2026-12-15 入库，H.264 MP4，`1280×720`，约 5.77 MB）：`v04` 大世界 6 视角全景与 `P01`–`P07` / 核心地标 AI 概念 vs Blender 3D 实渲左右对比巡礼（`build_m04_muse_showcase_reel.py`）
+- `02_M04_函谷关与烽燧_v04大世界峡谷一镜到底航拍.mp4`（2026-12-15 入库，H.264 MP4，`1280×720`，约 5.84 MB）：南口秦驿大营穿越双阙、瓮城至东脊主烽燧 6 秒一镜到底峡谷航拍漫游（`render_m04_muse_flythrough.py`）
 
 ### 4. 配套抖音教程脚本素材
 - 制作方法拆解：[../制作方法/M04_函谷关与烽燧_从30分到电影级95分实景重构方法论.md](../制作方法/M04_函谷关与烽燧_从30分到电影级95分实景重构方法论.md)
