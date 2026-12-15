@@ -107,9 +107,10 @@ def build_z21_scene():
     scene = bpy.context.scene
     rng = random.Random(2101)
 
-    cp.setup_overcast_hdri_world(scene, strength=1.65, rot_deg=110.0, sun_elev=55.0, sun_azim=120.0, sun_energy=1.20)
+    cp.setup_overcast_hdri_world(scene, strength=1.85, rot_deg=88.0, sun_elev=55.0, sun_azim=-34.0, sun_energy=1.65,
+                                 preset="overcast_clouds", sky_sat=0.30, sky_contrast=0.30)
     cp.setup_cinema_render(scene, samples=128, mist_start=8.0, mist_depth=36.0,
-                           mist_color=(0.36, 0.42, 0.44), mist_strength=0.32, exposure=0.18)
+                           mist_color=(0.38, 0.43, 0.44), mist_strength=0.28, exposure=0.38)
 
     c_str = cp.make_col("Z21_Vault_Structure")
     c_urn = cp.make_col("Z21_AcousticUrns")
@@ -117,13 +118,13 @@ def build_z21_scene():
     c_nat = cp.make_col("Z21_Props_CC0")
     c_cam = cp.make_col("Z21_Camera")
 
-    # World-Space BOX PBR Materials
-    mat_floor  = cp.make_box_pbr_mat("Z21_DampEarthFloor", "brown_mud_rocks_01", scale=0.42, sat=0.58, val=0.48, rough_bias=-0.06, bump_str=0.52, wet_puddle=0.55, moss_tint=0.38)
-    mat_earth  = cp.make_box_pbr_mat("Z21_LoessVaultWall", "sandstone_cracks", scale=0.34, sat=0.72, val=0.62, rough_bias=0.10, bump_str=0.62, moss_tint=0.22)
-    mat_stone  = cp.make_box_pbr_mat("Z21_PillarStone",    "lichen_rock", scale=0.45, sat=0.38, val=0.78, rough_bias=0.06, bump_str=0.62, moss_tint=0.38)
-    mat_wood   = cp.make_box_pbr_mat("Z21_HeavyTimber",    "rough_wood", scale=0.52, sat=0.46, val=0.28, rough_bias=0.06, bump_str=0.48)
-    mat_urn    = cp.make_box_pbr_mat("Z21_GlazedClayUrn",  "clay_plaster", scale=0.65, sat=0.72, val=0.26, hue=0.48, rough_bias=-0.28, bump_str=0.32, wet_puddle=0.48)
-    mat_bronze = cp.make_box_pbr_mat("Z21_PatinaBronze",   "green_metal_rust", scale=0.80, sat=0.72, val=0.44, metallic=0.74, rough_bias=-0.16, bump_str=0.35)
+    # v2.0 True Photogrammetry World-Space BOX PBR Materials
+    mat_floor  = cp.make_box_pbr_mat("Z21_DampEarthFloor", "stony_dirt_path", scale=0.44, sat=0.58, val=0.44, rough_bias=-0.06, bump_str=0.80, wet_puddle=0.48, moss_tint=0.36, ao_strength=0.74)
+    mat_earth  = cp.make_hero_rammed_earth_mat("Z21_LoessVaultWall", "clay_plaster", "sandstone_cracks", scale=0.38, sat=0.68, val=0.58, ground_z=-0.2, disp_scale=0.036)
+    mat_stone  = cp.make_box_pbr_mat("Z21_PillarStone",    "rock_face", scale=0.48, sat=0.34, val=0.68, rough_bias=0.06, bump_str=0.88, moss_tint=0.34, ao_strength=0.74, disp_scale=0.042)
+    mat_wood   = cp.make_box_pbr_mat("Z21_HeavyTimber",    "bark_brown_02", scale=0.52, sat=0.42, val=0.26, rough_bias=0.06, bump_str=0.80, ao_strength=0.74)
+    mat_urn    = cp.make_box_pbr_mat("Z21_GlazedClayUrn",  "clay_plaster", scale=0.72, sat=0.76, val=0.40, hue=0.47, rough_bias=-0.22, bump_str=0.58, wet_puddle=0.38, ao_strength=0.72)
+    mat_bronze = cp.make_sculpted_bronze_mat("Z21_PatinaBronze")
     mat_char, mat_flame, mat_smoke = cp.make_fire_and_charcoal_mats("Z21")
 
     cc0 = cp.CC0Library()
@@ -156,10 +157,10 @@ def build_z21_scene():
         cp.build_cyclopean_wall(f"Shaft_{idx}_S", (sx - sw * 0.5, sy - sd * 0.5), (sx + sw * 0.5, sy - sd * 0.5), ceil_z, 2.2, 0.45, mat_stone, c_str, rng, course_h=0.35, block_w=0.65)
         cp.build_cyclopean_wall(f"Shaft_{idx}_W", (sx - sw * 0.5, sy - sd * 0.5), (sx - sw * 0.5, sy + sd * 0.5), ceil_z, 2.2, 0.45, mat_stone, c_str, rng, course_h=0.35, block_w=0.65)
         cp.build_cyclopean_wall(f"Shaft_{idx}_E", (sx + sw * 0.5, sy - sd * 0.5), (sx + sw * 0.5, sy + sd * 0.5), ceil_z, 2.2, 0.45, mat_stone, c_str, rng, course_h=0.35, block_w=0.65)
-        # Cool overcast skylight AREA portal light streaming down
+        # Cool overcast skylight AREA portal light streaming down brightly through stone shafts!
         ld = bpy.data.lights.new(f"Skylight_{idx}", type='AREA')
-        ld.energy = 380.0 if idx < 2 else 220.0
-        ld.color = (0.82, 0.90, 0.96)
+        ld.energy = 1150.0 if idx < 2 else 760.0
+        ld.color = (0.86, 0.92, 0.98)
         ld.size = sw * 0.9
         lo = bpy.data.objects.new(f"Skylight_{idx}", ld)
         lo.location = (sx, sy, ceil_z + 1.45)

@@ -156,9 +156,11 @@ def build_z24_scene():
     scene = bpy.context.scene
     rng = random.Random(2401)
 
-    setup_moonlit_night_world(scene, moon_elev=34.0, moon_azim=148.0, moon_energy=1.55, bg_strength=0.28)
-    cp.setup_cinema_render(scene, samples=128, mist_start=18.0, mist_depth=85.0,
-                           mist_color=(0.08, 0.14, 0.20), mist_strength=0.45, exposure=0.42)
+    # v2.0 4K Moonlit Night Sky + Dramatic Cool Silver-Blue Moonlight Key illuminating rammed earth & cyclopean stone!
+    cp.setup_overcast_hdri_world(scene, strength=0.68, rot_deg=72.0, sun_elev=30.0, sun_azim=-36.0, sun_energy=0.92,
+                                 preset="moonlit_night", sky_sat=0.62, sky_contrast=0.38, sun_color=(0.54, 0.70, 0.98))
+    cp.setup_cinema_render(scene, samples=128, mist_start=18.0, mist_depth=92.0,
+                           mist_color=(0.07, 0.11, 0.16), mist_strength=0.45, exposure=0.42)
 
     c_ter = cp.make_col("Z24_Forecourt_Terraces")
     c_gat = cp.make_col("Z24_TripleRitualGate")
@@ -172,14 +174,14 @@ def build_z24_scene():
     mat_blk.node_tree.nodes["Principled BSDF"].inputs["Base Color"].default_value = (0.010, 0.012, 0.015, 1.0)
     mat_blk.node_tree.nodes["Principled BSDF"].inputs["Roughness"].default_value = 0.96
 
-    # World-Space BOX PBR Materials
-    mat_stone  = cp.make_box_pbr_mat("Z24_CycloStone",   "mossy_stone_wall", scale=0.42, sat=0.38, val=0.72, rough_bias=0.02, bump_str=0.58, moss_tint=0.22)
-    mat_earth  = cp.make_box_pbr_mat("Z24_RammedEarth",  "sandstone_cracks", scale=0.28, sat=0.76, val=0.68, rough_bias=0.12, bump_str=0.60)
-    mat_wood   = cp.make_box_pbr_mat("Z24_HeavyTimber",  "rough_wood", scale=0.52, sat=0.44, val=0.28, rough_bias=0.06, bump_str=0.48)
-    mat_thatch = cp.make_box_pbr_mat("Z24_GateThatch",   "reed_roof_04", scale=0.48, sat=0.60, val=0.62, rough_bias=0.16, bump_str=0.65)
-    mat_bronze = cp.make_box_pbr_mat("Z24_PatinaBronze", "green_metal_rust", scale=0.76, sat=0.70, val=0.44, metallic=0.76, rough_bias=-0.16, bump_str=0.36)
-    mat_iron   = cp.make_box_pbr_mat("Z24_TorchIron",    "rust_coarse_01", scale=1.00, sat=0.22, val=0.18, metallic=0.82, rough_bias=-0.12, bump_str=0.28)
-    mat_mtn    = cp.make_box_pbr_mat("Z24_NightHills",   "rock_wall_08", scale=0.06, sat=0.38, val=0.16, hue=0.58, rough_bias=0.18, bump_str=0.45)
+    # v2.0 True Photogrammetry World-Space BOX PBR Materials
+    mat_stone  = cp.make_box_pbr_mat("Z24_CycloStone",   "mossy_stone_wall", scale=0.42, sat=0.36, val=0.66, rough_bias=0.02, bump_str=0.86, moss_tint=0.26, ao_strength=0.74, disp_scale=0.038)
+    mat_earth  = cp.make_hero_rammed_earth_mat("Z24_RammedEarth", "clay_plaster", "sandstone_cracks", scale=0.32, sat=0.72, val=0.58, ground_z=0.5, disp_scale=0.040)
+    mat_wood   = cp.make_box_pbr_mat("Z24_HeavyTimber",  "bark_brown_02", scale=0.52, sat=0.40, val=0.26, rough_bias=0.06, bump_str=0.80, ao_strength=0.74)
+    mat_thatch = cp.make_box_pbr_mat("Z24_GateThatch",   "reed_roof_04", scale=0.48, sat=0.60, val=0.46, rough_bias=0.14, bump_str=0.95, ao_strength=0.74, disp_scale=0.055)
+    mat_bronze = cp.make_sculpted_bronze_mat("Z24_PatinaBronze")
+    mat_iron   = cp.make_box_pbr_mat("Z24_TorchIron",    "rust_coarse_01", scale=1.20, sat=0.22, val=0.16, metallic=0.84, rough_bias=-0.12, bump_str=0.45, ao_strength=0.68)
+    mat_mtn    = cp.make_box_pbr_mat("Z24_NightHills",   "mud_forest", scale=0.14, sat=0.38, val=0.16, hue=0.56, rough_bias=0.18, bump_str=0.65, ao_strength=0.48)
     mat_char, mat_flame, mat_smoke = cp.make_fire_and_charcoal_mats("Z24")
 
     # Subtle glowing moon disc peeking behind high overcast clouds on upper-left!

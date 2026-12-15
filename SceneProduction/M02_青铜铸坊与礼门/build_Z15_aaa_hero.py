@@ -92,9 +92,10 @@ def build_z15_scene():
     scene = bpy.context.scene
     rng = random.Random(1503)
 
-    cp.setup_overcast_hdri_world(scene, strength=1.42, rot_deg=118.0, sun_elev=36.0, sun_azim=128.0, sun_energy=1.55)
-    cp.setup_cinema_render(scene, samples=128, mist_start=18.0, mist_depth=85.0,
-                           mist_color=(0.76, 0.81, 0.82), mist_strength=0.52, exposure=0.05)
+    cp.setup_overcast_hdri_world(scene, strength=1.22, rot_deg=68.0, sun_elev=35.0, sun_azim=-34.0, sun_energy=1.45,
+                                 preset="misty_valley", sky_sat=0.34, sky_contrast=0.34)
+    cp.setup_cinema_render(scene, samples=128, mist_start=18.0, mist_depth=90.0,
+                           mist_color=(0.64, 0.69, 0.69), mist_strength=0.56, exposure=0.04)
 
     c_ter = cp.make_col("Z15_Terrain_Cliffs")
     c_str = cp.make_col("Z15_Terraces_Sheds")
@@ -102,17 +103,17 @@ def build_z15_scene():
     c_nat = cp.make_col("Z15_Nature_CC0")
     c_cam = cp.make_col("Z15_Camera")
 
-    # World-space BOX PBR Materials
-    mat_cliff  = cp.make_box_pbr_mat("Z15_LimestoneCliff", "rock_face_03", scale=0.14, sat=0.58, val=0.92, rough_bias=0.06, bump_str=0.65, moss_tint=0.45)
-    mat_stone  = cp.make_box_pbr_mat("Z15_CyclopeanStone", "mossy_stone_wall", scale=0.42, sat=0.62, val=0.88, rough_bias=0.04, bump_str=0.55, moss_tint=0.35)
-    mat_block  = cp.make_box_pbr_mat("Z15_QuarrySlab",     "lichen_rock", scale=0.52, sat=0.42, val=1.08, rough_bias=0.02, bump_str=0.45, moss_tint=0.18)
-    mat_ground = cp.make_box_pbr_mat("Z15_QuarryDirt",     "brown_mud_rocks_01", scale=0.38, sat=0.72, val=0.76, rough_bias=0.08, bump_str=0.52, wet_puddle=0.22)
-    mat_earth  = cp.make_box_pbr_mat("Z15_RammedEarth",    "sandstone_cracks", scale=0.36, sat=0.78, val=0.82, rough_bias=0.10, bump_str=0.55)
-    mat_wood   = cp.make_box_pbr_mat("Z15_WeatheredWood",  "rough_wood", scale=0.58, sat=0.58, val=0.52, rough_bias=0.08, bump_str=0.45)
-    mat_thatch = cp.make_box_pbr_mat("Z15_ShaggyThatch",   "reed_roof_04", scale=0.52, sat=0.75, val=0.82, rough_bias=0.14, bump_str=0.65)
-    mat_rope   = cp.make_box_pbr_mat("Z15_HempRope",       "reed_roof_04", scale=1.40, sat=0.70, val=0.88, rough_bias=0.18, bump_str=0.40)
-    mat_bronze = cp.make_box_pbr_mat("Z15_PatinaBronze",   "green_metal_rust", scale=0.75, sat=0.74, val=0.44, metallic=0.74, rough_bias=-0.16, bump_str=0.35)
-    mat_mtn    = cp.make_box_pbr_mat("Z15_ForestMountain", "rock_wall_08", scale=0.07, sat=0.68, val=0.36, hue=0.56, rough_bias=0.18, bump_str=0.55, moss_tint=0.72)
+    # v2.0 True Photogrammetry World-Space BOX PBR Materials (59 PBR library + AO + Displacement!)
+    mat_cliff  = cp.make_box_pbr_mat("Z15_LimestoneCliff", "cliff_side", scale=0.18, sat=0.44, val=0.68, rough_bias=0.06, bump_str=0.88, moss_tint=0.38, ao_strength=0.74, disp_scale=0.065)
+    mat_stone  = cp.make_box_pbr_mat("Z15_CyclopeanStone", "mossy_stone_wall", scale=0.44, sat=0.44, val=0.66, rough_bias=0.04, bump_str=0.84, moss_tint=0.36, ao_strength=0.72, disp_scale=0.035)
+    mat_block  = cp.make_box_pbr_mat("Z15_QuarrySlab",     "rock_face", scale=0.55, sat=0.32, val=0.72, rough_bias=0.04, bump_str=0.82, moss_tint=0.16, ao_strength=0.70, disp_scale=0.025)
+    mat_ground = cp.make_box_pbr_mat("Z15_QuarryDirt",     "stony_dirt_path", scale=0.42, sat=0.64, val=0.52, rough_bias=0.02, bump_str=0.80, wet_puddle=0.20, moss_tint=0.20, ao_strength=0.70)
+    mat_earth  = cp.make_hero_rammed_earth_mat("Z15_RammedEarth", "clay_plaster", "sandstone_cracks", scale=0.38, sat=0.72, val=0.62, ground_z=2.5, disp_scale=0.035)
+    mat_wood   = cp.make_box_pbr_mat("Z15_WeatheredWood",  "bark_brown_02", scale=0.54, sat=0.44, val=0.30, rough_bias=0.08, bump_str=0.78, ao_strength=0.72)
+    mat_thatch = cp.make_box_pbr_mat("Z15_ShaggyThatch",   "reed_roof_04", scale=0.54, sat=0.68, val=0.50, rough_bias=0.14, bump_str=0.95, ao_strength=0.74, disp_scale=0.055)
+    mat_rope   = cp.make_box_pbr_mat("Z15_HempRope",       "reed_roof_04", scale=1.50, sat=0.68, val=0.54, rough_bias=0.16, bump_str=0.72, ao_strength=0.64)
+    mat_bronze = cp.make_sculpted_bronze_mat("Z15_PatinaBronze")
+    mat_mtn    = cp.make_box_pbr_mat("Z15_ForestMountain", "mud_forest", scale=0.14, sat=0.52, val=0.44, rough_bias=0.14, bump_str=0.68, moss_tint=0.70, ao_strength=0.48)
     mat_char, mat_flame, mat_smoke = cp.make_fire_and_charcoal_mats("Z15")
 
     cc0 = cp.CC0Library()

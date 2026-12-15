@@ -30,8 +30,8 @@ HDRI_PRESETS = {
         HDRI_PATH,
     ],
     "misty_valley": [
-        os.path.join(HDRI_ROOT, "misty_pines_4k.exr"),
         os.path.join(HDRI_ROOT, "overcast_soil_puresky_4k.exr"),
+        os.path.join(HDRI_ROOT, "kloofendal_48d_partly_cloudy_puresky_4k.exr"),
         os.path.join(HDRI_OLD,  "kloppenheim_01_puresky_4k.hdr"),
         HDRI_PATH,
     ],
@@ -981,7 +981,8 @@ def build_hero_bronze_brazier(name, loc, scale, mat_bronze, mat_char, mat_flame,
         add_safe_point_light(f"{name}_Light", (bx, by, bz + 1.05 * s), 75.0 * s * s,
                              (1.0, 0.44, 0.12), 0.22 * s, col)
 
-    if smoke:
+    # Note: Volume smoke cone intentionally disabled in v2.0 (volume_bounces=0 causes foreground white firefly speckles)
+    if False and smoke:
         bm_s = bmesh.new()
         bmesh.ops.create_icosphere(bm_s, subdivisions=2, radius=1.0)
         bmesh.ops.scale(bm_s, vec=(0.48 * s, 0.48 * s, 1.35 * s), verts=bm_s.verts)
@@ -1719,22 +1720,19 @@ def make_hero_rammed_earth_mat(name="M02_HeroRammedEarth",
     t_d2 = nt.nodes.new("ShaderNodeTexImage"); t_d2.image = load_img(m2["diff"], 'sRGB'); t_d2.projection = 'BOX'; t_d2.projection_blend = 0.30
     nt.links.new(mp2.outputs["Vector"], t_d2.inputs["Vector"])
 
-    # Organic subtle horizontal rammed-earth compaction strata (fine dusty loess, ZERO zebra stripes!)
-    wv = nt.nodes.new("ShaderNodeTexWave")
-    wv.wave_type = 'BANDS'
-    wv.bands_direction = 'Z'
-    wv.wave_profile = 'SIN'
-    wv.inputs["Scale"].default_value = 0.19
-    wv.inputs["Distortion"].default_value = 2.6
-    wv.inputs["Detail"].default_value = 7.0
-    nt.links.new(geo.outputs["Position"], wv.inputs["Vector"])
+    # Organic mottled 3D Noise blend between the 2 real earth PBR packs (ZERO artificial hamburger stripes!)
+    n_bl = nt.nodes.new("ShaderNodeTexNoise")
+    n_bl.inputs["Scale"].default_value = 0.18
+    n_bl.inputs["Detail"].default_value = 8.0
+    n_bl.inputs["Roughness"].default_value = 0.65
+    nt.links.new(geo.outputs["Position"], n_bl.inputs["Vector"])
 
     mx12 = nt.nodes.new("ShaderNodeMix"); mx12.data_type = 'RGBA'
-    nt.links.new(wv.outputs["Fac"], mx12.inputs["Factor"])
+    nt.links.new(n_bl.outputs["Fac"], mx12.inputs["Factor"])
     nt.links.new(t_d1.outputs["Color"], mx12.inputs[6])
     nt.links.new(t_d2.outputs["Color"], mx12.inputs[7])
 
-    # Warm earthy ochre-loess color grading (rich moody ochre, never pale chalky beige!)
+    # Warm earthy ochre-loess color grading (authentic weathered Zhou ochre-umber)
     hsv = nt.nodes.new("ShaderNodeHueSaturation")
     hsv.inputs["Saturation"].default_value = sat
     hsv.inputs["Value"].default_value = val
@@ -1745,15 +1743,19 @@ def make_hero_rammed_earth_mat(name="M02_HeroRammedEarth",
     nt.links.new(hsv.outputs["Color"], tint_e.inputs[6])
     col = tint_e.outputs[2]
 
-    # Very subtle compaction-layer tone shift
+    # Very subtle irregular horizontal compaction-layer micro-variation (barely-there photographic strata!)
+    wv = nt.nodes.new("ShaderNodeTexWave")
+    wv.wave_type = 'BANDS'; wv.bands_direction = 'Z'; wv.wave_profile = 'SIN'
+    wv.inputs["Scale"].default_value = 0.28; wv.inputs["Distortion"].default_value = 3.8; wv.inputs["Detail"].default_value = 7.0
+    nt.links.new(geo.outputs["Position"], wv.inputs["Vector"])
     cr_st = nt.nodes.new("ShaderNodeValToRGB")
     cr_st.color_ramp.elements[0].position = 0.0
-    cr_st.color_ramp.elements[0].color = (0.82, 0.77, 0.68, 1.0)
-    cr_st.color_ramp.elements[1].position = 0.30
+    cr_st.color_ramp.elements[0].color = (0.84, 0.79, 0.72, 1.0)
+    cr_st.color_ramp.elements[1].position = 0.35
     cr_st.color_ramp.elements[1].color = (1.0, 1.0, 1.0, 1.0)
     nt.links.new(wv.outputs["Fac"], cr_st.inputs["Fac"])
     mx_st = nt.nodes.new("ShaderNodeMix"); mx_st.data_type = 'RGBA'; mx_st.blend_type = 'MULTIPLY'
-    mx_st.inputs["Factor"].default_value = 0.24
+    mx_st.inputs["Factor"].default_value = 0.16
     nt.links.new(col, mx_st.inputs[6]); nt.links.new(cr_st.outputs["Color"], mx_st.inputs[7])
     col = mx_st.outputs[2]
 
@@ -1836,23 +1838,25 @@ def make_hero_river_mat(name="M02_HeroRiverWater", foam_box=(-9.0, 9.0, -5.5, 2.
     out = nt.nodes.new("ShaderNodeOutputMaterial")
     bsdf = nt.nodes.new("ShaderNodeBsdfPrincipled")
     bsdf.inputs["IOR"].default_value = 1.333
-    bsdf.inputs["Specular IOR Level"].default_value = 0.65
+    bsdf.inputs["Specular IOR Level"].default_value = 0.85
+    bsdf.inputs["Coat Weight"].default_value = 0.65
+    bsdf.inputs["Coat Roughness"].default_value = 0.025
     nt.links.new(bsdf.outputs["BSDF"], out.inputs["Surface"])
 
     geo = nt.nodes.new("ShaderNodeNewGeometry")
     sep = nt.nodes.new("ShaderNodeSeparateXYZ")
     nt.links.new(geo.outputs["Position"], sep.inputs["Vector"])
 
-    # Flowing current ripples stretched slightly along Y flow direction
-    mp_f = nt.nodes.new("ShaderNodeMapping"); mp_f.inputs["Scale"].default_value = (1.6, 0.72, 1.0)
+    # Choppy horizontal wind-ripples & flowing current catching bright overcast sky reflections!
+    mp_f = nt.nodes.new("ShaderNodeMapping"); mp_f.inputs["Scale"].default_value = (0.85, 2.25, 1.0)
     nt.links.new(geo.outputs["Position"], mp_f.inputs["Vector"])
-    n_rip1 = nt.nodes.new("ShaderNodeTexNoise"); n_rip1.inputs["Scale"].default_value = 1.9; n_rip1.inputs["Detail"].default_value = 9.0; n_rip1.inputs["Roughness"].default_value = 0.58; n_rip1.inputs["Distortion"].default_value = 0.55
+    n_rip1 = nt.nodes.new("ShaderNodeTexNoise"); n_rip1.inputs["Scale"].default_value = 1.65; n_rip1.inputs["Detail"].default_value = 10.0; n_rip1.inputs["Roughness"].default_value = 0.62; n_rip1.inputs["Distortion"].default_value = 0.65
     nt.links.new(mp_f.outputs["Vector"], n_rip1.inputs["Vector"])
-    n_rip2 = nt.nodes.new("ShaderNodeTexNoise"); n_rip2.inputs["Scale"].default_value = 6.5; n_rip2.inputs["Detail"].default_value = 6.0; n_rip2.inputs["Roughness"].default_value = 0.55
+    n_rip2 = nt.nodes.new("ShaderNodeTexNoise"); n_rip2.inputs["Scale"].default_value = 5.8; n_rip2.inputs["Detail"].default_value = 7.0; n_rip2.inputs["Roughness"].default_value = 0.58
     nt.links.new(mp_f.outputs["Vector"], n_rip2.inputs["Vector"])
     m_rip = nt.nodes.new("ShaderNodeMath"); m_rip.operation = 'ADD'
     nt.links.new(n_rip1.outputs["Fac"], m_rip.inputs[0]); nt.links.new(n_rip2.outputs["Fac"], m_rip.inputs[1])
-    bmp = nt.nodes.new("ShaderNodeBump"); bmp.inputs["Strength"].default_value = 0.24; bmp.inputs["Distance"].default_value = 0.025
+    bmp = nt.nodes.new("ShaderNodeBump"); bmp.inputs["Strength"].default_value = 0.36; bmp.inputs["Distance"].default_value = 0.045
     nt.links.new(m_rip.outputs["Value"], bmp.inputs["Height"])
     nt.links.new(bmp.outputs["Normal"], bsdf.inputs["Normal"])
 
@@ -1965,11 +1969,11 @@ def build_hero_smoke_plume(name, p_start, p_end, r_start, r_end, col, dark=0.18,
     nt.links.new(tc.outputs["Generated"], mp.inputs["Vector"])
     gr = nt.nodes.new("ShaderNodeTexGradient"); gr.gradient_type = 'QUADRATIC_SPHERE'
     nt.links.new(mp.outputs["Vector"], gr.inputs["Vector"])
-    ns = nt.nodes.new("ShaderNodeTexNoise"); ns.inputs["Scale"].default_value = 1.65; ns.inputs["Detail"].default_value = 8.0; ns.inputs["Distortion"].default_value = 1.65
+    ns = nt.nodes.new("ShaderNodeTexNoise"); ns.inputs["Scale"].default_value = 1.35; ns.inputs["Detail"].default_value = 8.0; ns.inputs["Distortion"].default_value = 1.45
     nt.links.new(tc.outputs["Object"], ns.inputs["Vector"])
     cr = nt.nodes.new("ShaderNodeValToRGB")
-    cr.color_ramp.elements[0].position = 0.34; cr.color_ramp.elements[0].color = (0.0, 0.0, 0.0, 1.0)
-    cr.color_ramp.elements[1].position = 0.78; cr.color_ramp.elements[1].color = (1.0, 1.0, 1.0, 1.0)
+    cr.color_ramp.elements[0].position = 0.22; cr.color_ramp.elements[0].color = (0.0, 0.0, 0.0, 1.0)
+    cr.color_ramp.elements[1].position = 0.62; cr.color_ramp.elements[1].color = (1.0, 1.0, 1.0, 1.0)
     nt.links.new(ns.outputs["Fac"], cr.inputs["Fac"])
     m1 = nt.nodes.new("ShaderNodeMath"); m1.operation = 'MULTIPLY'
     nt.links.new(gr.outputs["Fac"], m1.inputs[0]); nt.links.new(cr.outputs["Color"], m1.inputs[1])

@@ -107,9 +107,10 @@ def build_z19_scene():
     scene = bpy.context.scene
     rng = random.Random(1901)
 
-    cp.setup_overcast_hdri_world(scene, strength=1.42, rot_deg=140.0, sun_elev=32.0, sun_azim=144.0, sun_energy=1.45)
-    cp.setup_cinema_render(scene, samples=128, mist_start=20.0, mist_depth=95.0,
-                           mist_color=(0.76, 0.80, 0.81), mist_strength=0.52, exposure=0.04)
+    cp.setup_overcast_hdri_world(scene, strength=1.22, rot_deg=68.0, sun_elev=32.0, sun_azim=-34.0, sun_energy=1.40,
+                                 preset="misty_valley", sky_sat=0.34, sky_contrast=0.34)
+    cp.setup_cinema_render(scene, samples=128, mist_start=20.0, mist_depth=105.0,
+                           mist_color=(0.64, 0.69, 0.68), mist_strength=0.56, exposure=0.04)
 
     c_ter = cp.make_col("Z19_Pond_Bridges")
     c_pav = cp.make_col("Z19_HeroWaterPavilion")
@@ -118,17 +119,17 @@ def build_z19_scene():
     c_nat = cp.make_col("Z19_Nature_CC0")
     c_cam = cp.make_col("Z19_Camera")
 
-    # World-Space BOX PBR Materials
-    mat_flag   = cp.make_box_pbr_mat("Z19_WetFlagstone", "monastery_stone_floor", scale=0.48, sat=0.50, val=0.72, rough_bias=-0.12, bump_str=0.48, wet_puddle=0.55, moss_tint=0.28)
-    mat_stone  = cp.make_box_pbr_mat("Z19_CycloStone",   "mossy_stone_wall", scale=0.44, sat=0.48, val=0.84, rough_bias=0.02, bump_str=0.56, moss_tint=0.35)
-    mat_pond_b = cp.make_box_pbr_mat("Z19_PondBed",      "brown_mud_rocks_01", scale=0.28, sat=0.45, val=0.22, rough_bias=0.10, bump_str=0.45)
-    mat_earth  = cp.make_box_pbr_mat("Z19_RammedEarth",  "sandstone_cracks", scale=0.26, sat=0.72, val=0.56, rough_bias=0.12, bump_str=0.58, moss_tint=0.20)
-    mat_wood   = cp.make_box_pbr_mat("Z19_DarkTimber",   "rough_wood", scale=0.58, sat=0.44, val=0.32, rough_bias=0.06, bump_str=0.48)
-    mat_thatch = cp.make_box_pbr_mat("Z19_RoofThatch",   "reed_roof_04", scale=0.54, sat=0.68, val=0.76, rough_bias=0.14, bump_str=0.65)
-    mat_mat    = cp.make_box_pbr_mat("Z19_RushMat",      "reed_roof_04", scale=1.80, sat=0.78, val=0.86, rough_bias=0.16, bump_str=0.42)
-    mat_tile   = cp.make_box_pbr_mat("Z19_SlateTile",    "clay_roof_tiles_02", scale=0.45, sat=0.22, val=0.46, rough_bias=0.05, bump_str=0.45)
-    mat_bronze = cp.make_box_pbr_mat("Z19_PatinaBronze", "green_metal_rust", scale=0.76, sat=0.72, val=0.46, metallic=0.74, rough_bias=-0.16, bump_str=0.36)
-    mat_mtn    = cp.make_box_pbr_mat("Z19_MistMountain", "rock_wall_08", scale=0.06, sat=0.55, val=0.38, hue=0.55, rough_bias=0.18, bump_str=0.50, moss_tint=0.72)
+    # v2.0 True Photogrammetry World-Space BOX PBR Materials
+    mat_flag   = cp.make_box_pbr_mat("Z19_WetFlagstone", "monastery_stone_floor", scale=0.46, sat=0.44, val=0.54, rough_bias=-0.16, bump_str=0.76, wet_puddle=0.56, moss_tint=0.30, ao_strength=0.72, disp_scale=0.022)
+    mat_stone  = cp.make_box_pbr_mat("Z19_CycloStone",   "mossy_stone_wall", scale=0.44, sat=0.44, val=0.64, rough_bias=0.02, bump_str=0.84, moss_tint=0.40, ao_strength=0.72, disp_scale=0.035)
+    mat_pond_b = cp.make_box_pbr_mat("Z19_PondBed",      "mud_forest", scale=0.32, sat=0.45, val=0.18, rough_bias=0.10, bump_str=0.65)
+    mat_earth  = cp.make_hero_rammed_earth_mat("Z19_RammedEarth", "clay_plaster", "sandstone_cracks", scale=0.32, sat=0.72, val=0.58, ground_z=1.0, disp_scale=0.038)
+    mat_wood   = cp.make_box_pbr_mat("Z19_DarkTimber",   "bark_brown_02", scale=0.54, sat=0.40, val=0.25, rough_bias=0.06, bump_str=0.80, ao_strength=0.74)
+    mat_thatch = cp.make_box_pbr_mat("Z19_RoofThatch",   "reed_roof_04", scale=0.54, sat=0.66, val=0.48, rough_bias=0.14, bump_str=0.95, ao_strength=0.74, disp_scale=0.055)
+    mat_mat    = cp.make_box_pbr_mat("Z19_RushMat",      "reed_roof_04", scale=1.80, sat=0.74, val=0.58, rough_bias=0.16, bump_str=0.72, ao_strength=0.65)
+    mat_tile   = cp.make_box_pbr_mat("Z19_SlateTile",    "clay_roof_tiles_02", scale=0.45, sat=0.22, val=0.42, rough_bias=0.05, bump_str=0.72, ao_strength=0.70)
+    mat_bronze = cp.make_sculpted_bronze_mat("Z19_PatinaBronze")
+    mat_mtn    = cp.make_box_pbr_mat("Z19_MistMountain", "mud_forest", scale=0.14, sat=0.52, val=0.44, rough_bias=0.14, bump_str=0.68, moss_tint=0.72, ao_strength=0.48)
     mat_water  = cp.make_clear_shallow_water_mat("Z19_MirrorPondWater", ripple_center=None, ripple_amp=0.055)
     mat_char, mat_flame, mat_smoke = cp.make_fire_and_charcoal_mats("Z19")
 

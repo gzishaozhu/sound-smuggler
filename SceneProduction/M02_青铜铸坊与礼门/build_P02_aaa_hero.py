@@ -74,9 +74,9 @@ def build_p02_scene():
     scene = bpy.context.scene
     rng = random.Random(10201)
 
-    cp.setup_overcast_hdri_world(scene, strength=1.45, rot_deg=132.0, sun_elev=34.0, sun_azim=138.0, sun_energy=1.35)
+    cp.setup_overcast_hdri_world(scene, strength=1.22, rot_deg=64.0, sun_elev=34.0, sun_azim=-34.0, sun_energy=1.35, preset="overcast_clouds", sky_sat=0.32, sky_contrast=0.34)
     cp.setup_cinema_render(scene, samples=128, mist_start=14.0, mist_depth=68.0,
-                           mist_color=(0.78, 0.82, 0.81), mist_strength=0.52, exposure=0.04)
+                           mist_color=(0.64, 0.68, 0.68), mist_strength=0.52, exposure=0.04)
 
     c_riv = cp.make_col("P02_River_Towpath")
     c_str = cp.make_col("P02_Embank_Shelters")
@@ -85,13 +85,13 @@ def build_p02_scene():
     c_cam = cp.make_col("P02_Camera")
 
     # World-Space BOX PBR Materials
-    mat_mud    = cp.make_box_pbr_mat("P02_TowpathMud",  "brown_mud_rocks_01", scale=0.44, sat=0.72, val=0.42, rough_bias=0.04, bump_str=0.58, wet_puddle=0.28, moss_tint=0.38)
-    mat_stone  = cp.make_box_pbr_mat("P02_BankBoulders","mossy_stone_wall", scale=0.42, sat=0.44, val=0.80, rough_bias=0.02, bump_str=0.60, moss_tint=0.45)
-    mat_earth  = cp.make_box_pbr_mat("P02_RammedEarth", "sandstone_cracks", scale=0.34, sat=0.74, val=0.70, rough_bias=0.12, bump_str=0.58, moss_tint=0.28)
-    mat_wood   = cp.make_box_pbr_mat("P02_WeatheredWd", "rough_wood", scale=0.56, sat=0.46, val=0.38, rough_bias=0.06, bump_str=0.48)
-    mat_thatch = cp.make_box_pbr_mat("P02_ShaggyThatch","reed_roof_04", scale=0.54, sat=0.70, val=0.78, rough_bias=0.16, bump_str=0.65)
+    mat_mud    = cp.make_box_pbr_mat("P02_TowpathMud",  "stony_dirt_path", scale=0.44, sat=0.72, val=0.48, rough_bias=0.04, bump_str=0.80, wet_puddle=0.28, moss_tint=0.38, ao_strength=0.70)
+    mat_stone  = cp.make_box_pbr_mat("P02_BankBoulders","mossy_stone_wall", scale=0.42, sat=0.44, val=0.64, rough_bias=0.02, bump_str=0.84, moss_tint=0.45, ao_strength=0.72, disp_scale=0.035)
+    mat_earth  = cp.make_hero_rammed_earth_mat("P02_RammedEarth", "clay_plaster", "sandstone_cracks", scale=0.34, sat=0.72, val=0.58, ground_z=0.4, disp_scale=0.038)
+    mat_wood   = cp.make_box_pbr_mat("P02_WeatheredWd", "bark_brown_02", scale=0.56, sat=0.46, val=0.26, rough_bias=0.06, bump_str=0.80, ao_strength=0.74)
+    mat_thatch = cp.make_box_pbr_mat("P02_ShaggyThatch","reed_roof_04", scale=0.54, sat=0.70, val=0.48, rough_bias=0.16, bump_str=0.95, ao_strength=0.74, disp_scale=0.055)
     mat_rope   = cp.make_box_pbr_mat("P02_HempRope",    "reed_roof_04", scale=1.50, sat=0.72, val=0.86, rough_bias=0.18, bump_str=0.40)
-    mat_bronze = cp.make_box_pbr_mat("P02_PatinaBronze","green_metal_rust", scale=0.78, sat=0.72, val=0.44, metallic=0.74, rough_bias=-0.16, bump_str=0.35)
+    mat_bronze = cp.make_sculpted_bronze_mat("P02_PatinaBronze")
     mat_jar    = cp.make_box_pbr_mat("P02_Stoneware",   "clay_plaster", scale=0.85, sat=0.65, val=0.28, hue=0.48, rough_bias=-0.20, bump_str=0.28)
     mat_riv_b  = cp.make_box_pbr_mat("P02_RiverBed",    "brown_mud_02", scale=0.26, sat=0.48, val=0.20, rough_bias=0.12, bump_str=0.40)
     mat_water  = cp.make_clear_shallow_water_mat("P02_CanalWater", ripple_center=None, ripple_amp=0.055)

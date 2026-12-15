@@ -65,9 +65,9 @@ def build_p13_scene():
     scene = bpy.context.scene
     rng = random.Random(11301)
 
-    cp.setup_overcast_hdri_world(scene, strength=1.45, rot_deg=130.0, sun_elev=36.0, sun_azim=134.0, sun_energy=1.45)
+    cp.setup_overcast_hdri_world(scene, strength=1.22, rot_deg=64.0, sun_elev=36.0, sun_azim=-34.0, sun_energy=1.45, preset="overcast_clouds", sky_sat=0.32, sky_contrast=0.34)
     cp.setup_cinema_render(scene, samples=128, mist_start=18.0, mist_depth=78.0,
-                           mist_color=(0.78, 0.82, 0.80), mist_strength=0.46, exposure=0.04)
+                           mist_color=(0.64, 0.68, 0.68), mist_strength=0.46, exposure=0.04)
 
     c_pnd = cp.make_col("P13_Pond_Bridge")
     c_pav = cp.make_col("P13_ListeningPavilion")
@@ -75,15 +75,15 @@ def build_p13_scene():
     c_cam = cp.make_col("P13_Camera")
 
     # World-Space BOX PBR Materials
-    mat_stone  = cp.make_box_pbr_mat("P13_PondStone",    "mossy_stone_wall", scale=0.44, sat=0.46, val=0.80, rough_bias=0.02, bump_str=0.58, moss_tint=0.42)
-    mat_cliff  = cp.make_box_pbr_mat("P13_GrottoRock",   "rock_face_03", scale=0.22, sat=0.38, val=0.86, rough_bias=0.05, bump_str=0.62, moss_tint=0.48)
-    mat_earth  = cp.make_box_pbr_mat("P13_RammedEarth",  "sandstone_cracks", scale=0.34, sat=0.74, val=0.68, rough_bias=0.12, bump_str=0.58)
-    mat_dirt   = cp.make_box_pbr_mat("P13_PondBank",     "brown_mud_rocks_01", scale=0.42, sat=0.58, val=0.46, rough_bias=0.06, bump_str=0.50, moss_tint=0.45)
-    mat_wood   = cp.make_box_pbr_mat("P13_WeatheredWd",  "rough_wood", scale=0.56, sat=0.44, val=0.36, rough_bias=0.06, bump_str=0.48)
+    mat_stone  = cp.make_box_pbr_mat("P13_PondStone",    "mossy_stone_wall", scale=0.44, sat=0.46, val=0.64, rough_bias=0.02, bump_str=0.84, moss_tint=0.42, ao_strength=0.72, disp_scale=0.035)
+    mat_cliff  = cp.make_box_pbr_mat("P13_GrottoRock",   "cliff_side", scale=0.22, sat=0.38, val=0.62, rough_bias=0.05, bump_str=0.88, moss_tint=0.48, ao_strength=0.72, disp_scale=0.055)
+    mat_earth  = cp.make_hero_rammed_earth_mat("P13_RammedEarth", "clay_plaster", "sandstone_cracks", scale=0.34, sat=0.72, val=0.58, ground_z=0.4, disp_scale=0.038)
+    mat_dirt   = cp.make_box_pbr_mat("P13_PondBank",     "stony_dirt_path", scale=0.42, sat=0.58, val=0.48, rough_bias=0.06, bump_str=0.80, moss_tint=0.45, ao_strength=0.70)
+    mat_wood   = cp.make_box_pbr_mat("P13_WeatheredWd",  "bark_brown_02", scale=0.56, sat=0.44, val=0.26, rough_bias=0.06, bump_str=0.80, ao_strength=0.74)
     mat_tile   = cp.make_box_pbr_mat("P13_PavTile",      "clay_roof_tiles_02", scale=0.44, sat=0.18, val=0.44, rough_bias=0.04, bump_str=0.46)
-    mat_bronze = cp.make_box_pbr_mat("P13_PatinaBronze", "green_metal_rust", scale=0.78, sat=0.72, val=0.46, metallic=0.76, rough_bias=-0.16, bump_str=0.36)
+    mat_bronze = cp.make_sculpted_bronze_mat("P13_PatinaBronze")
     mat_qing   = cp.make_box_pbr_mat("P13_LimestoneQ",   "lichen_rock", scale=0.68, sat=0.28, val=0.92, rough_bias=0.0, bump_str=0.35)
-    mat_mtn    = cp.make_box_pbr_mat("P13_MistHills",    "rock_wall_08", scale=0.06, sat=0.55, val=0.38, hue=0.55, rough_bias=0.18, bump_str=0.50, moss_tint=0.76)
+    mat_mtn    = cp.make_box_pbr_mat("P13_MistHills",    "mud_forest", scale=0.14, sat=0.55, val=0.44, hue=0.55, rough_bias=0.18, bump_str=0.50, moss_tint=0.76, ao_strength=0.48)
     mat_water  = cp.make_clear_shallow_water_mat("P13_PondWater", ripple_center=None, ripple_amp=0.055)
     mat_char, mat_flame, mat_smoke = cp.make_fire_and_charcoal_mats("P13")
 

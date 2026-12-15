@@ -95,9 +95,10 @@ def build_z18_scene():
     scene = bpy.context.scene
     rng = random.Random(1801)
 
-    cp.setup_overcast_hdri_world(scene, strength=1.40, rot_deg=134.0, sun_elev=34.0, sun_azim=136.0, sun_energy=1.45)
-    cp.setup_cinema_render(scene, samples=128, mist_start=18.0, mist_depth=70.0,
-                           mist_color=(0.76, 0.80, 0.81), mist_strength=0.46, exposure=0.04)
+    cp.setup_overcast_hdri_world(scene, strength=1.22, rot_deg=64.0, sun_elev=34.0, sun_azim=-34.0, sun_energy=1.40,
+                                 preset="misty_valley", sky_sat=0.34, sky_contrast=0.34)
+    cp.setup_cinema_render(scene, samples=128, mist_start=18.0, mist_depth=82.0,
+                           mist_color=(0.64, 0.69, 0.68), mist_strength=0.52, exposure=0.04)
 
     c_ter = cp.make_col("Z18_Terraces_Walls")
     c_str = cp.make_col("Z18_TimberFrames_Stelae")
@@ -105,16 +106,16 @@ def build_z18_scene():
     c_nat = cp.make_col("Z18_Trees_Mountains_CC0")
     c_cam = cp.make_col("Z18_Camera")
 
-    # World-Space BOX PBR Materials
-    mat_flag   = cp.make_box_pbr_mat("Z18_WetFlagstone", "monastery_stone_floor", scale=0.50, sat=0.52, val=0.72, rough_bias=-0.10, bump_str=0.48, wet_puddle=0.58, moss_tint=0.32)
-    mat_stone  = cp.make_box_pbr_mat("Z18_CycloStone",   "mossy_stone_wall", scale=0.45, sat=0.52, val=0.82, rough_bias=0.02, bump_str=0.56, moss_tint=0.40)
-    mat_stele  = cp.make_box_pbr_mat("Z18_EchoStele",    "lichen_rock", scale=0.55, sat=0.30, val=0.96, rough_bias=0.04, bump_str=0.52, moss_tint=0.22)
-    mat_earth  = cp.make_box_pbr_mat("Z18_RammedEarth",  "sandstone_cracks", scale=0.36, sat=0.72, val=0.56, rough_bias=0.12, bump_str=0.58, moss_tint=0.24)
-    mat_thatch = cp.make_box_pbr_mat("Z18_ThatchCap",    "reed_roof_04", scale=0.62, sat=0.72, val=0.78, rough_bias=0.16, bump_str=0.65)
-    mat_wood   = cp.make_box_pbr_mat("Z18_DarkTimber",   "rough_wood", scale=0.58, sat=0.42, val=0.30, rough_bias=0.06, bump_str=0.48)
-    mat_rope   = cp.make_box_pbr_mat("Z18_HempRope",     "reed_roof_04", scale=1.50, sat=0.68, val=0.84, rough_bias=0.16, bump_str=0.40)
-    mat_bronze = cp.make_box_pbr_mat("Z18_PatinaBronze", "green_metal_rust", scale=0.76, sat=0.74, val=0.44, metallic=0.74, rough_bias=-0.16, bump_str=0.35)
-    mat_mtn    = cp.make_box_pbr_mat("Z18_MistMountain", "rock_wall_08", scale=0.07, sat=0.60, val=0.36, hue=0.55, rough_bias=0.18, bump_str=0.52, moss_tint=0.74)
+    # v2.0 True Photogrammetry World-Space BOX PBR Materials
+    mat_flag   = cp.make_box_pbr_mat("Z18_WetFlagstone", "monastery_stone_floor", scale=0.48, sat=0.44, val=0.54, rough_bias=-0.16, bump_str=0.76, wet_puddle=0.56, moss_tint=0.32, ao_strength=0.72, disp_scale=0.022)
+    mat_stone  = cp.make_box_pbr_mat("Z18_CycloStone",   "mossy_stone_wall", scale=0.45, sat=0.44, val=0.64, rough_bias=0.02, bump_str=0.84, moss_tint=0.42, ao_strength=0.72, disp_scale=0.035)
+    mat_stele  = cp.make_box_pbr_mat("Z18_EchoStele",    "rock_face", scale=0.55, sat=0.28, val=0.68, rough_bias=0.06, bump_str=0.84, moss_tint=0.26, ao_strength=0.74, disp_scale=0.032)
+    mat_earth  = cp.make_hero_rammed_earth_mat("Z18_RammedEarth", "clay_plaster", "sandstone_cracks", scale=0.38, sat=0.72, val=0.56, ground_z=0.5, disp_scale=0.038)
+    mat_thatch = cp.make_box_pbr_mat("Z18_ThatchCap",    "reed_roof_04", scale=0.60, sat=0.68, val=0.48, rough_bias=0.14, bump_str=0.95, ao_strength=0.74, disp_scale=0.05)
+    mat_wood   = cp.make_box_pbr_mat("Z18_DarkTimber",   "bark_brown_02", scale=0.54, sat=0.40, val=0.25, rough_bias=0.06, bump_str=0.80, ao_strength=0.74)
+    mat_rope   = cp.make_box_pbr_mat("Z18_HempRope",     "reed_roof_04", scale=1.55, sat=0.66, val=0.52, rough_bias=0.16, bump_str=0.74, ao_strength=0.65)
+    mat_bronze = cp.make_sculpted_bronze_mat("Z18_PatinaBronze")
+    mat_mtn    = cp.make_box_pbr_mat("Z18_MistMountain", "mud_forest", scale=0.14, sat=0.52, val=0.44, rough_bias=0.14, bump_str=0.68, moss_tint=0.72, ao_strength=0.48)
     mat_char, mat_flame, mat_smoke = cp.make_fire_and_charcoal_mats("Z18")
 
     cc0 = cp.CC0Library()

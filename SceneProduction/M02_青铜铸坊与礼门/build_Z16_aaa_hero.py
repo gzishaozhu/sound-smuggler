@@ -29,9 +29,10 @@ def build_z16_scene():
     scene = bpy.context.scene
     rng = random.Random(1602)
 
-    cp.setup_overcast_hdri_world(scene, strength=1.45, rot_deg=132.0, sun_elev=35.0, sun_azim=138.0, sun_energy=1.55)
-    cp.setup_cinema_render(scene, samples=128, mist_start=15.0, mist_depth=72.0,
-                           mist_color=(0.76, 0.80, 0.81), mist_strength=0.48, exposure=0.04)
+    cp.setup_overcast_hdri_world(scene, strength=1.22, rot_deg=62.0, sun_elev=35.0, sun_azim=-34.0, sun_energy=1.45,
+                                 preset="misty_valley", sky_sat=0.34, sky_contrast=0.34)
+    cp.setup_cinema_render(scene, samples=128, mist_start=16.0, mist_depth=82.0,
+                           mist_color=(0.64, 0.69, 0.69), mist_strength=0.54, exposure=0.04)
 
     c_ter = cp.make_col("Z16_Yard_Cliffs")
     c_str = cp.make_col("Z16_Terrace_Sheds")
@@ -40,19 +41,19 @@ def build_z16_scene():
     c_nat = cp.make_col("Z16_Nature_CC0")
     c_cam = cp.make_col("Z16_Camera")
 
-    # Seamless World-Space BOX PBR Materials
-    mat_flag   = cp.make_box_pbr_mat("Z16_WetFlagstone",  "monastery_stone_floor", scale=0.48, sat=0.58, val=0.80, rough_bias=-0.10, bump_str=0.48, wet_puddle=0.72, moss_tint=0.22)
-    mat_stone  = cp.make_box_pbr_mat("Z16_CycloStone",    "mossy_stone_wall", scale=0.44, sat=0.55, val=0.92, rough_bias=0.02, bump_str=0.55, moss_tint=0.32)
-    mat_trough = cp.make_box_pbr_mat("Z16_PaleLimestone", "lichen_rock", scale=0.55, sat=0.35, val=1.06, rough_bias=0.02, bump_str=0.42, moss_tint=0.16)
-    mat_qing   = cp.make_box_pbr_mat("Z16_AcousticQing",  "lichen_rock", scale=0.72, sat=0.28, val=1.08, rough_bias=-0.06, bump_str=0.32)
-    mat_cliff  = cp.make_box_pbr_mat("Z16_LimestoneCrag", "rock_face_03", scale=0.18, sat=0.46, val=0.98, rough_bias=0.05, bump_str=0.62, moss_tint=0.42)
-    mat_wood   = cp.make_box_pbr_mat("Z16_WeatheredWood", "rough_wood", scale=0.60, sat=0.55, val=0.50, rough_bias=0.06, bump_str=0.45)
-    mat_thatch = cp.make_box_pbr_mat("Z16_ShaggyThatch",  "reed_roof_04", scale=0.54, sat=0.74, val=0.84, rough_bias=0.14, bump_str=0.62)
-    mat_rope   = cp.make_box_pbr_mat("Z16_HempRope",      "reed_roof_04", scale=1.50, sat=0.72, val=0.90, rough_bias=0.16, bump_str=0.40)
-    mat_sand   = cp.make_box_pbr_mat("Z16_QuartzSand",    "sandstone_cracks", scale=1.80, sat=0.42, val=1.12, rough_bias=0.22, bump_str=0.38)
-    mat_iron   = cp.make_box_pbr_mat("Z16_ForgedIron",    "rust_coarse_01", scale=0.95, sat=0.25, val=0.32, metallic=0.85, rough_bias=-0.15, bump_str=0.28)
-    mat_bronze = cp.make_box_pbr_mat("Z16_PatinaBronze",  "green_metal_rust", scale=0.78, sat=0.72, val=0.44, metallic=0.74, rough_bias=-0.16, bump_str=0.35)
-    mat_mtn    = cp.make_box_pbr_mat("Z16_MistMountain",  "rock_wall_08", scale=0.06, sat=0.62, val=0.36, hue=0.55, rough_bias=0.18, bump_str=0.52, moss_tint=0.74)
+    # v2.0 True Photogrammetry World-Space BOX PBR Materials
+    mat_flag   = cp.make_box_pbr_mat("Z16_WetFlagstone",  "monastery_stone_floor", scale=0.46, sat=0.44, val=0.56, rough_bias=-0.18, bump_str=0.76, wet_puddle=0.56, moss_tint=0.26, ao_strength=0.72, disp_scale=0.022)
+    mat_stone  = cp.make_box_pbr_mat("Z16_CycloStone",    "mossy_stone_wall", scale=0.44, sat=0.44, val=0.66, rough_bias=0.04, bump_str=0.84, moss_tint=0.38, ao_strength=0.72, disp_scale=0.035)
+    mat_trough = cp.make_box_pbr_mat("Z16_PaleLimestone", "rock_face", scale=0.58, sat=0.32, val=0.74, rough_bias=0.02, bump_str=0.78, moss_tint=0.20, ao_strength=0.72, disp_scale=0.025)
+    mat_qing   = cp.make_box_pbr_mat("Z16_AcousticQing",  "lichen_rock", scale=0.76, sat=0.26, val=0.76, rough_bias=-0.04, bump_str=0.58, ao_strength=0.68)
+    mat_cliff  = cp.make_box_pbr_mat("Z16_LimestoneCrag", "cliff_side", scale=0.20, sat=0.44, val=0.66, rough_bias=0.06, bump_str=0.88, moss_tint=0.42, ao_strength=0.72, disp_scale=0.055)
+    mat_wood   = cp.make_box_pbr_mat("Z16_WeatheredWood", "bark_brown_02", scale=0.54, sat=0.42, val=0.30, rough_bias=0.08, bump_str=0.78, ao_strength=0.72)
+    mat_thatch = cp.make_box_pbr_mat("Z16_ShaggyThatch",  "reed_roof_04", scale=0.54, sat=0.68, val=0.50, rough_bias=0.14, bump_str=0.95, ao_strength=0.74, disp_scale=0.055)
+    mat_rope   = cp.make_box_pbr_mat("Z16_HempRope",      "reed_roof_04", scale=1.55, sat=0.68, val=0.54, rough_bias=0.16, bump_str=0.74, ao_strength=0.64)
+    mat_sand   = cp.make_box_pbr_mat("Z16_QuartzSand",    "sandstone_cracks", scale=1.80, sat=0.48, val=0.68, rough_bias=0.22, bump_str=0.58, ao_strength=0.62)
+    mat_iron   = cp.make_box_pbr_mat("Z16_ForgedIron",    "rust_coarse_01", scale=1.20, sat=0.28, val=0.22, metallic=0.86, rough_bias=-0.12, bump_str=0.48, ao_strength=0.68)
+    mat_bronze = cp.make_sculpted_bronze_mat("Z16_PatinaBronze")
+    mat_mtn    = cp.make_box_pbr_mat("Z16_MistMountain",  "mud_forest", scale=0.14, sat=0.52, val=0.44, rough_bias=0.14, bump_str=0.68, moss_tint=0.72, ao_strength=0.48)
     mat_water  = cp.make_clear_shallow_water_mat("Z16_TroughWater", ripple_center=None, ripple_amp=0.10)
     mat_char, mat_flame, mat_smoke = cp.make_fire_and_charcoal_mats("Z16")
 

@@ -30,7 +30,7 @@ def build_p08_scene():
     scene = bpy.context.scene
     rng = random.Random(10801)
 
-    cp.setup_overcast_hdri_world(scene, strength=1.52, rot_deg=114.0, sun_elev=32.0, sun_azim=122.0, sun_energy=2.25)
+    cp.setup_overcast_hdri_world(scene, strength=1.22, rot_deg=64.0, sun_elev=32.0, sun_azim=-34.0, sun_energy=2.25, preset="overcast_clouds", sky_sat=0.32, sky_contrast=0.34)
     cp.setup_cinema_render(scene, samples=128, mist_start=28.0, mist_depth=125.0,
                            mist_color=(0.82, 0.83, 0.80), mist_strength=0.30, exposure=0.02)
 
@@ -41,13 +41,13 @@ def build_p08_scene():
     c_cam = cp.make_col("P08_Camera")
 
     # World-Space BOX PBR Materials
-    mat_dirt   = cp.make_box_pbr_mat("P08_PlazaDirt",    "brown_mud_rocks_01", scale=0.38, sat=0.64, val=0.72, rough_bias=0.04, bump_str=0.52, wet_puddle=0.22)
-    mat_earth  = cp.make_box_pbr_mat("P08_RampartEarth", "sandstone_cracks", scale=0.26, sat=0.76, val=0.72, rough_bias=0.12, bump_str=0.62)
+    mat_dirt   = cp.make_box_pbr_mat("P08_PlazaDirt",    "stony_dirt_path", scale=0.38, sat=0.64, val=0.48, rough_bias=0.04, bump_str=0.80, wet_puddle=0.22, ao_strength=0.70)
+    mat_earth  = cp.make_hero_rammed_earth_mat("P08_RampartEarth", "clay_plaster", "sandstone_cracks", scale=0.34, sat=0.72, val=0.58, ground_z=0.4, disp_scale=0.038)
     mat_stone  = cp.make_box_pbr_mat("P08_ArchVoussoir", "lichen_rock", scale=0.40, sat=0.34, val=0.84, rough_bias=0.04, bump_str=0.60, moss_tint=0.28)
-    mat_wall_s = cp.make_box_pbr_mat("P08_BaseStone",    "mossy_stone_wall", scale=0.44, sat=0.42, val=0.78, rough_bias=0.02, bump_str=0.58, moss_tint=0.26)
-    mat_wood   = cp.make_box_pbr_mat("P08_DarkTimber",   "rough_wood", scale=0.54, sat=0.44, val=0.30, rough_bias=0.06, bump_str=0.48)
-    mat_thatch = cp.make_box_pbr_mat("P08_BarracksTh",   "reed_roof_04", scale=0.50, sat=0.68, val=0.78, rough_bias=0.16, bump_str=0.65)
-    mat_bronze = cp.make_box_pbr_mat("P08_ReliefBronze", "green_metal_rust", scale=0.74, sat=0.70, val=0.46, metallic=0.76, rough_bias=-0.16, bump_str=0.38)
+    mat_wall_s = cp.make_box_pbr_mat("P08_BaseStone",    "mossy_stone_wall", scale=0.44, sat=0.42, val=0.64, rough_bias=0.02, bump_str=0.84, moss_tint=0.26, ao_strength=0.72, disp_scale=0.035)
+    mat_wood   = cp.make_box_pbr_mat("P08_DarkTimber",   "bark_brown_02", scale=0.54, sat=0.44, val=0.26, rough_bias=0.06, bump_str=0.80, ao_strength=0.74)
+    mat_thatch = cp.make_box_pbr_mat("P08_BarracksTh",   "reed_roof_04", scale=0.50, sat=0.68, val=0.48, rough_bias=0.16, bump_str=0.95, ao_strength=0.74, disp_scale=0.055)
+    mat_bronze = cp.make_sculpted_bronze_mat("P08_ReliefBronze")
     mat_clay   = cp.make_box_pbr_mat("P08_ClayCrucible", "clay_plaster", scale=0.85, sat=0.66, val=0.42, hue=0.48, rough_bias=0.10, bump_str=0.38)
     mat_armor  = cp.make_box_pbr_mat("P08_TroopArmor",   "rust_coarse_01", scale=1.20, sat=0.48, val=0.28, rough_bias=0.04, bump_str=0.32)
     mat_char, mat_flame, mat_smoke = cp.make_fire_and_charcoal_mats("P08")
@@ -126,14 +126,9 @@ def build_p08_scene():
     cp.build_zhou_timber_shed("FG_LeftLean",  (-8.6, 1.2, 1.2), 4.2, 3.2, 2.4, 2.0, 0.0, mat_wood, mat_wood, mat_stone, c_fnd, n_cols_x=2)
     cp.build_zhou_timber_shed("FG_RightLean", ( 8.8, 0.6, 1.0), 4.2, 3.0, 2.4, 2.0, 0.0, mat_wood, mat_wood, mat_stone, c_fnd, n_cols_x=2)
 
-    # 4. SUNLIT PARADE PLAZA FRAMED THROUGH THE STONE ARCHWAY: Drilling Zhou Troops, Banners & Distant Barracks!
-    # Row of 10 armored Zhou halberd soldiers drilling in formation visible straight through the arch!
-    for i in range(9):
-        tx = -2.4 + i * 0.65
-        ty = 16.5 + (i % 2) * 1.4
-        cp.add_cyl(f"TroopBody_{i}", (tx, ty, 0.0), (tx, ty, 1.55), 0.18, 0.15, mat_armor, c_plz, 7)
-        cp.add_cyl(f"TroopHead_{i}", (tx, ty, 1.55), (tx, ty, 1.82), 0.10, 0.08, mat_bronze, c_plz, 7)
-        cp.add_cyl(f"TroopSpear_{i}",(tx - 0.3, ty, 1.25), (tx + 0.9, ty - 0.4, 1.65), 0.018, 0.015, mat_wood, c_plz, 5)
+    # 4. SUNLIT PARADE PLAZA FRAMED THROUGH THE STONE ARCHWAY: Ceremonial Bronze Dings, Banners & Distant Barracks!
+    for idx, tx in enumerate((-2.2, 2.2)):
+        cp.build_hero_bronze_brazier(f"PlazaDing_{idx}", (tx, 16.5, 0.0), 1.15, mat_bronze, mat_char, mat_flame, mat_smoke, c_plz, rng, lit=False, smoke=False)
     # Distant thatched military barracks enclosing the sunlit parade courtyard + tall banners & trees!
     for idx, (bx, by, bw) in enumerate([(-6.5, 28.0, 8.5), (1.8, 29.5, 9.2), (9.8, 28.5, 8.2)]):
         cp.add_box(f"BarBody_{idx}", (bx, by, 1.6), (bw, 4.8, 3.2), (0, 0, 0), mat_earth, c_plz, bevel=0.03)

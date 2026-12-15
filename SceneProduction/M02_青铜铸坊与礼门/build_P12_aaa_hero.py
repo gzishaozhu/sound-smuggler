@@ -40,7 +40,7 @@ def build_p12_scene():
     scene = bpy.context.scene
     rng = random.Random(11201)
 
-    cp.setup_overcast_hdri_world(scene, strength=1.42, rot_deg=134.0, sun_elev=36.0, sun_azim=138.0, sun_energy=1.35)
+    cp.setup_overcast_hdri_world(scene, strength=1.22, rot_deg=64.0, sun_elev=36.0, sun_azim=-34.0, sun_energy=1.35, preset="overcast_clouds", sky_sat=0.32, sky_contrast=0.34)
     cp.setup_cinema_render(scene, samples=128, mist_start=16.0, mist_depth=65.0,
                            mist_color=(0.76, 0.80, 0.78), mist_strength=0.44, exposure=0.04)
 
@@ -51,13 +51,13 @@ def build_p12_scene():
     c_cam = cp.make_col("P12_Camera")
 
     # World-Space BOX PBR Materials
-    mat_flag   = cp.make_box_pbr_mat("P12_MossPath",     "monastery_stone_floor", scale=0.52, sat=0.52, val=0.72, rough_bias=-0.08, bump_str=0.52, wet_puddle=0.52, moss_tint=0.42)
-    mat_stone  = cp.make_box_pbr_mat("P12_StreamStone",  "mossy_stone_wall", scale=0.46, sat=0.48, val=0.80, rough_bias=0.02, bump_str=0.58, moss_tint=0.48)
+    mat_flag   = cp.make_box_pbr_mat("P12_MossPath",     "monastery_stone_floor", scale=0.52, sat=0.52, val=0.56, rough_bias=-0.08, bump_str=0.76, wet_puddle=0.52, moss_tint=0.42, ao_strength=0.72, disp_scale=0.022)
+    mat_stone  = cp.make_box_pbr_mat("P12_StreamStone",  "mossy_stone_wall", scale=0.46, sat=0.48, val=0.64, rough_bias=0.02, bump_str=0.84, moss_tint=0.48, ao_strength=0.72, disp_scale=0.035)
     mat_qing   = cp.make_box_pbr_mat("P12_LimestoneQing","lichen_rock", scale=0.68, sat=0.30, val=0.96, rough_bias=-0.02, bump_str=0.38, moss_tint=0.22)
-    mat_earth  = cp.make_box_pbr_mat("P12_GardenEarth",  "sandstone_cracks", scale=0.34, sat=0.74, val=0.68, rough_bias=0.12, bump_str=0.58, moss_tint=0.18)
-    mat_wood   = cp.make_box_pbr_mat("P12_DarkTimber",   "rough_wood", scale=0.56, sat=0.44, val=0.30, rough_bias=0.06, bump_str=0.48)
+    mat_earth  = cp.make_hero_rammed_earth_mat("P12_GardenEarth", "clay_plaster", "sandstone_cracks", scale=0.34, sat=0.72, val=0.58, ground_z=0.4, disp_scale=0.038)
+    mat_wood   = cp.make_box_pbr_mat("P12_DarkTimber",   "bark_brown_02", scale=0.56, sat=0.44, val=0.26, rough_bias=0.06, bump_str=0.80, ao_strength=0.74)
     mat_tile   = cp.make_box_pbr_mat("P12_GardenTile",   "clay_roof_tiles_02", scale=0.50, sat=0.18, val=0.44, rough_bias=0.04, bump_str=0.45)
-    mat_bronze = cp.make_box_pbr_mat("P12_PatinaBronze", "green_metal_rust", scale=0.78, sat=0.72, val=0.46, metallic=0.76, rough_bias=-0.16, bump_str=0.36)
+    mat_bronze = cp.make_sculpted_bronze_mat("P12_PatinaBronze")
     mat_rope   = cp.make_box_pbr_mat("P12_HempRope",     "reed_roof_04", scale=1.50, sat=0.70, val=0.84, rough_bias=0.18, bump_str=0.40)
     mat_bamb   = cp.make_box_pbr_mat("P12_GreenBamboo",  "moss_wood", scale=1.20, sat=0.86, val=0.42, hue=0.56, rough_bias=-0.12, bump_str=0.25)
     mat_water  = cp.make_clear_shallow_water_mat("P12_StreamWater", ripple_center=None, ripple_amp=0.18)

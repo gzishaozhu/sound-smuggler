@@ -105,13 +105,8 @@ def build_monolith_gate_jamb(name, loc, height, mat_stone, col, rng):
 
 
 def build_zhou_guard(name, loc, rot_z_deg, mat_armor, mat_wood, mat_bronze, col):
-    lx, ly, lz = loc
-    cp.add_cyl(f"{name}_Legs",  (lx, ly, lz), (lx, ly, lz + 0.84), 0.19, 0.17, mat_armor, col, 8)
-    cp.add_cyl(f"{name}_Torso", (lx, ly, lz + 0.80), (lx, ly, lz + 1.50), 0.22, 0.18, mat_armor, col, 8)
-    cp.add_cyl(f"{name}_Helm",  (lx, ly, lz + 1.52), (lx, ly, lz + 1.84), 0.11, 0.08, mat_bronze, col, 8)
-    sgn = 1 if lx < 0 else -1
-    cp.add_cyl(f"{name}_Pole",  (lx + sgn * 0.28, ly - 0.08, lz), (lx + sgn * 0.28, ly - 0.08, lz + 2.55), 0.018, 0.016, mat_wood, col, 6)
-    cp.add_box(f"{name}_Ge",    (lx + sgn * 0.28, ly - 0.08, lz + 2.38), (0.34, 0.04, 0.08), (0, 0, rot_z_deg), mat_bronze, col, bevel=0.005)
+    """Disabled in v2.0 Photogrammetry Cinema Standard (zero primitive stick-figure silhouettes)."""
+    return
 
 
 def build_z28_scene():
@@ -119,9 +114,10 @@ def build_z28_scene():
     scene = bpy.context.scene
     rng = random.Random(2801)
 
-    cp.setup_overcast_hdri_world(scene, strength=1.42, rot_deg=135.0, sun_elev=42.0, sun_azim=140.0, sun_energy=1.35)
-    cp.setup_cinema_render(scene, samples=128, mist_start=22.0, mist_depth=90.0,
-                           mist_color=(0.79, 0.82, 0.82), mist_strength=0.40, exposure=0.04)
+    cp.setup_overcast_hdri_world(scene, strength=1.22, rot_deg=66.0, sun_elev=42.0, sun_azim=-34.0, sun_energy=1.35,
+                                 preset="overcast_clouds", sky_sat=0.32, sky_contrast=0.34)
+    cp.setup_cinema_render(scene, samples=128, mist_start=22.0, mist_depth=96.0,
+                           mist_color=(0.64, 0.68, 0.68), mist_strength=0.42, exposure=0.04)
 
     c_plz = cp.make_col("Z28_SymCourt_Canals")
     c_gat = cp.make_col("Z28_SealedTreasuryGate")
@@ -129,16 +125,16 @@ def build_z28_scene():
     c_prp = cp.make_col("Z28_Guards_Dings")
     c_cam = cp.make_col("Z28_Camera")
 
-    # World-Space BOX PBR Materials
-    mat_flag   = cp.make_box_pbr_mat("Z28_WetFlagstone", "monastery_stone_floor", scale=0.45, sat=0.42, val=0.72, rough_bias=-0.12, bump_str=0.48, wet_puddle=0.62, moss_tint=0.20)
-    mat_stone  = cp.make_box_pbr_mat("Z28_GateMonolith", "lichen_rock", scale=0.42, sat=0.34, val=0.84, rough_bias=0.04, bump_str=0.58, moss_tint=0.22)
-    mat_wall_s = cp.make_box_pbr_mat("Z28_WallBaseStone","mossy_stone_wall", scale=0.44, sat=0.44, val=0.76, rough_bias=0.02, bump_str=0.55, moss_tint=0.26)
-    mat_earth  = cp.make_box_pbr_mat("Z28_RampartEarth", "sandstone_cracks", scale=0.30, sat=0.72, val=0.70, rough_bias=0.12, bump_str=0.58)
-    mat_wood   = cp.make_box_pbr_mat("Z28_HeavyTimber",  "rough_wood", scale=0.54, sat=0.42, val=0.28, rough_bias=0.06, bump_str=0.48)
-    mat_thatch = cp.make_box_pbr_mat("Z28_GateThatch",   "reed_roof_04", scale=0.46, sat=0.58, val=0.72, rough_bias=0.16, bump_str=0.65)
-    mat_tile   = cp.make_box_pbr_mat("Z28_CloisterTile", "clay_roof_tiles_02", scale=0.48, sat=0.18, val=0.42, rough_bias=0.04, bump_str=0.45)
-    mat_bronze = cp.make_box_pbr_mat("Z28_PatinaBronze", "green_metal_rust", scale=0.78, sat=0.68, val=0.44, metallic=0.78, rough_bias=-0.18, bump_str=0.36)
-    mat_armor  = cp.make_box_pbr_mat("Z28_GuardArmor",   "rust_coarse_01", scale=1.20, sat=0.46, val=0.24, rough_bias=0.04, bump_str=0.32)
+    # v2.0 True Photogrammetry World-Space BOX PBR Materials
+    mat_flag   = cp.make_box_pbr_mat("Z28_WetFlagstone", "monastery_stone_floor", scale=0.45, sat=0.40, val=0.56, rough_bias=-0.16, bump_str=0.76, wet_puddle=0.52, moss_tint=0.22, ao_strength=0.72, disp_scale=0.022)
+    mat_stone  = cp.make_box_pbr_mat("Z28_GateMonolith", "rock_face", scale=0.42, sat=0.32, val=0.68, rough_bias=0.06, bump_str=0.86, moss_tint=0.26, ao_strength=0.74, disp_scale=0.040)
+    mat_wall_s = cp.make_box_pbr_mat("Z28_WallBaseStone","mossy_stone_wall", scale=0.44, sat=0.42, val=0.64, rough_bias=0.02, bump_str=0.84, moss_tint=0.30, ao_strength=0.72, disp_scale=0.036)
+    mat_earth  = cp.make_hero_rammed_earth_mat("Z28_RampartEarth", "clay_plaster", "sandstone_cracks", scale=0.32, sat=0.72, val=0.58, ground_z=0.5, disp_scale=0.038)
+    mat_wood   = cp.make_box_pbr_mat("Z28_HeavyTimber",  "bark_brown_02", scale=0.52, sat=0.40, val=0.25, rough_bias=0.06, bump_str=0.80, ao_strength=0.74)
+    mat_thatch = cp.make_box_pbr_mat("Z28_GateThatch",   "reed_roof_04", scale=0.46, sat=0.62, val=0.48, rough_bias=0.14, bump_str=0.95, ao_strength=0.74, disp_scale=0.055)
+    mat_tile   = cp.make_box_pbr_mat("Z28_CloisterTile", "clay_roof_tiles_02", scale=0.48, sat=0.18, val=0.40, rough_bias=0.04, bump_str=0.72, ao_strength=0.70)
+    mat_bronze = cp.make_sculpted_bronze_mat("Z28_PatinaBronze")
+    mat_armor  = cp.make_box_pbr_mat("Z28_GuardArmor",   "rust_coarse_01", scale=1.20, sat=0.46, val=0.24, rough_bias=0.04, bump_str=0.42)
     mat_water  = cp.make_clear_shallow_water_mat("Z28_DrainWater", ripple_center=None, ripple_amp=0.05)
     mat_char, mat_flame, mat_smoke = cp.make_fire_and_charcoal_mats("Z28")
 

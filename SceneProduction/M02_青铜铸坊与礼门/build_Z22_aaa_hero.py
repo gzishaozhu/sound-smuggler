@@ -130,9 +130,10 @@ def build_z22_scene():
     scene = bpy.context.scene
     rng = random.Random(2201)
 
-    cp.setup_overcast_hdri_world(scene, strength=1.45, rot_deg=136.0, sun_elev=34.0, sun_azim=140.0, sun_energy=1.35)
-    cp.setup_cinema_render(scene, samples=128, mist_start=18.0, mist_depth=68.0,
-                           mist_color=(0.78, 0.82, 0.83), mist_strength=0.42, exposure=0.04)
+    cp.setup_overcast_hdri_world(scene, strength=1.22, rot_deg=66.0, sun_elev=34.0, sun_azim=-34.0, sun_energy=1.35,
+                                 preset="overcast_clouds", sky_sat=0.32, sky_contrast=0.34)
+    cp.setup_cinema_render(scene, samples=128, mist_start=18.0, mist_depth=76.0,
+                           mist_color=(0.64, 0.68, 0.67), mist_strength=0.42, exposure=0.04)
 
     c_ter = cp.make_col("Z22_Courtyard_Walls")
     c_arc = cp.make_col("Z22_Verandas_ArchiveHall")
@@ -140,19 +141,19 @@ def build_z22_scene():
     c_nat = cp.make_col("Z22_Trees_Bamboo_CC0")
     c_cam = cp.make_col("Z22_Camera")
 
-    # World-Space BOX PBR Materials
-    mat_dirt   = cp.make_box_pbr_mat("Z22_WetYardDirt",   "brown_mud_rocks_01", scale=0.45, sat=0.58, val=0.62, rough_bias=-0.04, bump_str=0.48, wet_puddle=0.55, moss_tint=0.25)
-    mat_flag   = cp.make_box_pbr_mat("Z22_WetFlagstone",  "monastery_stone_floor", scale=0.50, sat=0.46, val=0.76, rough_bias=-0.10, bump_str=0.45, wet_puddle=0.52, moss_tint=0.24)
-    mat_stone  = cp.make_box_pbr_mat("Z22_CutStone",      "mossy_stone_wall", scale=0.46, sat=0.46, val=0.84, rough_bias=0.02, bump_str=0.52, moss_tint=0.30)
-    mat_earth  = cp.make_box_pbr_mat("Z22_RammedEarth",   "sandstone_cracks", scale=0.38, sat=0.76, val=0.78, rough_bias=0.12, bump_str=0.55)
-    mat_wood   = cp.make_box_pbr_mat("Z22_DarkTimber",    "rough_wood", scale=0.58, sat=0.44, val=0.30, rough_bias=0.06, bump_str=0.48)
-    mat_thatch = cp.make_box_pbr_mat("Z22_ArchiveThatch", "reed_roof_04", scale=0.52, sat=0.66, val=0.82, rough_bias=0.14, bump_str=0.65)
-    mat_tile   = cp.make_box_pbr_mat("Z22_GreyTile",      "clay_roof_tiles_02", scale=0.55, sat=0.18, val=0.46, rough_bias=0.04, bump_str=0.45)
-    mat_bamboo = cp.make_box_pbr_mat("Z22_BambooScroll",  "weathered_brown_planks", scale=1.20, sat=0.68, val=0.78, rough_bias=0.06, bump_str=0.35)
-    mat_rush   = cp.make_box_pbr_mat("Z22_RushMat",       "reed_roof_04", scale=1.80, sat=0.74, val=0.86, rough_bias=0.18, bump_str=0.40)
-    mat_iron   = cp.make_box_pbr_mat("Z22_Inkstone",      "rust_coarse_01", scale=1.20, sat=0.15, val=0.16, rough_bias=-0.20, bump_str=0.20)
-    mat_bronze = cp.make_box_pbr_mat("Z22_PatinaBronze",  "green_metal_rust", scale=0.78, sat=0.72, val=0.46, metallic=0.74, rough_bias=-0.16, bump_str=0.35)
-    mat_bamb_g = cp.make_box_pbr_mat("Z22_GreenBamboo",   "moss_wood", scale=1.20, sat=0.85, val=0.44, hue=0.56, rough_bias=-0.12, bump_str=0.25)
+    # v2.0 True Photogrammetry World-Space BOX PBR Materials
+    mat_dirt   = cp.make_box_pbr_mat("Z22_WetYardDirt",   "stony_dirt_path", scale=0.44, sat=0.58, val=0.48, rough_bias=-0.04, bump_str=0.80, wet_puddle=0.32, moss_tint=0.25, ao_strength=0.72)
+    mat_flag   = cp.make_box_pbr_mat("Z22_WetFlagstone",  "monastery_stone_floor", scale=0.48, sat=0.42, val=0.58, rough_bias=-0.14, bump_str=0.76, wet_puddle=0.46, moss_tint=0.24, ao_strength=0.72, disp_scale=0.022)
+    mat_stone  = cp.make_box_pbr_mat("Z22_CutStone",      "mossy_stone_wall", scale=0.46, sat=0.42, val=0.64, rough_bias=0.02, bump_str=0.84, moss_tint=0.34, ao_strength=0.72, disp_scale=0.032)
+    mat_earth  = cp.make_hero_rammed_earth_mat("Z22_RammedEarth", "clay_plaster", "sandstone_cracks", scale=0.38, sat=0.72, val=0.60, ground_z=0.3, disp_scale=0.035)
+    mat_wood   = cp.make_box_pbr_mat("Z22_DarkTimber",    "bark_brown_02", scale=0.54, sat=0.40, val=0.25, rough_bias=0.06, bump_str=0.80, ao_strength=0.74)
+    mat_thatch = cp.make_box_pbr_mat("Z22_ArchiveThatch", "reed_roof_04", scale=0.52, sat=0.66, val=0.48, rough_bias=0.14, bump_str=0.95, ao_strength=0.74, disp_scale=0.055)
+    mat_tile   = cp.make_box_pbr_mat("Z22_GreyTile",      "clay_roof_tiles_02", scale=0.55, sat=0.18, val=0.42, rough_bias=0.04, bump_str=0.72, ao_strength=0.70)
+    mat_bamboo = cp.make_box_pbr_mat("Z22_BambooScroll",  "weathered_planks", scale=1.20, sat=0.66, val=0.58, rough_bias=0.08, bump_str=0.62, ao_strength=0.68)
+    mat_rush   = cp.make_box_pbr_mat("Z22_RushMat",       "reed_roof_04", scale=1.80, sat=0.72, val=0.58, rough_bias=0.16, bump_str=0.72, ao_strength=0.66)
+    mat_iron   = cp.make_box_pbr_mat("Z22_Inkstone",      "rust_coarse_01", scale=1.20, sat=0.15, val=0.14, rough_bias=-0.18, bump_str=0.38, ao_strength=0.65)
+    mat_bronze = cp.make_sculpted_bronze_mat("Z22_PatinaBronze")
+    mat_bamb_g = cp.make_box_pbr_mat("Z22_GreenBamboo",   "mud_forest", scale=1.20, sat=0.72, val=0.38, hue=0.54, rough_bias=-0.08, bump_str=0.45, moss_tint=0.75)
     mat_char, mat_flame, mat_smoke = cp.make_fire_and_charcoal_mats("Z22")
 
     cc0 = cp.CC0Library()

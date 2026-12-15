@@ -91,15 +91,8 @@ def build_mingtang_hipped_roof(name, loc, width, depth, ridge_h, mat_thatch, mat
 
 
 def build_zhou_figure(name, loc, is_guard, mat_robe, mat_armor, mat_wood, mat_bronze, col):
-    """Solemn Zhou ceremonial official or armored halberd guard standing at attention."""
-    lx, ly, lz = loc
-    m_body = mat_armor if is_guard else mat_robe
-    cp.add_cyl(f"{name}_Lower", (lx, ly, lz), (lx, ly, lz + 0.86), 0.20, 0.17, m_body, col, 9)
-    cp.add_cyl(f"{name}_Upper", (lx, ly, lz + 0.82), (lx, ly, lz + 1.50), 0.21, 0.17, m_body, col, 9)
-    cp.add_cyl(f"{name}_Head",  (lx, ly, lz + 1.52), (lx, ly, lz + 1.82), 0.105, 0.085, mat_bronze if is_guard else mat_robe, col, 8)
-    if is_guard:
-        cp.add_cyl(f"{name}_HalbPole", (lx - 0.25, ly - 0.08, lz), (lx - 0.25, ly - 0.08, lz + 2.55), 0.018, 0.016, mat_wood, col, 6)
-        cp.add_box(f"{name}_HalbGe",   (lx - 0.25, ly - 0.08, lz + 2.38), (0.32, 0.04, 0.08), (0, 0, 0), mat_bronze, col, bevel=0.005)
+    """Disabled in v2.0 Photogrammetry Cinema Standard (zero primitive stick-figure silhouettes)."""
+    return
 
 
 def build_z27_scene():
@@ -107,10 +100,11 @@ def build_z27_scene():
     scene = bpy.context.scene
     rng = random.Random(2701)
 
-    # Crisp sunlit afternoon sky casting diagonal architectural shadows across the Mingtang terrace!
-    cp.setup_overcast_hdri_world(scene, strength=1.55, rot_deg=110.0, sun_elev=28.0, sun_azim=122.0, sun_energy=2.85)
-    cp.setup_cinema_render(scene, samples=128, mist_start=26.0, mist_depth=120.0,
-                           mist_color=(0.82, 0.84, 0.83), mist_strength=0.32, exposure=0.02)
+    # v2.0 Crisp sunlit morning sky casting sculptural diagonal shadows across the Mingtang double terrace!
+    cp.setup_overcast_hdri_world(scene, strength=1.32, rot_deg=54.0, sun_elev=28.0, sun_azim=-42.0, sun_energy=2.75,
+                                 preset="overcast_clouds", sky_sat=0.34, sky_contrast=0.34, sun_color=(1.0, 0.96, 0.88))
+    cp.setup_cinema_render(scene, samples=128, mist_start=26.0, mist_depth=125.0,
+                           mist_color=(0.70, 0.74, 0.73), mist_strength=0.32, exposure=0.02)
 
     c_ter = cp.make_col("Z27_Plaza_DoubleTerrace")
     c_hal = cp.make_col("Z27_MingtangGrandHall")
@@ -118,16 +112,16 @@ def build_z27_scene():
     c_prp = cp.make_col("Z27_Dings_Guards")
     c_cam = cp.make_col("Z27_Camera")
 
-    # World-Space BOX PBR Materials
-    mat_flag   = cp.make_box_pbr_mat("Z27_PlazaStone",   "monastery_stone_floor", scale=0.38, sat=0.42, val=0.76, rough_bias=0.02, bump_str=0.45, moss_tint=0.14)
-    mat_stone  = cp.make_box_pbr_mat("Z27_CutStone",     "mossy_stone_wall", scale=0.42, sat=0.40, val=0.84, rough_bias=0.02, bump_str=0.52, moss_tint=0.18)
-    mat_earth  = cp.make_box_pbr_mat("Z27_TerraceEarth", "sandstone_cracks", scale=0.28, sat=0.76, val=0.72, rough_bias=0.12, bump_str=0.60)
-    mat_wood   = cp.make_box_pbr_mat("Z27_MingtangWood", "rough_wood", scale=0.52, sat=0.42, val=0.30, rough_bias=0.06, bump_str=0.48)
-    mat_lacq   = cp.make_box_pbr_mat("Z27_RackWood",     "rough_wood", scale=0.65, sat=0.62, val=0.26, hue=0.47, rough_bias=-0.04, bump_str=0.35)
-    mat_thatch = cp.make_box_pbr_mat("Z27_GrandThatch",  "reed_roof_04", scale=0.42, sat=0.62, val=0.78, rough_bias=0.15, bump_str=0.65)
-    mat_tile   = cp.make_box_pbr_mat("Z27_CloisterTile", "clay_roof_tiles_02", scale=0.46, sat=0.18, val=0.42, rough_bias=0.04, bump_str=0.45)
-    mat_bronze = cp.make_box_pbr_mat("Z27_RoyalBronze",  "green_metal_rust", scale=0.74, sat=0.70, val=0.46, metallic=0.76, rough_bias=-0.16, bump_str=0.36)
-    mat_qing   = cp.make_box_pbr_mat("Z27_WhiteQing",    "lichen_rock", scale=0.65, sat=0.22, val=1.05, rough_bias=0.0, bump_str=0.32)
+    # v2.0 True Photogrammetry World-Space BOX PBR Materials
+    mat_flag   = cp.make_box_pbr_mat("Z27_PlazaStone",   "monastery_stone_floor", scale=0.40, sat=0.40, val=0.60, rough_bias=0.0, bump_str=0.76, moss_tint=0.16, ao_strength=0.72, disp_scale=0.022)
+    mat_stone  = cp.make_box_pbr_mat("Z27_CutStone",     "mossy_stone_wall", scale=0.42, sat=0.40, val=0.66, rough_bias=0.02, bump_str=0.84, moss_tint=0.22, ao_strength=0.72, disp_scale=0.036)
+    mat_earth  = cp.make_hero_rammed_earth_mat("Z27_TerraceEarth", "clay_plaster", "sandstone_cracks", scale=0.32, sat=0.72, val=0.58, ground_z=0.2, disp_scale=0.042)
+    mat_wood   = cp.make_box_pbr_mat("Z27_MingtangWood", "bark_brown_02", scale=0.52, sat=0.40, val=0.26, rough_bias=0.06, bump_str=0.80, ao_strength=0.74)
+    mat_lacq   = cp.make_box_pbr_mat("Z27_RackWood",     "weathered_planks", scale=0.65, sat=0.60, val=0.26, hue=0.47, rough_bias=-0.04, bump_str=0.65, ao_strength=0.70)
+    mat_thatch = cp.make_box_pbr_mat("Z27_GrandThatch",  "reed_roof_04", scale=0.44, sat=0.64, val=0.48, rough_bias=0.14, bump_str=0.95, ao_strength=0.74, disp_scale=0.055)
+    mat_tile   = cp.make_box_pbr_mat("Z27_CloisterTile", "clay_roof_tiles_02", scale=0.46, sat=0.18, val=0.42, rough_bias=0.04, bump_str=0.72, ao_strength=0.70)
+    mat_bronze = cp.make_sculpted_bronze_mat("Z27_RoyalBronze")
+    mat_qing   = cp.make_box_pbr_mat("Z27_WhiteQing",    "rock_face", scale=0.65, sat=0.22, val=0.76, rough_bias=0.0, bump_str=0.65, ao_strength=0.68)
     mat_armor  = cp.make_box_pbr_mat("Z27_GuardArmor",   "rust_coarse_01", scale=1.20, sat=0.48, val=0.26, rough_bias=0.04, bump_str=0.32)
     mat_robe   = cp.make_box_pbr_mat("Z27_OfficialRobe", "clay_plaster", scale=1.20, sat=0.28, val=0.36, rough_bias=0.14, bump_str=0.22)
     mat_char, mat_flame, mat_smoke = cp.make_fire_and_charcoal_mats("Z27")

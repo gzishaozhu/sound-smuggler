@@ -72,7 +72,7 @@ def build_p17_scene():
     rng = random.Random(11701)
 
     # Rich blue-gold dusk twilight so glowing bronze braziers & stone battlements pop!
-    cp.setup_overcast_hdri_world(scene, strength=0.42, rot_deg=245.0, sun_elev=7.5, sun_azim=72.0, sun_energy=1.65)
+    cp.setup_overcast_hdri_world(scene, strength=0.92, rot_deg=62.0, sun_elev=12.0, sun_azim=-40.0, sun_energy=1.35, preset="dusk_twilight", sky_sat=0.62, sky_contrast=0.34, sun_color=(1.0, 0.72, 0.44))
     cp.setup_cinema_render(scene, samples=128, mist_start=26.0, mist_depth=125.0,
                            mist_color=(0.22, 0.25, 0.32), mist_strength=0.42, exposure=0.10)
 
@@ -84,13 +84,13 @@ def build_p17_scene():
     c_cam = cp.make_col("P17_Camera")
 
     # World-Space BOX PBR Materials
-    mat_flag   = cp.make_box_pbr_mat("P17_BridgeFlag",   "monastery_stone_floor", scale=0.44, sat=0.42, val=0.68, rough_bias=0.02, bump_str=0.48, moss_tint=0.20)
-    mat_stone  = cp.make_box_pbr_mat("P17_MerlonStone",  "mossy_stone_wall", scale=0.48, sat=0.38, val=0.72, rough_bias=0.04, bump_str=0.62, moss_tint=0.22)
-    mat_earth  = cp.make_box_pbr_mat("P17_RampartEarth", "sandstone_cracks", scale=0.26, sat=0.80, val=0.64, rough_bias=0.14, bump_str=0.65)
-    mat_wood   = cp.make_box_pbr_mat("P17_DarkTimber",   "rough_wood", scale=0.56, sat=0.40, val=0.26, rough_bias=0.06, bump_str=0.48)
+    mat_flag   = cp.make_box_pbr_mat("P17_BridgeFlag",   "monastery_stone_floor", scale=0.44, sat=0.42, val=0.56, rough_bias=0.02, bump_str=0.76, moss_tint=0.20, ao_strength=0.72, disp_scale=0.022)
+    mat_stone  = cp.make_box_pbr_mat("P17_MerlonStone",  "mossy_stone_wall", scale=0.48, sat=0.38, val=0.64, rough_bias=0.04, bump_str=0.84, moss_tint=0.22, ao_strength=0.72, disp_scale=0.035)
+    mat_earth  = cp.make_hero_rammed_earth_mat("P17_RampartEarth", "clay_plaster", "sandstone_cracks", scale=0.34, sat=0.72, val=0.58, ground_z=0.4, disp_scale=0.038)
+    mat_wood   = cp.make_box_pbr_mat("P17_DarkTimber",   "bark_brown_02", scale=0.56, sat=0.40, val=0.26, rough_bias=0.06, bump_str=0.80, ao_strength=0.74)
     mat_tile   = cp.make_box_pbr_mat("P17_GreyTile",     "clay_roof_tiles_02", scale=0.42, sat=0.16, val=0.36, rough_bias=0.02, bump_str=0.46)
-    mat_bronze = cp.make_box_pbr_mat("P17_PatinaBronze", "green_metal_rust", scale=0.72, sat=0.76, val=0.46, metallic=0.78, rough_bias=-0.16, bump_str=0.36)
-    mat_dirt   = cp.make_box_pbr_mat("P17_CourtDirt",    "brown_mud_rocks_01", scale=0.38, sat=0.54, val=0.44, rough_bias=0.08, bump_str=0.52, moss_tint=0.32)
+    mat_bronze = cp.make_sculpted_bronze_mat("P17_PatinaBronze")
+    mat_dirt   = cp.make_box_pbr_mat("P17_CourtDirt",    "stony_dirt_path", scale=0.38, sat=0.54, val=0.48, rough_bias=0.08, bump_str=0.80, moss_tint=0.32, ao_strength=0.70)
     mat_blk = bpy.data.materials.new("P17_DarkVoid")
     mat_blk.use_nodes = True
     mat_blk.node_tree.nodes["Principled BSDF"].inputs["Base Color"].default_value = (0.01, 0.01, 0.012, 1.0)

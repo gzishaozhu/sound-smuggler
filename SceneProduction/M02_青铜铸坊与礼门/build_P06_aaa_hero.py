@@ -47,9 +47,9 @@ def build_p06_scene():
     scene = bpy.context.scene
     rng = random.Random(10601)
 
-    cp.setup_overcast_hdri_world(scene, strength=1.45, rot_deg=128.0, sun_elev=36.0, sun_azim=134.0, sun_energy=1.45)
+    cp.setup_overcast_hdri_world(scene, strength=1.22, rot_deg=64.0, sun_elev=36.0, sun_azim=-34.0, sun_energy=1.45, preset="overcast_clouds", sky_sat=0.32, sky_contrast=0.34)
     cp.setup_cinema_render(scene, samples=128, mist_start=18.0, mist_depth=88.0,
-                           mist_color=(0.76, 0.80, 0.81), mist_strength=0.46, exposure=0.05)
+                           mist_color=(0.64, 0.68, 0.68), mist_strength=0.46, exposure=0.05)
 
     c_rd  = cp.make_col("P06_CartAvenue_Terraces")
     c_fnd = cp.make_col("P06_RightSmeltingHall")
@@ -58,16 +58,16 @@ def build_p06_scene():
     c_cam = cp.make_col("P06_Camera")
 
     # World-Space BOX PBR Materials
-    mat_dirt   = cp.make_box_pbr_mat("P06_AvenueDirt",   "brown_mud_rocks_01", scale=0.42, sat=0.64, val=0.64, rough_bias=-0.02, bump_str=0.52, wet_puddle=0.42, moss_tint=0.20)
-    mat_flag   = cp.make_box_pbr_mat("P06_CartSlabs",    "monastery_stone_floor", scale=0.48, sat=0.44, val=0.80, rough_bias=-0.04, bump_str=0.48, wet_puddle=0.35)
-    mat_stone  = cp.make_box_pbr_mat("P06_CycloStone",   "mossy_stone_wall", scale=0.44, sat=0.46, val=0.84, rough_bias=0.02, bump_str=0.58, moss_tint=0.28)
-    mat_earth  = cp.make_box_pbr_mat("P06_RammedEarth",  "sandstone_cracks", scale=0.34, sat=0.74, val=0.70, rough_bias=0.12, bump_str=0.58)
-    mat_cliff  = cp.make_box_pbr_mat("P06_GorgeCliff",   "rock_face_03", scale=0.15, sat=0.40, val=0.88, rough_bias=0.06, bump_str=0.65, moss_tint=0.45)
-    mat_wood   = cp.make_box_pbr_mat("P06_DarkTimber",   "rough_wood", scale=0.56, sat=0.44, val=0.32, rough_bias=0.06, bump_str=0.48)
-    mat_thatch = cp.make_box_pbr_mat("P06_FoundryThatch","reed_roof_04", scale=0.52, sat=0.68, val=0.76, rough_bias=0.16, bump_str=0.65, moss_tint=0.20)
+    mat_dirt   = cp.make_box_pbr_mat("P06_AvenueDirt",   "stony_dirt_path", scale=0.42, sat=0.64, val=0.48, rough_bias=-0.02, bump_str=0.80, wet_puddle=0.42, moss_tint=0.20, ao_strength=0.70)
+    mat_flag   = cp.make_box_pbr_mat("P06_CartSlabs",    "monastery_stone_floor", scale=0.48, sat=0.44, val=0.56, rough_bias=-0.04, bump_str=0.76, wet_puddle=0.35, ao_strength=0.72, disp_scale=0.022)
+    mat_stone  = cp.make_box_pbr_mat("P06_CycloStone",   "mossy_stone_wall", scale=0.44, sat=0.46, val=0.64, rough_bias=0.02, bump_str=0.84, moss_tint=0.28, ao_strength=0.72, disp_scale=0.035)
+    mat_earth  = cp.make_hero_rammed_earth_mat("P06_RammedEarth", "clay_plaster", "sandstone_cracks", scale=0.34, sat=0.72, val=0.58, ground_z=0.4, disp_scale=0.038)
+    mat_cliff  = cp.make_box_pbr_mat("P06_GorgeCliff",   "cliff_side", scale=0.15, sat=0.40, val=0.62, rough_bias=0.06, bump_str=0.88, moss_tint=0.45, ao_strength=0.72, disp_scale=0.055)
+    mat_wood   = cp.make_box_pbr_mat("P06_DarkTimber",   "bark_brown_02", scale=0.56, sat=0.44, val=0.26, rough_bias=0.06, bump_str=0.80, ao_strength=0.74)
+    mat_thatch = cp.make_box_pbr_mat("P06_FoundryThatch","reed_roof_04", scale=0.52, sat=0.68, val=0.48, rough_bias=0.16, bump_str=0.95, moss_tint=0.20, ao_strength=0.74, disp_scale=0.055)
     mat_ore    = cp.make_box_pbr_mat("P06_CopperOre",    "rust_coarse_01", scale=0.85, sat=0.78, val=0.46, rough_bias=0.06, bump_str=0.65)
-    mat_bronze = cp.make_box_pbr_mat("P06_PatinaBronze", "green_metal_rust", scale=0.78, sat=0.72, val=0.46, metallic=0.74, rough_bias=-0.16, bump_str=0.35)
-    mat_mtn    = cp.make_box_pbr_mat("P06_MistHills",    "rock_wall_08", scale=0.06, sat=0.52, val=0.40, hue=0.55, rough_bias=0.18, bump_str=0.50, moss_tint=0.70)
+    mat_bronze = cp.make_sculpted_bronze_mat("P06_PatinaBronze")
+    mat_mtn    = cp.make_box_pbr_mat("P06_MistHills",    "mud_forest", scale=0.14, sat=0.52, val=0.44, hue=0.55, rough_bias=0.18, bump_str=0.50, moss_tint=0.70, ao_strength=0.48)
     mat_char, mat_flame, mat_smoke = cp.make_fire_and_charcoal_mats("P06")
 
     # Molten pouring bronze glow shader (rich fiery orange-gold, NOT white!)
@@ -136,7 +136,7 @@ def build_p06_scene():
     cp.build_zhou_timber_shed("LeftWorkHouse2", (-8.4, 15.5, 2.85), 6.8, 4.4, 2.55, 2.55, 84.0, mat_wood, mat_thatch, mat_stone, c_rd, n_cols_x=3, gable=True, ridge_h=1.40)
 
     # 4. Foreground Storytelling Props: Reddish Copper Ore Mound, Cold Matte Charcoal Mound, Logs, Handcarts & Bronze Dings!
-    mat_coal = cp.make_box_pbr_mat("P06_ColdCoal", "brown_mud_rocks_01", scale=1.10, sat=0.12, val=0.04, rough_bias=0.14, bump_str=0.68)
+    mat_coal = cp.make_box_pbr_mat("P06_ColdCoal", "stony_dirt_path", scale=1.10, sat=0.12, val=0.48, rough_bias=0.14, bump_str=0.80, ao_strength=0.70)
     for name_m, loc_m, sc_m, mat_m in [
         ("CopperOreHeap_FGL", (-3.6, -5.2, 0.0), (1.85, 1.45, 0.75), mat_ore),
         ("CopperOreHeap_Mid", ( 1.8, 12.2, 0.0), (1.95, 1.55, 0.85), mat_ore),

@@ -49,9 +49,9 @@ def build_p10_scene():
     scene = bpy.context.scene
     rng = random.Random(11001)
 
-    cp.setup_overcast_hdri_world(scene, strength=1.55, rot_deg=135.0, sun_elev=42.0, sun_azim=140.0, sun_energy=1.85)
+    cp.setup_overcast_hdri_world(scene, strength=1.22, rot_deg=64.0, sun_elev=42.0, sun_azim=-34.0, sun_energy=1.85, preset="overcast_clouds", sky_sat=0.32, sky_contrast=0.34)
     cp.setup_cinema_render(scene, samples=128, mist_start=20.0, mist_depth=95.0,
-                           mist_color=(0.76, 0.80, 0.81), mist_strength=0.35, exposure=0.14)
+                           mist_color=(0.64, 0.68, 0.68), mist_strength=0.35, exposure=0.14)
 
     c_hal = cp.make_col("P10_GatePassage_Piers")
     c_mch = cp.make_col("P10_Portcullis_Winches")
@@ -60,12 +60,12 @@ def build_p10_scene():
     c_cam = cp.make_col("P10_Camera")
 
     # World-Space BOX PBR Materials
-    mat_flag   = cp.make_box_pbr_mat("P10_WetFlagstone", "monastery_stone_floor", scale=0.46, sat=0.44, val=0.66, rough_bias=-0.16, bump_str=0.48, wet_puddle=0.72, moss_tint=0.22)
-    mat_stone  = cp.make_box_pbr_mat("P10_PierStone",    "mossy_stone_wall", scale=0.42, sat=0.44, val=0.78, rough_bias=0.04, bump_str=0.62, moss_tint=0.28)
+    mat_flag   = cp.make_box_pbr_mat("P10_WetFlagstone", "monastery_stone_floor", scale=0.46, sat=0.44, val=0.56, rough_bias=-0.16, bump_str=0.76, wet_puddle=0.72, moss_tint=0.22, ao_strength=0.72, disp_scale=0.022)
+    mat_stone  = cp.make_box_pbr_mat("P10_PierStone",    "mossy_stone_wall", scale=0.42, sat=0.44, val=0.64, rough_bias=0.04, bump_str=0.84, moss_tint=0.28, ao_strength=0.72, disp_scale=0.035)
     mat_slab   = cp.make_box_pbr_mat("P10_PortcullisSt", "lichen_rock", scale=0.36, sat=0.26, val=0.72, rough_bias=0.08, bump_str=0.68, moss_tint=0.18)
-    mat_earth  = cp.make_box_pbr_mat("P10_WallEarth",    "sandstone_cracks", scale=0.32, sat=0.72, val=0.68, rough_bias=0.12, bump_str=0.58)
-    mat_wood   = cp.make_box_pbr_mat("P10_HeavyTimber",  "rough_wood", scale=0.52, sat=0.44, val=0.30, rough_bias=0.06, bump_str=0.50)
-    mat_bronze = cp.make_box_pbr_mat("P10_BracketBronze","green_metal_rust", scale=0.78, sat=0.70, val=0.44, metallic=0.76, rough_bias=-0.16, bump_str=0.36)
+    mat_earth  = cp.make_hero_rammed_earth_mat("P10_WallEarth", "clay_plaster", "sandstone_cracks", scale=0.34, sat=0.72, val=0.58, ground_z=0.4, disp_scale=0.038)
+    mat_wood   = cp.make_box_pbr_mat("P10_HeavyTimber",  "bark_brown_02", scale=0.52, sat=0.44, val=0.26, rough_bias=0.06, bump_str=0.80, ao_strength=0.74)
+    mat_bronze = cp.make_sculpted_bronze_mat("P10_BracketBronze")
     mat_iron   = cp.make_box_pbr_mat("P10_ChainIron",    "rust_coarse_01", scale=1.00, sat=0.24, val=0.22, metallic=0.86, rough_bias=-0.15, bump_str=0.28)
     mat_char, mat_flame, mat_smoke = cp.make_fire_and_charcoal_mats("P10")
 
@@ -119,11 +119,9 @@ def build_p10_scene():
         build_wall_torch(f"WallTorchFG_{side}", (side * 4.45, -2.0, 2.65), side, mat_iron, mat_flame, c_prp)
         build_wall_torch(f"WallTorchMid_{side}",(side * 6.25,  4.2, 2.15), side, mat_iron, mat_flame, c_prp)
         build_wall_torch(f"PierTorch_{side}",   (side * 2.55,  1.2, 2.55), side, mat_iron, mat_flame, c_prp)
-        # Standing tripod fire brazier at foot of each central stone pier
-        cp.add_cyl(f"TripodStem_{side}", (side * 2.45, 0.75, 0.0), (side * 2.45, 0.75, 1.35), 0.18, 0.06, mat_iron, c_prp, 8)
-        cp.add_cyl(f"TripodBowl_{side}", (side * 2.45, 0.75, 1.32), (side * 2.45, 0.75, 1.55), 0.14, 0.34, mat_iron, c_prp, 12)
-        cp.add_cyl(f"TripodFlm_{side}",  (side * 2.45, 0.75, 1.52), (side * 2.45, 0.75, 2.02), 0.16, 0.02, mat_flame, c_prp, 7)
-        cp.add_safe_point_light(f"TripodGlow_{side}", (side * 2.35, 0.55, 1.85), 140.0, (1.0, 0.44, 0.08), 0.25, c_prp)
+        # Sculpted Zhou bronze fire brazier at foot of each central stone pier (zero white cones!)
+        cp.build_hero_bronze_brazier(f"PierBraz_{side}", (side * 2.45, 0.75, 0.0), 1.05, mat_bronze, mat_char, mat_flame, mat_smoke, c_prp, rng, lit=True, smoke=False)
+        cp.add_safe_point_light(f"TripodGlow_{side}", (side * 2.35, 0.55, 1.45), 160.0, (1.0, 0.44, 0.08), 0.25, c_prp)
 
     # 4. Sunlit Outer Courtyard Citadel Wall & Second Distant Portal Framed Through the Center Gate!
     cp.add_box("SunlitOuterCourt", (0.0, 20.0, -0.28), (44.0, 24.0, 0.58), (0, 0, 0), mat_earth, c_out, bevel=0.0)
@@ -131,9 +129,9 @@ def build_p10_scene():
     cp.build_rammed_earth_wall("FarGateW_L", (-14.0, 22.0), (-1.8, 22.0), 0.0, 5.2, 1.6, mat_earth, None, c_out, rng, thatch_cap=False, erode_top=0.03)
     cp.build_rammed_earth_wall("FarGateW_R", (  1.8, 22.0), (14.0, 22.0), 0.0, 5.2, 1.6, mat_earth, None, c_out, rng, thatch_cap=False, erode_top=0.03)
     cp.add_box("FarGateHeader", (0.0, 22.0, 4.35), (4.2, 1.6, 1.75), (0, 0, 0), mat_earth, c_out, bevel=0.03)
-    # Silhouetted guards outside the sunlit portal
-    for gx in (-1.2, 1.2, -3.8, 3.8):
-        cp.add_cyl(f"OutGuard_{gx:+.1f}", (gx, 12.5, 0.0), (gx, 12.5, 1.75), 0.18, 0.14, mat_iron, c_out, 7)
+    # Ceremonial bronze Dings flanking outer sunlit portal (zero primitive stick guards!)
+    for gx in (-1.45, 1.45):
+        cp.build_hero_bronze_brazier(f"OutDing_{gx:+.1f}", (gx, 12.5, 0.0), 1.05, mat_bronze, mat_char, mat_flame, mat_smoke, c_out, rng, lit=False, smoke=False)
 
     # 20.5mm Dramatic Interior Axial Passageway Camera
     cam_d = bpy.data.cameras.new("P10_HeroCam")

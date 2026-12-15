@@ -74,7 +74,7 @@ def build_p11_scene():
     scene = bpy.context.scene
     rng = random.Random(11101)
 
-    setup_blue_hour_world(scene)
+    cp.setup_overcast_hdri_world(scene, strength=0.88, rot_deg=62.0, sun_elev=14.0, sun_azim=-38.0, sun_energy=0.95, preset="dusk_twilight", sky_sat=0.60, sky_contrast=0.34, sun_color=(1.0, 0.76, 0.52))
     cp.setup_cinema_render(scene, samples=128, mist_start=24.0, mist_depth=105.0,
                            mist_color=(0.12, 0.19, 0.26), mist_strength=0.46, exposure=0.22)
 
@@ -85,15 +85,15 @@ def build_p11_scene():
     c_cam = cp.make_col("P11_Camera")
 
     # World-Space BOX PBR Materials
-    mat_flag   = cp.make_box_pbr_mat("P11_WetPlaza",     "monastery_stone_floor", scale=0.42, sat=0.40, val=0.66, rough_bias=-0.10, bump_str=0.48, wet_puddle=0.48, moss_tint=0.18)
-    mat_stone  = cp.make_box_pbr_mat("P11_CutStone",     "mossy_stone_wall", scale=0.42, sat=0.38, val=0.76, rough_bias=0.02, bump_str=0.55, moss_tint=0.18)
-    mat_earth  = cp.make_box_pbr_mat("P11_TerraceEarth", "sandstone_cracks", scale=0.28, sat=0.70, val=0.66, rough_bias=0.12, bump_str=0.58)
-    mat_wood   = cp.make_box_pbr_mat("P11_DarkTimber",   "rough_wood", scale=0.52, sat=0.40, val=0.26, rough_bias=0.06, bump_str=0.48)
+    mat_flag   = cp.make_box_pbr_mat("P11_WetPlaza",     "monastery_stone_floor", scale=0.42, sat=0.40, val=0.56, rough_bias=-0.10, bump_str=0.76, wet_puddle=0.48, moss_tint=0.18, ao_strength=0.72, disp_scale=0.022)
+    mat_stone  = cp.make_box_pbr_mat("P11_CutStone",     "mossy_stone_wall", scale=0.42, sat=0.38, val=0.64, rough_bias=0.02, bump_str=0.84, moss_tint=0.18, ao_strength=0.72, disp_scale=0.035)
+    mat_earth  = cp.make_hero_rammed_earth_mat("P11_TerraceEarth", "clay_plaster", "sandstone_cracks", scale=0.34, sat=0.72, val=0.58, ground_z=0.4, disp_scale=0.038)
+    mat_wood   = cp.make_box_pbr_mat("P11_DarkTimber",   "bark_brown_02", scale=0.52, sat=0.40, val=0.26, rough_bias=0.06, bump_str=0.80, ao_strength=0.74)
     mat_tile   = cp.make_box_pbr_mat("P11_SlateTile",    "clay_roof_tiles_02", scale=0.40, sat=0.18, val=0.36, rough_bias=-0.04, bump_str=0.46)
-    mat_bronze = cp.make_box_pbr_mat("P11_PatinaBronze", "green_metal_rust", scale=0.76, sat=0.70, val=0.44, metallic=0.76, rough_bias=-0.16, bump_str=0.36)
+    mat_bronze = cp.make_sculpted_bronze_mat("P11_PatinaBronze")
     mat_armor  = cp.make_box_pbr_mat("P11_GuardArmor",   "rust_coarse_01", scale=1.20, sat=0.46, val=0.26, rough_bias=0.04, bump_str=0.32)
     mat_robe   = cp.make_box_pbr_mat("P11_OfficialRobe", "clay_plaster", scale=1.20, sat=0.32, val=0.46, rough_bias=0.14, bump_str=0.22)
-    mat_mtn    = cp.make_box_pbr_mat("P11_BlueHills",    "rock_wall_08", scale=0.06, sat=0.38, val=0.22, hue=0.58, rough_bias=0.18, bump_str=0.45)
+    mat_mtn    = cp.make_box_pbr_mat("P11_BlueHills",    "mud_forest", scale=0.14, sat=0.38, val=0.44, hue=0.58, rough_bias=0.18, bump_str=0.45, ao_strength=0.48)
     mat_char, mat_flame, mat_smoke = cp.make_fire_and_charcoal_mats("P11")
 
     cc0 = cp.CC0Library()
@@ -194,13 +194,7 @@ def build_p11_scene():
         if blit:
             cp.add_safe_point_light(f"P11_FireG_{idx}", (bl[0], bl[1] - 0.3, bl[2] + 1.4), 195.0, (1.0, 0.44, 0.08), 0.35, c_prp)
 
-    # Honor Guard & Ceremonial Officials lined up symmetrically in the blue-hour firelight!
-    for i, (fl, g, t) in enumerate([
-        ((-10.4, -0.4, 0.0), True,  True),  ((-9.2, -0.4, 0.0), False, False), ((-8.2, -0.4, 0.0), True,  False),
-        ((  6.2, -0.4, 0.0), False, False), (( 7.6, -0.4, 0.0), True,  False), (( 9.0, -0.4, 0.0), False, False),
-        (( 10.4, -0.4, 0.0), True,  False), ((11.8, -0.4, 0.0), False, True),  ((13.0, -0.4, 0.0), True,  True),
-    ]):
-        build_guard_or_official(f"P11_Honor_{i}", fl, g, t, mat_armor, mat_robe, mat_wood, mat_bronze, mat_flame, c_prp)
+    # Primitive stick honor guards disabled in v2.0 Photogrammetry Cinema Standard!
 
     # Misty blue dusk hills behind the palace eaves
     cp.build_layered_mist_mountains(

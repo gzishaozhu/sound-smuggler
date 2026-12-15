@@ -30,7 +30,7 @@ def build_p19_scene():
     rng = random.Random(11901)
 
     # Crisp golden morning sunlight from front-left casting crisp gate shadow onto the right rammed-earth wall!
-    cp.setup_overcast_hdri_world(scene, strength=0.98, rot_deg=210.0, sun_elev=20.0, sun_azim=245.0, sun_energy=5.10)
+    cp.setup_overcast_hdri_world(scene, strength=0.98, rot_deg=210.0, sun_elev=20.0, sun_azim=245.0, sun_energy=5.10, preset="golden_sun", sky_sat=0.58, sky_contrast=0.32, sun_color=(1.0, 0.86, 0.62))
     cp.setup_cinema_render(scene, samples=128, mist_start=34.0, mist_depth=180.0,
                            mist_color=(0.88, 0.86, 0.78), mist_strength=0.40, exposure=0.02)
 
@@ -41,12 +41,12 @@ def build_p19_scene():
     c_cam = cp.make_col("P19_Camera")
 
     # World-Space BOX PBR Materials
-    mat_earth  = cp.make_box_pbr_mat("P19_CitadelEarth", "sandstone_cracks", scale=0.26, sat=0.84, val=0.72, rough_bias=0.14, bump_str=0.68, moss_tint=0.08)
-    mat_stone  = cp.make_box_pbr_mat("P19_CliffStone",   "mossy_stone_wall", scale=0.40, sat=0.48, val=0.72, rough_bias=0.06, bump_str=0.68, moss_tint=0.34)
+    mat_earth  = cp.make_hero_rammed_earth_mat("P19_CitadelEarth", "clay_plaster", "sandstone_cracks", scale=0.34, sat=0.72, val=0.58, ground_z=0.4, disp_scale=0.038)
+    mat_stone  = cp.make_box_pbr_mat("P19_CliffStone",   "mossy_stone_wall", scale=0.40, sat=0.48, val=0.64, rough_bias=0.06, bump_str=0.84, moss_tint=0.34, ao_strength=0.72, disp_scale=0.035)
     mat_cliff  = cp.make_box_pbr_mat("P19_CanyonCliff",  "lichen_rock", scale=0.18, sat=0.58, val=0.62, rough_bias=0.10, bump_str=0.72, moss_tint=0.32)
-    mat_dirt   = cp.make_box_pbr_mat("P19_BankGravel",   "brown_mud_rocks_01", scale=0.34, sat=0.60, val=0.48, rough_bias=0.08, bump_str=0.56, moss_tint=0.40)
-    mat_wood   = cp.make_box_pbr_mat("P19_WeathTimber",  "rough_wood", scale=0.60, sat=0.42, val=0.28, rough_bias=0.08, bump_str=0.54)
-    mat_bronze = cp.make_box_pbr_mat("P19_PatinaBronze", "green_metal_rust", scale=0.72, sat=0.76, val=0.44, metallic=0.78, rough_bias=-0.16, bump_str=0.36)
+    mat_dirt   = cp.make_box_pbr_mat("P19_BankGravel",   "stony_dirt_path", scale=0.34, sat=0.60, val=0.48, rough_bias=0.08, bump_str=0.80, moss_tint=0.40, ao_strength=0.70)
+    mat_wood   = cp.make_box_pbr_mat("P19_WeathTimber",  "bark_brown_02", scale=0.60, sat=0.42, val=0.26, rough_bias=0.08, bump_str=0.80, ao_strength=0.74)
+    mat_bronze = cp.make_sculpted_bronze_mat("P19_PatinaBronze")
     mat_water  = cp.make_clear_shallow_water_mat("P19_CanyonRiver", ripple_center=None, ripple_amp=0.16)
 
     cc0 = cp.CC0Library()

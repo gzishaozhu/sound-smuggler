@@ -139,23 +139,24 @@ def build_z26_scene():
     scene = bpy.context.scene
     rng = random.Random(2601)
 
-    setup_deep_night_world(scene)
-    cp.setup_cinema_render(scene, samples=128, mist_start=20.0, mist_depth=95.0,
-                           mist_color=(0.04, 0.08, 0.14), mist_strength=0.45, exposure=0.26)
+    cp.setup_overcast_hdri_world(scene, strength=0.62, rot_deg=68.0, sun_elev=28.0, sun_azim=-34.0, sun_energy=0.78,
+                                 preset="moonlit_night", sky_sat=0.64, sky_contrast=0.38, sun_color=(0.48, 0.66, 0.96))
+    cp.setup_cinema_render(scene, samples=128, mist_start=20.0, mist_depth=105.0,
+                           mist_color=(0.05, 0.09, 0.15), mist_strength=0.45, exposure=0.28)
 
     c_plz = cp.make_col("Z26_Plaza_Canals")
     c_arc = cp.make_col("Z26_RoyalHall_Cloisters")
     c_prp = cp.make_col("Z26_Tingliao_Sentries")
     c_cam = cp.make_col("Z26_Camera")
 
-    # World-Space BOX PBR Materials
-    mat_flag   = cp.make_box_pbr_mat("Z26_PlazaFlagstone", "monastery_stone_floor", scale=0.42, sat=0.42, val=0.68, rough_bias=-0.04, bump_str=0.50, wet_puddle=0.26, moss_tint=0.22)
-    mat_stone  = cp.make_box_pbr_mat("Z26_CanalStone",     "mossy_stone_wall", scale=0.44, sat=0.40, val=0.72, rough_bias=0.02, bump_str=0.58, moss_tint=0.25)
-    mat_earth  = cp.make_box_pbr_mat("Z26_TerraceEarth",   "sandstone_cracks", scale=0.30, sat=0.74, val=0.66, rough_bias=0.12, bump_str=0.58)
-    mat_wood   = cp.make_box_pbr_mat("Z26_DarkTimber",     "rough_wood", scale=0.54, sat=0.44, val=0.28, rough_bias=0.06, bump_str=0.48)
-    mat_thatch = cp.make_box_pbr_mat("Z26_CloisterThatch", "reed_roof_04", scale=0.50, sat=0.62, val=0.68, rough_bias=0.16, bump_str=0.65)
-    mat_tile   = cp.make_box_pbr_mat("Z26_NightTile",      "clay_roof_tiles_02", scale=0.44, sat=0.20, val=0.36, rough_bias=-0.04, bump_str=0.45)
-    mat_bronze = cp.make_box_pbr_mat("Z26_PatinaBronze",   "green_metal_rust", scale=0.78, sat=0.70, val=0.46, metallic=0.76, rough_bias=-0.18, bump_str=0.38)
+    # v2.0 True Photogrammetry World-Space BOX PBR Materials
+    mat_flag   = cp.make_box_pbr_mat("Z26_PlazaFlagstone", "monastery_stone_floor", scale=0.42, sat=0.38, val=0.58, rough_bias=-0.12, bump_str=0.78, wet_puddle=0.36, moss_tint=0.22, ao_strength=0.72, disp_scale=0.024)
+    mat_stone  = cp.make_box_pbr_mat("Z26_CanalStone",     "mossy_stone_wall", scale=0.44, sat=0.38, val=0.64, rough_bias=0.02, bump_str=0.86, moss_tint=0.28, ao_strength=0.72, disp_scale=0.036)
+    mat_earth  = cp.make_hero_rammed_earth_mat("Z26_TerraceEarth", "clay_plaster", "sandstone_cracks", scale=0.32, sat=0.72, val=0.58, ground_z=0.5, disp_scale=0.038)
+    mat_wood   = cp.make_box_pbr_mat("Z26_DarkTimber",     "bark_brown_02", scale=0.52, sat=0.40, val=0.26, rough_bias=0.06, bump_str=0.80, ao_strength=0.74)
+    mat_thatch = cp.make_box_pbr_mat("Z26_CloisterThatch", "reed_roof_04", scale=0.50, sat=0.62, val=0.48, rough_bias=0.14, bump_str=0.95, ao_strength=0.74, disp_scale=0.055)
+    mat_tile   = cp.make_box_pbr_mat("Z26_NightTile",      "clay_roof_tiles_02", scale=0.44, sat=0.20, val=0.36, rough_bias=-0.04, bump_str=0.72, ao_strength=0.70)
+    mat_bronze = cp.make_sculpted_bronze_mat("Z26_PatinaBronze")
     mat_water  = cp.make_clear_shallow_water_mat("Z26_CanalWater", ripple_center=None, ripple_amp=0.08)
     mat_char, mat_flame, mat_smoke = cp.make_fire_and_charcoal_mats("Z26")
 
@@ -231,15 +232,7 @@ def build_z26_scene():
     for tn, tl, ts in tingliao_spots:
         build_blazing_tingliao_ding(tn, tl, ts, mat_bronze, mat_char, mat_flame, mat_smoke, c_prp, rng)
 
-    # Standing Zhou Ceremonial Sentries & Ritual Officials along perimeter galleries!
-    mat_robe = cp.make_box_pbr_mat("Z26_CeremonialRobe", "clay_plaster", scale=1.20, sat=0.35, val=0.42, rough_bias=0.14, bump_str=0.22)
-    for idx, (gx, gy, gz) in enumerate([
-        (-8.8, 7.5, 0.0), (-8.8, 11.5, 0.0), (-7.2, 14.5, 0.0),
-        (10.2, 4.5, 0.0), (10.2,  8.5, 0.0), (10.2, 12.5, 0.0), (10.2, 16.5, 0.0),
-    ]):
-        cp.add_cyl(f"SentryBody_{idx}", (gx, gy, gz), (gx, gy, gz + 1.55), 0.22, 0.16, mat_robe, c_prp, 8)
-        cp.add_cyl(f"SentryHead_{idx}", (gx, gy, gz + 1.55), (gx, gy, gz + 1.82), 0.11, 0.09, mat_bronze, c_prp, 8)
-        cp.add_cyl(f"SentryHalb_{idx}", (gx + 0.26, gy, gz), (gx + 0.26, gy, gz + 2.45), 0.018, 0.016, mat_wood, c_prp, 6)
+    # Ceremonial perimeter bronze lanterns & ritual banners (primitive stick sentries removed in v2.0!)
 
     # 21mm Dramatic Low-Angle Ceremonial Plaza Camera
     cam_d = bpy.data.cameras.new("Z26_HeroCam")

@@ -30,7 +30,7 @@ def build_p18_scene():
     rng = random.Random(11801)
 
     # Warm golden late-afternoon sunlight raking from right-front across the loess fortress wall!
-    cp.setup_overcast_hdri_world(scene, strength=0.92, rot_deg=55.0, sun_elev=19.0, sun_azim=68.0, sun_energy=5.20)
+    cp.setup_overcast_hdri_world(scene, strength=0.92, rot_deg=55.0, sun_elev=19.0, sun_azim=68.0, sun_energy=5.20, preset="golden_sun", sky_sat=0.58, sky_contrast=0.32, sun_color=(1.0, 0.86, 0.62))
     cp.setup_cinema_render(scene, samples=128, mist_start=42.0, mist_depth=190.0,
                            mist_color=(0.86, 0.82, 0.72), mist_strength=0.38, exposure=-0.04)
 
@@ -41,10 +41,10 @@ def build_p18_scene():
     c_cam = cp.make_col("P18_Camera")
 
     # World-Space BOX PBR Materials (warm sun-baked loess strata, mossy stone footing, weathered dark timber!)
-    mat_loess = cp.make_box_pbr_mat("P18_LoessStrata", "sandstone_cracks", scale=0.22, sat=0.84, val=0.72, rough_bias=0.16, bump_str=0.74, moss_tint=0.06)
-    mat_stone = cp.make_box_pbr_mat("P18_MossFooting", "mossy_stone_wall", scale=0.46, sat=0.48, val=0.68, rough_bias=0.06, bump_str=0.68, moss_tint=0.38)
-    mat_wood  = cp.make_box_pbr_mat("P18_WeathPlank",  "rough_wood", scale=0.62, sat=0.38, val=0.26, rough_bias=0.10, bump_str=0.58)
-    mat_cliff = cp.make_box_pbr_mat("P18_LoessSlope",  "brown_mud_rocks_01", scale=0.32, sat=0.76, val=0.62, rough_bias=0.14, bump_str=0.62, moss_tint=0.18)
+    mat_loess = cp.make_hero_rammed_earth_mat("P18_LoessStrata", "clay_plaster", "sandstone_cracks", scale=0.34, sat=0.72, val=0.58, ground_z=0.4, disp_scale=0.038)
+    mat_stone = cp.make_box_pbr_mat("P18_MossFooting", "mossy_stone_wall", scale=0.46, sat=0.48, val=0.64, rough_bias=0.06, bump_str=0.84, moss_tint=0.38, ao_strength=0.72, disp_scale=0.035)
+    mat_wood  = cp.make_box_pbr_mat("P18_WeathPlank",  "bark_brown_02", scale=0.62, sat=0.38, val=0.26, rough_bias=0.10, bump_str=0.80, ao_strength=0.74)
+    mat_cliff = cp.make_box_pbr_mat("P18_LoessSlope",  "stony_dirt_path", scale=0.32, sat=0.76, val=0.48, rough_bias=0.14, bump_str=0.80, moss_tint=0.18, ao_strength=0.70)
     mat_tile  = cp.make_box_pbr_mat("P18_DistTile",    "clay_roof_tiles_02", scale=0.44, sat=0.22, val=0.38, rough_bias=0.05, bump_str=0.42)
     mat_blk = bpy.data.materials.new("P18_GateShadow")
     mat_blk.use_nodes = True

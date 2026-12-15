@@ -149,14 +149,8 @@ def build_stone_barracks(name, loc, length, width, h_wall, mat_stone, mat_wood, 
 
 
 def build_zhou_sentry(name, loc, rot_z_deg, mat_armor, mat_wood, mat_bronze, col):
-    """Solemn silhouetted Zhou armored guard holding a tall bronze halberd (周代甲士)."""
-    lx, ly, lz = loc
-    cp.add_cyl(f"{name}_Legs",  (lx, ly, lz), (lx, ly, lz + 0.82), 0.16, 0.18, mat_armor, col, 8)
-    cp.add_cyl(f"{name}_Torso", (lx, ly, lz + 0.78), (lx, ly, lz + 1.48), 0.21, 0.19, mat_armor, col, 8)
-    cp.add_cyl(f"{name}_Helm",  (lx, ly, lz + 1.50), (lx, ly, lz + 1.82), 0.12, 0.08, mat_bronze, col, 8)
-    # Tall bronze Ge halberd
-    cp.add_cyl(f"{name}_Pole",  (lx + 0.24, ly - 0.10, lz), (lx + 0.24, ly - 0.10, lz + 2.45), 0.020, 0.018, mat_wood, col, 6)
-    cp.add_box(f"{name}_Ge",    (lx + 0.24, ly - 0.10, lz + 2.28), (0.32, 0.04, 0.08), (0, 0, rot_z_deg), mat_bronze, col, bevel=0.005)
+    """Disabled in v2.0 Photogrammetry Cinema Standard (zero primitive stick-figure silhouettes)."""
+    return
 
 
 def build_z25_scene():
@@ -164,9 +158,10 @@ def build_z25_scene():
     scene = bpy.context.scene
     rng = random.Random(2501)
 
-    setup_dusk_twilight_world(scene)
-    cp.setup_cinema_render(scene, samples=128, mist_start=24.0, mist_depth=125.0,
-                           mist_color=(0.36, 0.40, 0.44), mist_strength=0.52, exposure=0.14)
+    cp.setup_overcast_hdri_world(scene, strength=1.05, rot_deg=56.0, sun_elev=16.0, sun_azim=-42.0, sun_energy=1.15,
+                                 preset="dusk_twilight", sky_sat=0.58, sky_contrast=0.32, sun_color=(1.0, 0.78, 0.56))
+    cp.setup_cinema_render(scene, samples=128, mist_start=24.0, mist_depth=135.0,
+                           mist_color=(0.42, 0.45, 0.50), mist_strength=0.52, exposure=0.18)
 
     c_wal = cp.make_col("Z25_Rampart_Towers")
     c_fnd = cp.make_col("Z25_LowerFoundry")
@@ -179,15 +174,15 @@ def build_z25_scene():
     mat_blk.node_tree.nodes["Principled BSDF"].inputs["Base Color"].default_value = (0.012, 0.012, 0.014, 1.0)
     mat_blk.node_tree.nodes["Principled BSDF"].inputs["Roughness"].default_value = 0.96
 
-    # World-Space BOX PBR Materials
-    mat_earth  = cp.make_box_pbr_mat("Z25_RampartEarth",  "sandstone_cracks", scale=0.28, sat=0.72, val=0.66, rough_bias=0.12, bump_str=0.62, moss_tint=0.22)
-    mat_dirt   = cp.make_box_pbr_mat("Z25_WallWalkDirt",  "brown_mud_rocks_01", scale=0.40, sat=0.62, val=0.58, rough_bias=0.08, bump_str=0.48)
-    mat_stone  = cp.make_box_pbr_mat("Z25_BarracksStone", "mossy_stone_wall", scale=0.46, sat=0.42, val=0.72, rough_bias=0.04, bump_str=0.58, moss_tint=0.26)
-    mat_wood   = cp.make_box_pbr_mat("Z25_HeavyTimber",   "rough_wood", scale=0.54, sat=0.44, val=0.30, rough_bias=0.06, bump_str=0.48)
-    mat_thatch = cp.make_box_pbr_mat("Z25_TowerThatch",   "reed_roof_04", scale=0.50, sat=0.64, val=0.68, rough_bias=0.16, bump_str=0.65)
-    mat_bronze = cp.make_box_pbr_mat("Z25_PatinaBronze",  "green_metal_rust", scale=0.76, sat=0.72, val=0.44, metallic=0.76, rough_bias=-0.16, bump_str=0.36)
-    mat_armor  = cp.make_box_pbr_mat("Z25_LeatherArmor",  "rust_coarse_01", scale=1.20, sat=0.48, val=0.22, rough_bias=0.04, bump_str=0.32)
-    mat_mtn    = cp.make_box_pbr_mat("Z25_DuskValley",    "rock_wall_08", scale=0.05, sat=0.42, val=0.26, hue=0.56, rough_bias=0.18, bump_str=0.48, moss_tint=0.65)
+    # v2.0 True Photogrammetry World-Space BOX PBR Materials
+    mat_earth  = cp.make_hero_rammed_earth_mat("Z25_RampartEarth", "clay_plaster", "sandstone_cracks", scale=0.32, sat=0.72, val=0.56, ground_z=0.5, disp_scale=0.042)
+    mat_dirt   = cp.make_box_pbr_mat("Z25_WallWalkDirt",  "stony_dirt_path", scale=0.42, sat=0.60, val=0.48, rough_bias=0.04, bump_str=0.80, ao_strength=0.72)
+    mat_stone  = cp.make_box_pbr_mat("Z25_BarracksStone", "mossy_stone_wall", scale=0.46, sat=0.42, val=0.64, rough_bias=0.04, bump_str=0.86, moss_tint=0.30, ao_strength=0.72, disp_scale=0.036)
+    mat_wood   = cp.make_box_pbr_mat("Z25_HeavyTimber",   "bark_brown_02", scale=0.54, sat=0.40, val=0.26, rough_bias=0.06, bump_str=0.80, ao_strength=0.74)
+    mat_thatch = cp.make_box_pbr_mat("Z25_TowerThatch",   "reed_roof_04", scale=0.50, sat=0.64, val=0.48, rough_bias=0.14, bump_str=0.95, ao_strength=0.74, disp_scale=0.055)
+    mat_bronze = cp.make_sculpted_bronze_mat("Z25_PatinaBronze")
+    mat_armor  = cp.make_box_pbr_mat("Z25_LeatherArmor",  "rust_coarse_01", scale=1.20, sat=0.48, val=0.22, rough_bias=0.04, bump_str=0.42)
+    mat_mtn    = cp.make_box_pbr_mat("Z25_DuskValley",    "mud_forest", scale=0.14, sat=0.48, val=0.34, rough_bias=0.14, bump_str=0.68, moss_tint=0.68, ao_strength=0.48)
     mat_char, mat_flame, mat_smoke = cp.make_fire_and_charcoal_mats("Z25")
 
     cc0 = cp.CC0Library()

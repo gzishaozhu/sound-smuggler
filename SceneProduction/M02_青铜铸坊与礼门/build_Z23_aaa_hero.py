@@ -140,9 +140,10 @@ def build_z23_scene():
     scene = bpy.context.scene
     rng = random.Random(2301)
 
-    cp.setup_overcast_hdri_world(scene, strength=1.45, rot_deg=126.0, sun_elev=36.0, sun_azim=132.0, sun_energy=1.55)
-    cp.setup_cinema_render(scene, samples=128, mist_start=26.0, mist_depth=115.0,
-                           mist_color=(0.76, 0.80, 0.81), mist_strength=0.48, exposure=0.04)
+    cp.setup_overcast_hdri_world(scene, strength=1.22, rot_deg=64.0, sun_elev=36.0, sun_azim=-34.0, sun_energy=1.45,
+                                 preset="overcast_clouds", sky_sat=0.32, sky_contrast=0.34)
+    cp.setup_cinema_render(scene, samples=128, mist_start=26.0, mist_depth=125.0,
+                           mist_color=(0.64, 0.68, 0.68), mist_strength=0.48, exposure=0.04)
 
     c_plz = cp.make_col("Z23_Plaza_Terrace")
     c_roy = cp.make_col("Z23_RoyalCitadel_Stairs")
@@ -151,15 +152,15 @@ def build_z23_scene():
     c_nat = cp.make_col("Z23_Mountains_CC0")
     c_cam = cp.make_col("Z23_Camera")
 
-    # World-Space BOX PBR Materials
-    mat_flag   = cp.make_box_pbr_mat("Z23_PlazaFlagstone", "monastery_stone_floor", scale=0.38, sat=0.48, val=0.76, rough_bias=0.02, bump_str=0.48, wet_puddle=0.22, moss_tint=0.20)
-    mat_stone  = cp.make_box_pbr_mat("Z23_CycloStone",     "mossy_stone_wall", scale=0.36, sat=0.46, val=0.84, rough_bias=0.02, bump_str=0.58, moss_tint=0.28)
-    mat_earth  = cp.make_box_pbr_mat("Z23_CitadelEarth",   "sandstone_cracks", scale=0.22, sat=0.74, val=0.58, rough_bias=0.14, bump_str=0.62, moss_tint=0.24)
-    mat_wood   = cp.make_box_pbr_mat("Z23_DarkTimber",     "rough_wood", scale=0.52, sat=0.46, val=0.32, rough_bias=0.06, bump_str=0.48)
-    mat_thatch = cp.make_box_pbr_mat("Z23_RoyalThatch",    "reed_roof_04", scale=0.44, sat=0.68, val=0.80, rough_bias=0.15, bump_str=0.62)
-    mat_bronze = cp.make_box_pbr_mat("Z23_AcousticBronze", "green_metal_rust", scale=0.58, sat=0.66, val=0.48, metallic=0.74, rough_bias=-0.16, bump_str=0.36)
-    mat_cloth  = cp.make_box_pbr_mat("Z23_ZhouBanner",     "clay_plaster", scale=1.20, sat=0.62, val=0.68, hue=0.48, rough_bias=0.18, bump_str=0.25)
-    mat_mtn    = cp.make_box_pbr_mat("Z23_MistMountain",   "rock_wall_08", scale=0.05, sat=0.55, val=0.38, hue=0.55, rough_bias=0.18, bump_str=0.48, moss_tint=0.72)
+    # v2.0 True Photogrammetry World-Space BOX PBR Materials
+    mat_flag   = cp.make_box_pbr_mat("Z23_PlazaFlagstone", "monastery_stone_floor", scale=0.40, sat=0.42, val=0.58, rough_bias=-0.06, bump_str=0.76, wet_puddle=0.28, moss_tint=0.22, ao_strength=0.72, disp_scale=0.022)
+    mat_stone  = cp.make_box_pbr_mat("Z23_CycloStone",     "mossy_stone_wall", scale=0.38, sat=0.42, val=0.64, rough_bias=0.02, bump_str=0.84, moss_tint=0.34, ao_strength=0.72, disp_scale=0.036)
+    mat_earth  = cp.make_hero_rammed_earth_mat("Z23_CitadelEarth", "clay_plaster", "sandstone_cracks", scale=0.28, sat=0.72, val=0.56, ground_z=2.0, disp_scale=0.042)
+    mat_wood   = cp.make_box_pbr_mat("Z23_DarkTimber",     "bark_brown_02", scale=0.52, sat=0.40, val=0.26, rough_bias=0.06, bump_str=0.80, ao_strength=0.74)
+    mat_thatch = cp.make_box_pbr_mat("Z23_RoyalThatch",    "reed_roof_04", scale=0.46, sat=0.66, val=0.48, rough_bias=0.14, bump_str=0.95, ao_strength=0.74, disp_scale=0.055)
+    mat_bronze = cp.make_sculpted_bronze_mat("Z23_AcousticBronze")
+    mat_cloth  = cp.make_box_pbr_mat("Z23_ZhouBanner",     "clay_plaster", scale=1.20, sat=0.60, val=0.52, hue=0.48, rough_bias=0.18, bump_str=0.45, ao_strength=0.65)
+    mat_mtn    = cp.make_box_pbr_mat("Z23_MistMountain",   "mud_forest", scale=0.14, sat=0.52, val=0.44, rough_bias=0.14, bump_str=0.68, moss_tint=0.72, ao_strength=0.48)
     mat_char, mat_flame, mat_smoke = cp.make_fire_and_charcoal_mats("Z23")
 
     # Dark foundry chimney smoke material

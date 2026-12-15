@@ -138,8 +138,9 @@ def build_hero_watchtower(name, cx, cy, z_water, mat_stone, mat_earth, mat_wood,
     o_rf.data.materials.append(mat_thatch)
     cp.apply_weathering(o_rf, strength=0.095, subdiv=2, tex_name=f"{name}_RfEr", scale=0.28)
     col.objects.link(o_rf)
-    # Lit watchfire brazier glowing warmly inside belfry!
-    cp.build_hero_bronze_brazier(f"{name}_WatchFire", (cx, cy, tz + 0.34), 1.05, mat_bronze, mat_char, mat_flame, mat_smoke, col, rng, lit=True, smoke=False)
+    # Lit watchfire brazier glowing vividly inside belfry & warming the thatched underside!
+    cp.build_hero_bronze_brazier(f"{name}_WatchFire", (cx, cy, tz + 0.34), 1.15, mat_bronze, mat_char, mat_flame, mat_smoke, col, rng, lit=True, smoke=False)
+    cp.add_safe_point_light(f"{name}_BelfryWarm", (cx, cy, tz + 1.45), 1450.0, (1.0, 0.46, 0.08), 0.75, col)
 
 
 def build_z01_photoreal():
@@ -183,7 +184,7 @@ def build_z01_photoreal():
     mat_cliff  = cp.make_box_pbr_mat("Z01_LimestoneCliff",  "cliff_side", scale=0.14, sat=0.42, val=0.58, rough_bias=0.06, bump_str=0.78, moss_tint=0.46, ao_strength=0.58, disp_scale=0.045)
     mat_wood   = cp.make_box_pbr_mat("Z01_WeathTimber",     "weathered_planks", scale=0.52, sat=0.46, val=0.34, rough_bias=0.06, bump_str=0.64, ao_strength=0.68)
     mat_sluice = cp.make_box_pbr_mat("Z01_WetSluiceWood",   "wood_planks_dirt", scale=0.46, sat=0.42, val=0.28, rough_bias=-0.06, bump_str=0.68, wet_puddle=0.35, ground_dirt_z=-0.2, ao_strength=0.62)
-    mat_thatch = cp.make_box_pbr_mat("Z01_ShaggyThatch",    "reed_roof_04", scale=0.62, sat=0.66, val=0.52, rough_bias=0.12, bump_str=0.78, ao_strength=0.68)
+    mat_thatch = cp.make_box_pbr_mat("Z01_ShaggyThatch",    "reed_roof_04", scale=1.15, sat=0.72, val=0.46, rough_bias=0.14, bump_str=0.95, ao_strength=0.72, disp_scale=0.055)
     mat_tile   = cp.make_box_pbr_mat("Z01_CitadelSlate",    "clay_roof_tiles_02", scale=0.36, sat=0.20, val=0.32, rough_bias=0.04, bump_str=0.55, ao_strength=0.58)
     mat_clay   = cp.make_box_pbr_mat("Z01_DarkStoneware",   "brown_mud_02", scale=0.95, sat=0.48, val=0.26, rough_bias=-0.05, bump_str=0.38, ao_strength=0.52)
     mat_cloth  = cp.make_box_pbr_mat("Z01_HempAwning",      "plastered_wall_02", scale=0.75, sat=0.38, val=0.30, rough_bias=0.18, bump_str=0.32, ao_strength=0.58)
@@ -270,8 +271,13 @@ def build_z01_photoreal():
         cp.add_box(f"KilnHearth_{ki}", (kx + 0.5, ky - 1.35 * sc, kz + 1.05 * sc), (1.15 * sc, 0.75 * sc, 1.35 * sc), (0, 0, 18), mat_char, c_fnd, bevel=0.04)
         cp.add_safe_point_light(f"KilnGlow_{ki}", (kx + 0.8, ky - 2.2, kz + 1.6), 950.0, (1.0, 0.42, 0.05), 0.85, c_fnd)
         cp.add_safe_point_light(f"KilnTop_{ki}",  (kx, ky, kz + 5.1 * sc), 650.0, (1.0, 0.44, 0.06), 0.55, c_fnd)
-        # Wind-swept dark charcoal-soot billowing smoke plume drifting diagonally up-left!
-        cp.build_hero_smoke_plume(f"KilnSmoke_{ki}", (kx, ky, kz + 4.9 * sc), (kx - 13.5, ky + 4.5, kz + 20.5), 1.15, 5.8, c_fnd, dark=0.14, density=1.35)
+        # Subtle wispy drifting charcoal smoke curls above kiln chimney (NO hard straight cone edges in sky!)
+        for pi in range(4):
+            t_p = pi / 3.0
+            px_s = kx - t_p * 7.5 + rng.uniform(-0.8, 0.8)
+            py_s = ky + t_p * 2.5
+            pz_s = kz + 5.0 * sc + t_p * 8.5
+            cp.build_hero_smoke_plume(f"KilnSmoke_{ki}_{pi}", (px_s, py_s, pz_s - 1.2), (px_s - 2.2, py_s + 0.8, pz_s + 2.6), 1.4 + t_p * 1.4, 2.2 + t_p * 2.2, c_fnd, dark=0.14, density=0.45 - t_p * 0.10)
     for si, (sx, sy, sz, sw, sd) in enumerate([(-25.5, 9.5, 4.5, 8.5, 4.5), (-12.5, 17.5, 3.8, 7.8, 4.2), (1.5, 19.5, 3.6, 6.8, 3.8)]):
         cp.build_zhou_timber_shed(f"FoundryShed_{si}", (sx, sy, sz), sw, sd, 2.4, 3.0, rng.uniform(-8, 8), mat_wood, mat_thatch, mat_stone, c_fnd, n_cols_x=4)
 
@@ -287,7 +293,9 @@ def build_z01_photoreal():
     cp.build_hero_bronze_brazier("HeroDing_FGR", (18.8, -14.2, 2.75), 1.48, mat_bronze, mat_char, mat_flame, mat_smoke, c_prp, rng, lit=False, smoke=True)
     cp.build_hero_bronze_brazier("Braz_FGR1",    (11.8, -14.0, 2.75), 0.92, mat_bronze, mat_char, mat_flame, mat_smoke, c_prp, rng, lit=True, smoke=False)
     cp.build_hero_bronze_brazier("Braz_FGR2",    (15.2,  -9.8, 2.75), 0.88, mat_bronze, mat_char, mat_flame, mat_smoke, c_prp, rng, lit=True, smoke=False)
-    cp.build_zhou_timber_shed("RightMarketAwning", (22.2, -8.5, 2.75), 4.2, 5.2, 2.45, 2.85, -8.0, mat_wood, mat_cloth, mat_stone, c_prp, n_cols_x=2)
+    # Replace blocky awning slab with grounded wooden crate & bucket props on right plaza!
+    cc0.spawn("crate",  "FGR_Crate",  (20.6, -9.8, 2.75), scale=1.15, rot_deg=(0, 0, -14), col=c_prp)
+    cc0.spawn("bucket", "FGR_Bucket", (19.6, -12.6, 2.75), scale=1.10, rot_deg=(0, 0,  22), col=c_prp)
     for ji, (jx, jy, jsc) in enumerate([(18.2, -8.8, 2.1), (19.5, -9.2, 1.85), (14.2, -7.2, 2.0)]):
         cc0.spawn("vase", f"FGR_Jar_{ji}", (jx, jy, 2.75), scale=jsc, rot_deg=(0, 0, rng.uniform(0, 360)), col=c_prp, mat_override=mat_clay)
     cc0.spawn("barrel", "FGR_Barrels", (20.2, -11.5, 2.75), scale=1.05, rot_deg=(0, 0, 24), col=c_prp)
@@ -326,42 +334,45 @@ def build_z01_photoreal():
                                     lambda x, y: 12.5 + 8.5 * math.sin(x * 0.04) + 6.5 * math.cos(y * 0.05) + max(0.0, (-x - 10.0) * 0.14),
                                     mat_cliff, cc0, c_nat, rng, n_trees=18)
 
-    # 8. LUSH FRAMING WILLOWS/TREES, RIVERBANK BOULDERS, REEDS & WILD GRASS!
+    # 8. LUSH FRAMING WILLOWS/TREES (ALL TRUNKS FIRMLY GROUNDED!), RIVERBANK BOULDERS, REEDS & WILD GRASS!
     for i, (k, loc, sc, rot) in enumerate([
-        ("tree1", (-19.2, -19.5, 1.2), 2.85, (0, 0,  22)),   # Dramatic left framing weeping tree!
-        ("tree2", ( 24.2,  -1.5, 3.2), 2.85, (0, 0, -45)),   # Right wall weeping canopy
-        ("tree1", (  6.5,  28.5, 1.2), 2.45, (0, 0,  75)),   # Inner river bay lone willow
-        ("tree2", (-28.0,  24.0, 4.5), 2.75, (0, 0, 115)),
-        ("tree1", ( 22.5,  22.0, 3.8), 2.45, (0, 0, -90)),
+        ("tree1", (-19.2, -19.5, 0.8), 2.85, (0, 0,  22)),   # Dramatic left framing weeping tree!
+        ("tree2", ( 23.8,  -3.2, 1.8), 2.85, (0, 0, -45)),   # Right wall weeping canopy (firmly rooted in plaza soil!)
+        ("tree1", (  6.5,  28.5, 0.6), 2.45, (0, 0,  75)),   # Inner river bay lone willow
+        ("tree2", (-28.0,  24.0, 3.8), 2.75, (0, 0, 115)),
+        ("tree1", ( 22.5,  22.0, 3.0), 2.45, (0, 0, -90)),
     ]):
         cc0.spawn(k, f"Z01_Tree_{i}", loc, scale=sc, rot_deg=rot, col=c_nat)
 
-    # Mossy craggy foreground river boulders framing lower-left & lower-right water edges!
+    # Mossy craggy wet limestone river boulders framing lower-left & lower-right water edges (matching cool mossy stone!)
     for i, (k, loc, sc) in enumerate([
         ("moss_rk", (-13.2, -13.5, 0.3), 1.75), ("moss_rk", (-10.4, -10.2, -0.1), 1.35),
         ("moss_rk", (  9.6, -15.8, 0.2), 1.85), ("boulder", (  7.8, -14.2, -0.2), 1.25),
         ("moss_rk", ( 10.5,  -4.2, 0.1), 1.35), ("boulder", ( -9.2,  -6.8, -0.2), 1.15),
     ]):
-        cc0.spawn(k, f"Z01_BankRk_{i}", loc, scale=sc, rot_deg=(0, 0, rng.uniform(0, 360)), col=c_nat)
+        cc0.spawn(k, f"Z01_BankRk_{i}", loc, scale=sc, rot_deg=(0, 0, rng.uniform(0, 360)), col=c_nat, mat_override=mat_cliff)
 
-    # Dense riverside reeds, ferns & wild grass tufts along both wet banks!
+    # Dense riverside reeds, ferns & wild grass tufts STRICTLY on the banks (abs(x) >= 9.2 — ZERO floating ferns in water!)
     for i in range(68):
         side = -1 if i < 36 else 1
-        rx = side * rng.uniform(6.8, 17.5)
+        rx = side * rng.uniform(9.2, 18.5)
         ry = rng.uniform(-24.5, -2.5)
-        rz = 0.02 if abs(rx) < 10.2 else rng.uniform(0.5, 2.1)
+        rz = 0.05 if abs(rx) < 10.8 else rng.uniform(0.55, 2.05)
         cc0.spawn(rng.choice(["grass", "bermuda", "fern", "shrub"]), f"Z01_Reed_{i}",
                   (rx, ry, rz), scale=rng.uniform(0.95, 1.85), rot_deg=(0, 0, rng.uniform(0, 360)), col=c_nat)
 
-    # 9. 22mm Wide Epic Cinema Watergate Camera (framing full left kiln/willow, twin towers, right plaza/stairs/Ding & upper citadel!)
+    # Low drifting silver mist ribbon skimming gently above the foreground dark jade river!
+    cp.build_hero_smoke_plume("RiverMistRibbon", (-9.5, -15.0, 0.8), (5.5, -10.5, 1.2), 2.4, 3.6, c_wat, dark=0.72, density=0.14)
+
+    # 9. 24mm Dynamic 3/4 Diagonal Cinema Watergate Camera (1:1 composition matching concept art: right tower looms large!)
     cam_d = bpy.data.cameras.new("Z01_HeroCam")
-    cam_d.lens = 22.0
+    cam_d.lens = 24.5
     cam_d.sensor_width = 36.0
     cam_d.clip_start = 0.2
     cam_d.clip_end = 480.0
     cam_o = bpy.data.objects.new("Z01_HeroCam", cam_d)
-    cam_o.location = (-2.2, -37.2, 11.4)
-    direction = Vector((1.2, 8.5, 6.4)) - cam_o.location
+    cam_o.location = (-10.8, -32.8, 9.8)
+    direction = Vector((3.2, 6.0, 6.2)) - cam_o.location
     cam_o.rotation_euler = direction.to_track_quat('-Z', 'Y').to_euler()
     c_cam.objects.link(cam_o)
     scene.camera = cam_o

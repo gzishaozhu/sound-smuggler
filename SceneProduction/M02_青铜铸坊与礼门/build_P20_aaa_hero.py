@@ -31,7 +31,7 @@ def build_p20_scene():
     rng = random.Random(12001)
 
     # Bright cool overcast sky OUTSIDE the tunnel so crisp daylight shafts pour down ONLY through the 3 skylight grates!
-    cp.setup_overcast_hdri_world(scene, strength=3.40, rot_deg=115.0, sun_elev=72.0, sun_azim=150.0, sun_energy=4.80)
+    cp.setup_overcast_hdri_world(scene, strength=3.40, rot_deg=115.0, sun_elev=72.0, sun_azim=150.0, sun_energy=4.80, preset="overcast_clouds", sky_sat=0.30, sky_contrast=0.30)
     cp.setup_cinema_render(scene, samples=128, mist_start=16.0, mist_depth=64.0,
                            mist_color=(0.48, 0.50, 0.46), mist_strength=0.32, exposure=0.45)
 
@@ -42,11 +42,11 @@ def build_p20_scene():
     c_cam = cp.make_col("P20_Camera")
 
     # World-Space BOX PBR Materials (warm damp earthy mossy stone, matte wet curb flagstones, dark rough timber, verdigris bronze!)
-    mat_vault  = cp.make_box_pbr_mat("P20_WetVaultStone", "mossy_stone_wall", scale=0.46, sat=0.62, val=0.88, rough_bias=0.06, bump_str=0.68, wet_puddle=0.14, moss_tint=0.42)
-    mat_curb   = cp.make_box_pbr_mat("P20_WetCurbFlag",   "monastery_stone_floor", scale=0.48, sat=0.58, val=0.84, rough_bias=0.02, bump_str=0.54, wet_puddle=0.22, moss_tint=0.38)
-    mat_bed    = cp.make_box_pbr_mat("P20_StreamBed",     "brown_mud_rocks_01", scale=0.48, sat=0.64, val=0.62, rough_bias=-0.04, bump_str=0.58, wet_puddle=0.35, moss_tint=0.30)
-    mat_wood   = cp.make_box_pbr_mat("P20_DampTimber",    "rough_wood", scale=0.58, sat=0.48, val=0.38, rough_bias=0.04, bump_str=0.54)
-    mat_bronze = cp.make_box_pbr_mat("P20_PatinaBracket", "green_metal_rust", scale=0.78, sat=0.78, val=0.48, metallic=0.76, rough_bias=-0.12, bump_str=0.38)
+    mat_vault  = cp.make_box_pbr_mat("P20_WetVaultStone", "mossy_stone_wall", scale=0.46, sat=0.62, val=0.64, rough_bias=0.06, bump_str=0.84, wet_puddle=0.14, moss_tint=0.42, ao_strength=0.72, disp_scale=0.035)
+    mat_curb   = cp.make_box_pbr_mat("P20_WetCurbFlag",   "monastery_stone_floor", scale=0.48, sat=0.58, val=0.56, rough_bias=0.02, bump_str=0.76, wet_puddle=0.22, moss_tint=0.38, ao_strength=0.72, disp_scale=0.022)
+    mat_bed    = cp.make_box_pbr_mat("P20_StreamBed",     "stony_dirt_path", scale=0.48, sat=0.64, val=0.48, rough_bias=-0.04, bump_str=0.80, wet_puddle=0.35, moss_tint=0.30, ao_strength=0.70)
+    mat_wood   = cp.make_box_pbr_mat("P20_DampTimber",    "bark_brown_02", scale=0.58, sat=0.48, val=0.26, rough_bias=0.04, bump_str=0.80, ao_strength=0.74)
+    mat_bronze = cp.make_sculpted_bronze_mat("P20_PatinaBracket")
     mat_iron   = cp.make_box_pbr_mat("P20_GrateIron",     "rusty_metal_02", scale=0.85, sat=0.28, val=0.22, metallic=0.82, rough_bias=-0.04, bump_str=0.42)
     mat_water  = cp.make_clear_shallow_water_mat("P20_CulvertStream", ripple_center=None, ripple_amp=0.38)
 
