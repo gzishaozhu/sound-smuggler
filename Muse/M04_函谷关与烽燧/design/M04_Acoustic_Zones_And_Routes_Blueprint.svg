@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 1120" width="920" height="1120">
+  <rect width="920" height="1120" fill="#0d1117"/>
+  <text x="460" y="42" fill="#fde68a" font-family="Microsoft YaHei, sans-serif" font-size="22" font-weight="bold" text-anchor="middle">M04 函谷关与烽燧 · Unity 流式分块与声学地表分区蓝图 (460m × 560m)</text>
+  <text x="460" y="68" fill="#94a3b8" font-family="Microsoft YaHei, sans-serif" font-size="13" text-anchor="middle">DryStone 干青石 | ShallowWater 浅水寒涧 | Metal 青铜导声槽 | Wood 绝壁悬栈 · 含 3 条独立路线与 60s 余波警戒双撤离捷径</text>
+
+  <!-- Canyon Cliffs Silhouette -->
+  <path d="M 40 90 L 320 90 L 340 280 L 310 520 L 350 760 L 330 980 L 40 980 Z" fill="#18212b" stroke="#2d3b4d" stroke-width="2"/>
+  <path d="M 880 90 L 600 90 L 580 280 L 610 520 L 570 760 L 590 980 L 880 980 Z" fill="#18212b" stroke="#2d3b4d" stroke-width="2"/>
+
+  <!-- Ground Acoustic Surface: ShallowWater Stream -->
+  <path d="M 380 950 C 370 820, 410 720, 395 580 C 385 520, 410 460, 420 430" fill="none" stroke="#38bdf8" stroke-width="18" stroke-linecap="round" opacity="0.55"/>
+  <!-- Ground Acoustic Surface: DryStone Qin Straight Road -->
+  <path d="M 460 970 C 480 840, 440 720, 465 560 C 480 430, 455 300, 465 130" fill="none" stroke="#94a3b8" stroke-width="24" stroke-linecap="round" opacity="0.45"/>
+
+  <!-- Route 1: Main Pass Highway (Solid Amber) -->
+  <path d="M 460 960 C 478 830, 442 710, 465 560 C 478 430, 455 300, 465 140" fill="none" stroke="#f59e0b" stroke-width="3.5" stroke-dasharray="10,5"/>
+  <!-- Route 2: West Cliff Stealth Plankway (Wood - Green) -->
+  <path d="M 410 760 L 330 680 L 295 540 L 265 400 L 220 330 L 315 280" fill="none" stroke="#4ade80" stroke-width="4"/>
+  <!-- Route 3: East Ridge Climbing Great Wall & High Arch Bridge (Purple) -->
+  <path d="M 315 280 L 635 285 L 745 225" fill="none" stroke="#c084fc" stroke-width="4.5"/>
+  <path d="M 595 620 L 620 510 L 638 405 L 650 315 L 745 225" fill="none" stroke="#c084fc" stroke-width="3.5" stroke-dasharray="7,4"/>
+  <!-- Lv.1 Aftershock One-Way Escape Shortcut (East Cliff Plankway Z26-Z27 - Red) -->
+  <path d="M 520 350 L 595 450 L 588 575 L 555 710" fill="none" stroke="#f87171" stroke-width="4" stroke-dasharray="8,4"/>
+
+  <!-- Key Landmarks & Metal Acoustic Conductors -->
+  <g font-family="Microsoft YaHei, sans-serif" font-size="12" fill="#f8fafc">
+    <rect x="405" y="925" width="110" height="32" rx="6" fill="#1e293b" stroke="#fde68a" stroke-width="1.5"/>
+    <text x="460" y="946" text-anchor="middle">Z01 关南秦驿大营</text>
+
+    <rect x="330" y="835" width="115" height="28" rx="6" fill="#0f2940" stroke="#38bdf8" stroke-width="1.5"/>
+    <text x="387" y="854" text-anchor="middle">Z28 青铜逃生水闸</text>
+
+    <rect x="405" y="745" width="115" height="28" rx="6" fill="#1e293b" stroke="#fde68a" stroke-width="1.5"/>
+    <text x="462" y="764" text-anchor="middle">Z03 南外关验声门</text>
+
+    <rect x="392" y="615" width="142" height="32" rx="6" fill="#132a24" stroke="#2dd4bf" stroke-width="2"/>
+    <text x="463" y="636" text-anchor="middle">Z05 传声双阙 [Metal]</text>
+
+    <rect x="392" y="425" width="146" height="34" rx="6" fill="#132a24" stroke="#2dd4bf" stroke-width="2"/>
+    <text x="465" y="447" text-anchor="middle">Z15 瓮城阵拍场 [NPC08]</text>
+
+    <rect x="382" y="315" width="166" height="38" rx="6" fill="#2a2011" stroke="#f59e0b" stroke-width="2.5"/>
+    <text x="465" y="339" text-anchor="middle" fill="#fde68a" font-weight="bold">Z17 函谷主更鼓重台</text>
+
+    <rect x="612" y="458" width="162" height="32" rx="6" fill="#102a1d" stroke="#4ade80" stroke-width="2"/>
+    <text x="693" y="479" text-anchor="middle">Z19 竹简石窟 [NPC09安全区]</text>
+
+    <rect x="135" y="312" width="135" height="30" rx="6" fill="#132a24" stroke="#2dd4bf" stroke-width="1.8"/>
+    <text x="202" y="332" text-anchor="middle">Z13 西脊青铜巨号</text>
+
+    <rect x="180" y="258" width="155" height="32" rx="6" fill="#3a1919" stroke="#f87171" stroke-width="2"/>
+    <text x="257" y="279" text-anchor="middle">Z14 西脊烽台 [NPC07]</text>
+
+    <rect x="665" y="202" width="175" height="36" rx="6" fill="#3a1919" stroke="#f97316" stroke-width="2.5"/>
+    <text x="752" y="225" text-anchor="middle" fill="#fed7aa" font-weight="bold">Z23 +76m 最高主烽燧</text>
+
+    <rect x="395" y="135" width="140" height="32" rx="6" fill="#1e293b" stroke="#93c5fd" stroke-width="2"/>
+    <text x="465" y="156" text-anchor="middle">Z24 关北望秦黑铁巨闸</text>
+  </g>
+
+  <!-- Legend Box -->
+  <rect x="40" y="1005" width="840" height="92" rx="8" fill="#161b22" stroke="#30363d" stroke-width="1.5"/>
+  <text x="60" y="1032" fill="#fde68a" font-family="Microsoft YaHei, sans-serif" font-size="14" font-weight="bold">声学地表与路线图例（已全部导出至 8 个 Unity Y-Up GLB 分块）</text>
+  <line x1="60" y1="1055" x2="105" y2="1055" stroke="#f59e0b" stroke-width="3.5" stroke-dasharray="8,4"/>
+  <text x="115" y="1060" fill="#e2e8f0" font-family="Microsoft YaHei, sans-serif" font-size="12">主干战道 (DryStone 宽≥12m)</text>
+  <line x1="305" y1="1055" x2="350" y2="1055" stroke="#4ade80" stroke-width="4"/>
+  <text x="360" y="1060" fill="#e2e8f0" font-family="Microsoft YaHei, sans-serif" font-size="12">西崖潜行悬栈 (Wood 护栏0.95m)</text>
+  <line x1="595" y1="1055" x2="640" y2="1055" stroke="#f87171" stroke-width="4" stroke-dasharray="8,4"/>
+  <text x="650" y="1060" fill="#e2e8f0" font-family="Microsoft YaHei, sans-serif" font-size="12">60s 余波单向快撤线 (Z26→Z27)</text>
+  <line x1="60" y1="1082" x2="105" y2="1082" stroke="#38bdf8" stroke-width="8" opacity="0.7"/>
+  <text x="115" y="1086" fill="#e2e8f0" font-family="Microsoft YaHei, sans-serif" font-size="12">寒涧涉水区 (ShallowWater 1.55x噪)</text>
+  <rect x="305" y="1073" width="45" height="14" rx="3" fill="#132a24" stroke="#2dd4bf" stroke-width="1.5"/>
+  <text x="360" y="1086" fill="#e2e8f0" font-family="Microsoft YaHei, sans-serif" font-size="12">青铜导声/传音件 (Metal 1.80x噪)</text>
+  <line x1="595" y1="1082" x2="640" y2="1082" stroke="#c084fc" stroke-width="4"/>
+  <text x="650" y="1086" fill="#e2e8f0" font-family="Microsoft YaHei, sans-serif" font-size="12">高空烽燧传警链 (Z14→Z21→Z23)</text>
+</svg>

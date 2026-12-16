@@ -1,0 +1,420 @@
+{
+  "matrix_id": "M04",
+  "matrix_name": "函谷关与烽燧",
+  "chapter": "第06大章《函谷更鼓》",
+  "world_bounds_meters": {
+    "width_x": 460.0,
+    "length_y": 560.0,
+    "elevation_range_z": [
+      -6.0,
+      82.0
+    ]
+  },
+  "coordinate_note": "GLB files are exported Y-up (Unity standard). Use unity_xyz directly in Unity scenes.",
+  "playability_audit": {
+    "main_battle_corridor_min_width_m": 12.0,
+    "requirement_min_width_m": 4.0,
+    "main_gate_clearance_height_m": 11.4,
+    "requirement_min_height_m": 3.5,
+    "doorway_buffer_depth_m": 4.2,
+    "requirement_doorway_buffer_m": 3.0,
+    "upper_plankway_parapet_height_m": 0.95,
+    "requirement_parapet_range_m": [
+      0.9,
+      1.05
+    ],
+    "independent_routes_count": 3,
+    "one_way_aftershock_shortcuts_count": 2,
+    "audit_passed": true
+  },
+  "ground_acoustic_surface_zones": [
+    {
+      "surface_tag": "DryStone",
+      "footstep_noise_multiplier": 1.0,
+      "materials": [
+        "M04_Ashlar",
+        "M04_Monolith",
+        "M04_MonolithLight",
+        "M04_WetRoad",
+        "M04_Cliff"
+      ],
+      "coverage": "南口秦驿、主干秦直道驰道、外关与瓮城石坪、东西城垣与烽台"
+    },
+    {
+      "surface_tag": "ShallowWater",
+      "footstep_noise_multiplier": 1.55,
+      "materials": [
+        "M04_Water"
+      ],
+      "coverage": "谷底寒涧水脉（Z02-Z08）、东崖雨幕水潭（Z19）、南关逃生水闸暗渠（Z28）"
+    },
+    {
+      "surface_tag": "Metal",
+      "footstep_noise_multiplier": 1.8,
+      "materials": [
+        "M04_Verdigris",
+        "M04_CastBronze",
+        "M04_BlackIron"
+      ],
+      "coverage": "大瓮城十字青铜导声槽（Z15）、传声双阙青铜号座（Z05）、主楼下青铜声闸（Z18）、关北黑铁闸门（Z24）"
+    },
+    {
+      "surface_tag": "Wood",
+      "footstep_noise_multiplier": 1.25,
+      "materials": [
+        "M04_Timber",
+        "M04_Planks"
+      ],
+      "coverage": "西绝壁 180m 悬空插梁栈道（Z09-Z10）、东绝壁 170m 快撤悬栈（Z27）、主更鼓木构重台（Z17）"
+    }
+  ],
+  "chapter_06_npcs": [
+    {
+      "npc_id": "E02_NPC07",
+      "name": "烽燧振旗者",
+      "role": "远程旗鼓传警与狼烟联动节点",
+      "landmark": "Z14 西脊烽燧前哨台 / Z22 校旗坪",
+      "position": {
+        "blender_xyz": [
+          -86.0,
+          388.0,
+          56.5
+        ],
+        "unity_xyz": [
+          -86.0,
+          56.5,
+          388.0
+        ]
+      },
+      "alert_radius_m": 65.0
+    },
+    {
+      "npc_id": "E02_NPC08",
+      "name": "咸阳阵拍将",
+      "role": "核心精英/两短一长更鼓阵拍节律掌控者",
+      "landmark": "Z15 函谷大瓮城与咸阳阵拍校场 / Z17 主更鼓重台",
+      "position": {
+        "blender_xyz": [
+          -10.8,
+          315.0,
+          2.2
+        ],
+        "unity_xyz": [
+          -10.8,
+          2.2,
+          315.0
+        ]
+      },
+      "rhythm_pattern": "两短一长 (Short-Short-Long)"
+    },
+    {
+      "npc_id": "E02_NPC09",
+      "name": "印声藏书人",
+      "role": "中立安全支援位（竹简印声解读与潜行补给点）",
+      "landmark": "Z19 东悬崖雨幕与竹简印声石窟",
+      "position": {
+        "blender_xyz": [
+          62.0,
+          294.0,
+          8.0
+        ],
+        "unity_xyz": [
+          62.0,
+          8.0,
+          294.0
+        ]
+      },
+      "is_safe_zone": true
+    }
+  ],
+  "acoustic_conductors": [
+    {
+      "id": "AC01",
+      "name": "传声双阙青铜四向巨号",
+      "landmark": "Z05",
+      "position": {
+        "blender_xyz": [
+          29.18,
+          195.0,
+          19.5
+        ],
+        "unity_xyz": [
+          29.18,
+          19.5,
+          195.0
+        ]
+      },
+      "range_m": 120.0
+    },
+    {
+      "id": "AC02",
+      "name": "西脊青铜传声巨号台",
+      "landmark": "Z13",
+      "position": {
+        "blender_xyz": [
+          -111.0,
+          352.0,
+          48.2
+        ],
+        "unity_xyz": [
+          -111.0,
+          48.2,
+          352.0
+        ]
+      },
+      "range_m": 180.0
+    },
+    {
+      "id": "AC03",
+      "name": "大瓮城十字青铜导声地槽",
+      "landmark": "Z15",
+      "position": {
+        "blender_xyz": [
+          -10.8,
+          315.0,
+          2.2
+        ],
+        "unity_xyz": [
+          -10.8,
+          2.2,
+          315.0
+        ]
+      },
+      "range_m": 75.0
+    },
+    {
+      "id": "AC04",
+      "name": "函谷主楼巨型更鼓",
+      "landmark": "Z17",
+      "position": {
+        "blender_xyz": [
+          -16.18,
+          380.0,
+          48.0
+        ],
+        "unity_xyz": [
+          -16.18,
+          48.0,
+          380.0
+        ]
+      },
+      "range_m": 260.0
+    },
+    {
+      "id": "AC05",
+      "name": "主楼下青铜共鸣地宫声闸",
+      "landmark": "Z18",
+      "position": {
+        "blender_xyz": [
+          -16.18,
+          380.0,
+          -4.5
+        ],
+        "unity_xyz": [
+          -16.18,
+          -4.5,
+          380.0
+        ]
+      },
+      "range_m": 90.0
+    }
+  ],
+  "beacon_alert_chain": [
+    {
+      "order": 1,
+      "landmark": "Z14",
+      "name": "西脊烽燧前哨台",
+      "position": {
+        "blender_xyz": [
+          -86.0,
+          388.0,
+          56.8
+        ],
+        "unity_xyz": [
+          -86.0,
+          56.8,
+          388.0
+        ]
+      }
+    },
+    {
+      "order": 2,
+      "landmark": "Z21",
+      "name": "跨谷高空传警双曲石桥",
+      "position": {
+        "blender_xyz": [
+          9.0,
+          386.5,
+          54.0
+        ],
+        "unity_xyz": [
+          9.0,
+          54.0,
+          386.5
+        ]
+      }
+    },
+    {
+      "order": 3,
+      "landmark": "Z23",
+      "name": "东山巅最高主烽燧台(+76m)",
+      "position": {
+        "blender_xyz": [
+          142.0,
+          415.0,
+          78.2
+        ],
+        "unity_xyz": [
+          142.0,
+          78.2,
+          415.0
+        ]
+      }
+    },
+    {
+      "order": 4,
+      "landmark": "Z25",
+      "name": "关外北段远山烽台",
+      "position": {
+        "blender_xyz": [
+          50.75,
+          498.0,
+          32.0
+        ],
+        "unity_xyz": [
+          50.75,
+          32.0,
+          498.0
+        ]
+      }
+    }
+  ],
+  "aftershock_lv1_escape_shortcuts": [
+    {
+      "route_id": "ESC_01",
+      "name": "东绝壁百米高空单向快撤悬栈（60秒余波警戒主撤离线）",
+      "landmarks": [
+        "Z26",
+        "Z27"
+      ],
+      "entry": {
+        "blender_xyz": [
+          44.0,
+          355.0,
+          22.0
+        ],
+        "unity_xyz": [
+          44.0,
+          22.0,
+          355.0
+        ]
+      },
+      "exit": {
+        "blender_xyz": [
+          36.0,
+          145.0,
+          12.0
+        ],
+        "unity_xyz": [
+          36.0,
+          12.0,
+          145.0
+        ]
+      },
+      "one_way_unlock": true,
+      "surface_tag": "Wood"
+    },
+    {
+      "route_id": "ESC_02",
+      "name": "南关深涧单向青铜逃生水闸（水路潜行撤离线）",
+      "landmarks": [
+        "Z04",
+        "Z28"
+      ],
+      "entry": {
+        "blender_xyz": [
+          -24.65,
+          35.0,
+          -1.8
+        ],
+        "unity_xyz": [
+          -24.65,
+          -1.8,
+          35.0
+        ]
+      },
+      "exit": {
+        "blender_xyz": [
+          -33.84,
+          -12.0,
+          0.5
+        ],
+        "unity_xyz": [
+          -33.84,
+          0.5,
+          -12.0
+        ]
+      },
+      "one_way_unlock": true,
+      "surface_tag": "ShallowWater"
+    }
+  ],
+  "exported_glb_chunks": [
+    {
+      "file": "00_Terrain_Water_AcousticZones.glb",
+      "collection": "00_v04_SheerCanyonTerrain",
+      "mesh_count": 5,
+      "triangles": 103852,
+      "size_mb": 10.33
+    },
+    {
+      "file": "01_P01_SouthPass_Z01_Z04.glb",
+      "collection": "P01_SouthPass_Z01_Z04",
+      "mesh_count": 69,
+      "triangles": 22288,
+      "size_mb": 17.86
+    },
+    {
+      "file": "02_P02_MidTwinQue_Z05_Z08.glb",
+      "collection": "P02_MidTwinQue_Z05_Z08",
+      "mesh_count": 56,
+      "triangles": 19788,
+      "size_mb": 17.91
+    },
+    {
+      "file": "03_P03_WestCliffRidge_Z09_Z14.glb",
+      "collection": "P03_WestCliffRidge_Z09_Z14",
+      "mesh_count": 28,
+      "triangles": 9688,
+      "size_mb": 20.04
+    },
+    {
+      "file": "04_P04_MainPassBarbican_Z15_Z18.glb",
+      "collection": "P04_MainPassBarbican_Z15_Z18",
+      "mesh_count": 85,
+      "triangles": 27136,
+      "size_mb": 18.07
+    },
+    {
+      "file": "05_P05_EastRidgeBeacon_Z19_Z23.glb",
+      "collection": "P05_EastRidgeBeacon_Z19_Z23",
+      "mesh_count": 85,
+      "triangles": 27876,
+      "size_mb": 17.48
+    },
+    {
+      "file": "06_P06_NorthExit_Z24_Z25.glb",
+      "collection": "P06_NorthExit_Z24_Z25",
+      "mesh_count": 18,
+      "triangles": 5628,
+      "size_mb": 12.4
+    },
+    {
+      "file": "07_P07_ExtractionShortcuts_Z26_Z28.glb",
+      "collection": "P07_ExtractionShortcuts_Z26_Z28",
+      "mesh_count": 15,
+      "triangles": 4964,
+      "size_mb": 16.79
+    }
+  ]
+}

@@ -12,6 +12,9 @@
 - [M04_函谷关与烽燧_v03_史诗级雄关烽燧大箱庭设计书.md](design/M04_函谷关与烽燧_v03_史诗级雄关烽燧大箱庭设计书.md)
 - [M04_函谷关与烽燧_v03_320x380m史诗地形总平面图.svg](design/M04_函谷关与烽燧_v03_320x380m史诗地形总平面图.svg)
 - [M04_函谷关与烽燧_v03_62m高差纵横山势剖面图.svg](design/M04_函谷关与烽燧_v03_62m高差纵横山势剖面图.svg)
+- [M04_Unity_Acoustic_Gameplay_Manifest.json](design/M04_Unity_Acoustic_Gameplay_Manifest.json)（2026-12-16 入库：8 大分块、4 类地表声学分区、NPC 与地标 Unity Y-Up 机读坐标清单）
+- [M04_Acoustic_Zones_And_Routes_Blueprint.svg](design/M04_Acoustic_Zones_And_Routes_Blueprint.svg)（2026-12-16 入库：声学地表分区与三线/撤离路线矢量蓝图）
+- [M04_Unity_Import_Guide.md](design/M04_Unity_Import_Guide.md)（2026-12-16 入库：8 大流式分块 GLB 与声学材质分区对接指南，配套导出脚本 `export_m04_unity_pack.py`）
 
 ### 2. 已验收高清渲染与概念对照（`renders/`）
 - `01_v03_绝壁深切峡谷全景鸟瞰.jpg`：整座 560m S 型绝壁峡谷三关递进、跨谷巨拱石桥与 220m 东脊盘山秦长城全景
@@ -26,6 +29,7 @@
 ### 3. 游戏录屏与建模演示（`videos/`）
 - `01_M04_函谷关与烽燧_v04大世界与AI对照3D精雕巡礼.mp4`（2026-12-15 入库，H.264 MP4，`1280×720`，约 5.77 MB）：`v04` 大世界 6 视角全景与 `P01`–`P07` / 核心地标 AI 概念 vs Blender 3D 实渲左右对比巡礼（`build_m04_muse_showcase_reel.py`）
 - `02_M04_函谷关与烽燧_v04大世界峡谷一镜到底航拍.mp4`（2026-12-15 入库，H.264 MP4，`1280×720`，约 5.84 MB）：南口秦驿大营穿越双阙、瓮城至东脊主烽燧 6 秒一镜到底峡谷航拍漫游（`render_m04_muse_flythrough.py`）
+- `03_M04_函谷关与烽燧_9x16抖音竖屏电影级精雕展示.mp4`（2026-12-16 入库，H.264 MP4，`1080×1920`，`26.80` 秒，约 4.52 MB）：适配抖音移动端全屏展示的上下分屏概念对照与 `v04` 实景精雕竖屏短片（`build_m04_douyin_vertical_reel.py`）
 
 ### 4. 配套抖音教程脚本素材
 - 制作方法拆解：[../制作方法/M04_函谷关与烽燧_从30分到电影级95分实景重构方法论.md](../制作方法/M04_函谷关与烽燧_从30分到电影级95分实景重构方法论.md)
